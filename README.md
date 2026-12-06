@@ -12,10 +12,9 @@ A structured, self-contained study repository featuring clear lecture notes, run
 
 ## Start Here
 
-If you are opening this repository for the first time, begin with these two guides:
-
-1. **Coming from C or C++?** Read the **[C/C++ to Kotlin Syntax Bridge](00-kotlin-basics/KOTLIN_FOR_C_CPP_DEVS.md)** to map familiar C/C++ concepts directly to Kotlin syntax (`val`/`var`, `open`/`override`, `interface`, null safety, and constructors).
-2. **Want the big picture first?** Read the **[Big Picture Study Guide](07-exam-reviewer/BIG_PICTURE_STUDY_GUIDE.md)** to see how OOP, SOLID, and all 10 core Design Patterns connect into one cohesive framework — complete with a pattern decision tree and study schedule.
+- **Short on time or feeling overwhelmed?** Read **[`MASTER_REVIEWER.md`](MASTER_REVIEWER.md)** — the entire course (C/C++→Kotlin bridge, OOP, UML, SOLID, all 10 Core Design Patterns, code skeletons, and exam traps) compacted into **one single file**.
+- **Want to test yourself right away?** Open [`07-exam-reviewer/FLASHCARDS.md`](07-exam-reviewer/FLASHCARDS.md) and [`07-exam-reviewer/MOCK_EXAM.md`](07-exam-reviewer/MOCK_EXAM.md).
+- **Want deeper examples or runnable `.kt` files?** Browse any individual module below.
 
 ---
 
