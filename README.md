@@ -4,6 +4,10 @@ A structured study guide, runnable Kotlin code examples, and practice exam pack 
 
 > Based on the [CMSC 23 Lecture Notes](https://howdoigithelp.github.io/CMSC23MDNotes/).
 
+### Start Here (Recommended First Reads!)
+- **Coming from C / C++?** Read [`00-kotlin-basics/KOTLIN_FOR_C_CPP_DEVS.md`](00-kotlin-basics/KOTLIN_FOR_C_CPP_DEVS.md) first to map Kotlin syntax directly to C/C++.
+- **Feeling overwhelmed by all the topics?** Read [`07-exam-reviewer/BIG_PICTURE_STUDY_GUIDE.md`](07-exam-reviewer/BIG_PICTURE_STUDY_GUIDE.md) to see how OOP, SOLID, and all 10 Design Patterns fit into one story + a pattern decision tree.
+
 ---
 
 ## Study Roadmap
