@@ -17,7 +17,10 @@ A structured study guide, runnable Kotlin code examples, and practice exam pack 
 | 04 | **Design Patterns Intro & Creational** | GoF Intro, **Factory Method**, **Abstract Factory**, *Singleton (Optional)* | [`04-design-patterns-intro-and-creational/`](04-design-patterns-intro-and-creational/) |
 | 05 | **Structural Patterns** | **Decorator**, **Adapter**, *Composite (Optional)*, *Facade (Optional)* | [`05-structural-patterns/`](05-structural-patterns/) |
 | 06 | **Behavioral Patterns** | **Strategy**, **State**, **Command**, **Observer**, **Template Method**, **Iterator** | [`06-behavioral-patterns/`](06-behavioral-patterns/) |
-| 07 | **Exam Reviewer** | High-yield Cheat Sheet, Mock Exam (MCQ + Code + UML + Refactoring), Full Answer Key | [`07-exam-reviewer/`](07-exam-reviewer/) |
+| 07 | **Exam Reviewer** | High-yield Cheat Sheet, 25 Interactive Flashcards, Mock Exam 1 & 2, Full Answer Keys | [`07-exam-reviewer/`](07-exam-reviewer/) |
+| 08 | **Before vs After Refactors** | Smell-to-Pattern guide + 4 smelly-to-clean Kotlin refactoring labs | [`08-bad-vs-good-refactors/`](08-bad-vs-good-refactors/) |
+| 09 | **UML Practice Drills** | UML-to-Kotlin translation checklist + 5 PlantUML/Mermaid drills & runnable solutions | [`09-uml-practice/`](09-uml-practice/) |
+| 10 | **Multi-Pattern Capstones** | Full Kotlin mini-projects combining SOLID, Exceptions, Strategy, Observer, Abstract Factory, Decorator, State, Command | [`10-lab-exercises-practice/`](10-lab-exercises-practice/) |
 
 ---
 
