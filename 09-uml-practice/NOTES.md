@@ -1,32 +1,45 @@
 # Module 09 — UML-to-Kotlin & Kotlin-to-UML Translation Guide
 
-A very common exam task is: **"Given this UML Class Diagram, write the corresponding Kotlin code"** (or vice versa). Use this checklist to translate cleanly without missing modifiers.
+> **Goal:** Convert any PlantUML Class Diagram into exact, compiling Kotlin code — and draw clean PlantUML from any Kotlin snippet — without missing modifiers or arrows.
+> **Practice Drills:** [`UML_DRILLS.md`](UML_DRILLS.md) · **Runnable Solutions:** [`UMLDrillsSolutions.kt`](UMLDrillsSolutions.kt)
 
 ---
 
-## UML → Kotlin Translation Checklist
+## 1. Step-by-Step Translation Workflow (UML → Kotlin)
 
-| UML Element | Kotlin Equivalent |
+When an exam hands you a UML diagram, translate it in this exact order:
+1. **Interfaces first** (`<<interface>>` → `interface Foo { ... }`).
+2. **Abstract classes next** (`<<abstract>>` → `abstract class Bar { ... }`; italicized methods become `abstract fun`).
+3. **Concrete superclasses** (any concrete class that has a `--|>` arrow pointing to it MUST be `open class`!).
+4. **Concrete subclasses / realizations** (`class Sub : Super(), MyInterface` — remember: `()` for superclass, NO `()` for interface).
+5. **Fields vs Parameters:**
+   - `o--`, `*--`, `-->` → **stored as a property/field** inside the class.
+   - `..>` (Weak Dependency) → **method parameter, return type, or local variable ONLY** (NOT a field!).
+
+---
+
+## 2. Complete UML → Kotlin Reference Table
+
+| UML Element | Kotlin Equivalent | Watch Out! |
+|---|---|---|
+| `<<interface>> Name` | `interface Name` | No constructor, no backing state |
+| `<<abstract>> Name` | `abstract class Name` | Cannot be instantiated directly |
+| `Child --\|> Parent` | `class Child : Parent()` | `Parent` must be `open` or `abstract` |
+| `Impl ..\|> Interface` | `class Impl : Interface` | **No `()`** after interface name |
+| `+ x: Int` / `- x: Int` / `# x: Int` | `val x: Int` / `private val x: Int` / `protected val x: Int` | `public` is default in Kotlin |
+| *Italicized* `+ f(): Int` | `abstract fun f(): Int` | Inside `abstract class` |
+| Underlined member | Inside `companion object { ... }` | Class-level ("static") member |
+| `Whole o-- Part` | Field injected via constructor/method | Part created **outside** Whole |
+| `Whole *-- Part` | Field created inside `Whole` (`private val p = Part()`) | Part created & owned **exclusively** by Whole |
+| `Client ..> Used` | `fun work(u: Used)` | Temporary use — NOT a field |
+
+---
+
+## 3. Multiplicity → Kotlin Type
+
+| UML Multiplicity | Kotlin Property Type |
 |---|---|
-| `<<interface>> Name` / `(I)` | `interface Name { ... }` |
-| `<<abstract>> Name` / `(A)` / *Italicized class* | `abstract class Name { ... }` |
-| Concrete superclass with subclasses (`Child --\|> Parent`) | `open class Parent` (don't forget `open`!) |
-| Concrete class with no subclasses | `class Name` |
-| `+ field: Type` | `val field: Type` or `var field: Type` (default `public`) |
-| `- field: Type` | `private val field: Type` or `private var field: Type` |
-| `# field: Type` | `protected val field: Type` or `protected var field: Type` |
-| *Italicized method* `+ foo(): Int` | `abstract fun foo(): Int` (inside abstract class) or `fun foo(): Int` (inside interface) |
-| Underlined member | Inside `companion object { ... }` |
-| `Child --\|> Parent` | `class Child(...) : Parent(...)` |
-| `Impl ..\|> Interface` | `class Impl : Interface` (no `()`) |
-| `Whole o-- Part` (Aggregation) | `Whole` receives `Part` via constructor/method and stores it in a field |
-| `Whole *-- Part` (Composition) | `Whole` constructs and exclusively owns `Part` inside itself |
-| `Client ..> Dependency` (Weak Dep) | `Dependency` appears as a **method parameter**, **return type**, or **local variable** — NOT as a field |
-
----
-
-## Multiplicity Quick Guide
-- `1` → single non-null reference (`val engine: Engine`)
-- `0..1` → nullable reference (`var coupon: Coupon? = null`)
-- `0..*` or `*` → list/collection (`val items: MutableList<Item> = mutableListOf()`)
-- `1..*` → non-empty list/collection (validate in `init` with `require(items.isNotEmpty())`)
+| `1` | Non-null reference (`val engine: Engine`) |
+| `0..1` | Nullable reference (`var coupon: Coupon? = null`) |
+| `0..*` or `*` | Collection (`val items: MutableList<Item> = mutableListOf()`) |
+| `1..*` | Non-empty collection (validate in `init { require(items.isNotEmpty()) }`) |
