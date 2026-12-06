@@ -1,52 +1,116 @@
 # Module 06 — Behavioral Design Patterns
 
-> Covers all 6 core CMSC 23 Behavioral Patterns: **Strategy**, **State**, **Command**, **Observer**, **Template Method**, and **Iterator**.
+> **Coverage:** **Strategy** · **State** · **Command** · **Observer** · **Template Method** · **Iterator** *(All 6 are Core!)*
+> **Companion Code:** [`Strategy.kt`](Strategy.kt) · [`State.kt`](State.kt) · [`Command.kt`](Command.kt) · [`Observer.kt`](Observer.kt) · [`TemplateMethod.kt`](TemplateMethod.kt) · [`Iterator.kt`](Iterator.kt)
 
-Behavioral patterns focus on how objects **communicate**, **delegate algorithms**, and **assign responsibilities** at runtime.
+## Table of Contents
+1. [Strategy Pattern](#1-strategy-pattern)
+2. [State Pattern](#2-state-pattern)
+3. [Command Pattern](#3-command-pattern)
+4. [Observer Pattern](#4-observer-pattern)
+5. [Template Method Pattern](#5-template-method-pattern)
+6. [Iterator Pattern](#6-iterator-pattern)
+7. [Master Comparison: Strategy vs State vs Template Method](#7-master-comparison-strategy-vs-state-vs-template-method)
+8. [Quick Self-Check](#8-quick-self-check)
 
 ---
 
 ## 1. Strategy Pattern
-- **Intent**: Define a family of interchangeable algorithms, encapsulate each one in its own class, and let the client/context swap them at runtime.
-- **Problem**: A `Calculator` or `Sorter` with a giant `when (operation)` block violates OCP & SRP.
-- **Course Example**: *Fraction Calculations* — `FractionOperation` strategy interface (`compute(a, b)`) realized by `AddFraction`, `SubtractFraction`, `MultiplyFraction`, `DivideFraction`.
-- **Key Idea**: **Composition over Inheritance** — Context *has-a* Strategy (`o--`).
+
+> **Plain English:** *"A game controller with swappable cartridges — plug in `AddStrategy`, `MultiplyStrategy`, or `QuickSortStrategy` at runtime without changing the console itself."*
+
+- **The Pain Without It:** A `FractionCalculator` with `when (op) { "+" -> ...; "-" -> ...; "*" -> ... }` grows bloated and violates **OCP** & **SRP** every time you add a new operation.
+- **How It Works:**
+  1. Define a **Strategy interface** (`FractionStrategy { fun calculate(a: Fraction, b: Fraction): Fraction }`).
+  2. Put each algorithm in its own **Concrete Strategy** (`AddStrategy`, `SubtractStrategy`, `MultiplyStrategy`, `DivideStrategy`).
+  3. The **Context** (`FractionCalculator(var strategy: FractionStrategy)`) delegates work to `strategy.calculate(a, b)`.
+- **Key Characteristic:** The **client** explicitly chooses and swaps the strategy. Individual strategies are independent and do **not** know about each other.
+
+---
 
 ## 2. State Pattern
-- **Intent**: Allow an object to alter its behavior when its internal **state** changes, making it appear as if the object changed its class.
-- **Problem**: Giant `when (currentState)` switch statements duplicated across every method (`heat()`, `cool()`, `compress()`).
-- **Course Example**: *States of Matter* — `Matter` holds `var state: MatterState`. Calling `matter.heat()` delegates to `state.heat(this)`, which transitions `SolidState` → `LiquidState` → `GasState`.
 
-> **Exam Classic — Strategy vs State (they have almost identical UML!):**
-> - **Strategy**: The **client** explicitly chooses and injects the algorithm; strategies are independent and don't know about each other.
-> - **State**: States **know about neighboring states** and trigger **automatic transitions** on the context (`context.state = LiquidState()`).
+> **Plain English:** *"Water automatically changes how it behaves when you heat or cool it: Solid → Liquid → Gas. Each phase knows which phase comes next."*
+
+- **The Pain Without It:** Duplicating giant `when (phase) { "SOLID" -> ...; "LIQUID" -> ...; "GAS" -> ... }` blocks inside *every* method (`heat()`, `cool()`, `compress()`).
+- **How It Works:**
+  1. Define a **State interface** (`MatterState { fun heat(matter: Matter); fun cool(matter: Matter) }`).
+  2. Create a **Concrete State** class for each state (`SolidState`, `LiquidState`, `GasState`).
+  3. The **Context** (`Matter(var state: MatterState = SolidState())`) delegates `heat()` to `state.heat(this)`.
+  4. Inside `SolidState.heat(matter)`, the state itself triggers the transition: `matter.state = LiquidState()`.
+- **Key Characteristic:** Concrete states **know about neighboring states** and perform **automatic transitions** on the Context.
+
+---
 
 ## 3. Command Pattern
-- **Intent**: Encapsulate a request/action as a standalone **object**, allowing you to parameterize clients, queue/log requests, and support **undo/redo**.
-- **Roles**:
-  - **Command** (`interface Command { fun execute(); fun undo() }`)
-  - **ConcreteCommand** (binds a Receiver + action parameters)
-  - **Receiver** (object that actually performs the work — e.g., `MazePlayer`)
-  - **Invoker** (triggers `execute()` and maintains an undo stack — e.g., `GameController`)
-- **Course Example**: *Zooming through a Maze* — `MoveCommand` (`Up`, `Down`, `Left`, `Right`) with full `undo()`.
+
+> **Plain English:** *"Turn every action into a physical restaurant order slip — now you can hand it to a kitchen queue, log it, or tear it up (**Undo**)."*
+
+- **The Pain Without It:** UI buttons or keyboard handlers directly call `runner.moveBy(0, 1)` — making it impossible to build a clean **Undo/Redo** history stack or macro queue.
+- **The 4 Roles (Memorize These!):**
+  1. **Command** (`interface Command { fun execute(); fun undo() }`)
+  2. **ConcreteCommand** (`MoveCommand(runner, dx, dy)`) — binds a Receiver + parameters
+  3. **Receiver** (`MazeRunner`) — the object that actually performs the work
+  4. **Invoker** (`MazeController`) — triggers `command.execute()` and pushes it onto an `ArrayDeque` history stack for `undoLast()`
+
+> [!WARNING]
+> **Exam Trap on `undo()`:** If a command overwrites a value (e.g., `speaker.volume = newLevel`), `undo()` must restore the **saved `previousLevel`** — NEVER hardcode a guess like `0`!
+
+---
 
 ## 4. Observer Pattern
-- **Intent**: Define a **one-to-many** subscription dependency so that when one object (**Subject / Publisher**) changes state, all registered dependents (**Observers / Subscribers**) are notified automatically.
-- **Problem**: Polling ("Are there updates yet? Are there updates yet?") wastes resources and tightly couples publishers to concrete displays.
-- **Course Example**: *Push Notifier for Weather & Headlines* — `WeatherStation` maintains a list of `WeatherObserver`s and calls `observer.update(data)` whenever new readings arrive.
+
+> **Plain English:** *"Subscribing to a YouTube channel — instead of refreshing the page every 5 seconds (polling), the channel pushes a notification to every subscriber the instant a video drops."*
+
+- **The Pain Without It:** Either clients wastefully poll *"Any updates yet?"*, or `WeatherStation` hardcodes calls to `phone.alert()` and `tv.show()` (violating **DIP** & **OCP**).
+- **How It Works:**
+  1. **Observer interface** (`WeatherObserver { fun update(temp: Double, cond: String) }`).
+  2. **Subject / Publisher** (`WeatherStation`) holds `private val observers = mutableListOf<WeatherObserver>()` with `subscribe()`, `unsubscribe()`, and `notifyObservers()`.
+  3. Whenever state changes (`setMeasurements(...)`), `WeatherStation` calls `notifyObservers()`, which loops through all subscribers and calls `it.update(...)`.
+
+---
 
 ## 5. Template Method Pattern
-- **Intent**: Define the **invariant skeleton** of an algorithm in an abstract base class, deferring specific variable steps to subclasses via `abstract` (or `open` hook) methods.
-- **Problem**: Multiple algorithms share the exact same high-level loop/structure, duplicating boilerplate code.
-- **Course Example**: *Brute Force Recipe* — `BruteForceSolver` defines final `solve()` (start → check → advance until found or exhausted) while subclasses implement `firstCandidate()`, `nextCandidate()`, and `isSolution()`.
 
-> **Exam Classic — Strategy vs Template Method:**
-> - **Strategy** uses **composition** (swaps the entire algorithm at runtime).
-> - **Template Method** uses **inheritance** (locks the algorithm skeleton in the superclass and overrides individual steps at compile time).
+> **Plain English:** *"A fill-in-the-blanks recipe — the chef locks the exact order of steps (`open → extract → parse → close`), and subclasses only fill in the blanks."*
+
+- **The Pain Without It:** Copy-pasting the exact same loop/skeleton (`start → loop while candidate != null → check solution → advance`) across `PinCracker`, `SquareRootSolver`, and `PasswordSolver`.
+- **How It Works:**
+  1. An `abstract class` (`BruteForceSolver<T>`) defines the **Template Method** `fun solve(): T?` — kept **`final`** (no `open` in Kotlin!) so subclasses **cannot** mess up the algorithm's order of steps.
+  2. Variable steps are declared as `protected abstract fun` (`firstCandidate()`, `nextCandidate()`, `isValidSolution()`).
+  3. Subclasses only implement those abstract steps.
+
+---
 
 ## 6. Iterator Pattern
-- **Intent**: Provide a standard way to traverse elements of a collection **sequentially** without exposing its underlying data structure (array, tree, linked list, graph).
-- **Roles**:
-  - **Iterator** (`hasNext(): Boolean`, `next(): T`)
-  - **Aggregate / Collection** (`createIterator(): CustomIterator<T>`)
-- **Why it's elegant**: Separates traversal logic from collection storage (SRP), and allows multiple simultaneous or custom traversals (forward, reverse, filtered).
+
+> **Plain English:** *"A TV remote's 'Next Channel' button — you can step through channels one by one without knowing whether they're stored in an Array, LinkedList, or Binary Tree."*
+
+- **The Pain Without It:** Exposing a collection's internal array/nodes breaks encapsulation (clients break if you switch from `Array` to `LinkedList`) and mixes traversal state into the collection itself (violates **SRP**).
+- **The 2 Roles:**
+  1. **Iterator** (`interface CustomIterator<T> { fun hasNext(): Boolean; fun next(): T }`)
+  2. **Aggregate / Collection** (`interface IterableCollection<T> { fun createIterator(): CustomIterator<T> }`)
+- **Bonus Benefit:** You can have multiple independent iterators on the same collection at once (e.g., `ForwardIterator` and `ReverseIterator`).
+
+---
+
+## 7. Master Comparison: Strategy vs State vs Template Method
+
+| Dimension | Strategy | State | Template Method |
+|---|---|---|---|
+| **Composition or Inheritance?** | **Composition** (`Context o-- Strategy`) | **Composition** (`Context o-- State`) | **Inheritance** (`Sub --\|> Super`) |
+| **Who switches the behavior?** | The **client** explicitly sets/swaps it | The **states themselves** transition automatically | Fixed at **compile time** by which subclass you instantiate |
+| **Do siblings know each other?** | **No** (completely independent) | **Yes** (`SolidState` creates `LiquidState`) | **No** |
+| **CMSC 23 Example** | Fraction Calculations | States of Matter | Brute Force Recipe |
+
+---
+
+## 8. Quick Self-Check
+
+<details><summary>Q1: Strategy and State have almost identical UML diagrams. What is the dead giveaway that tells you which one a system is using?</summary>
+Check <strong>who triggers the switch</strong>: if concrete objects transition the context to another sibling (e.g., <code>matter.state = LiquidState()</code>), it's <strong>State</strong>. If the client manually plugs in an independent algorithm, it's <strong>Strategy</strong>.
+</details>
+
+<details><summary>Q2: Why should the template method itself be <code>final</code> (non-<code>open</code> in Kotlin)?</summary>
+To protect the invariant algorithm skeleton so subclasses can only customize the variable primitive steps, not reorder or skip required steps.
+</details>
