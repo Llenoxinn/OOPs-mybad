@@ -109,13 +109,11 @@ patterns, the SOLID principles, and the class relationships, and ends with a che
 morning of the exam. When practising, cover everything below a problem with a sheet of paper,
 write your own answer, and only then compare.
 
-\textbf{Alignment with the lecture notes.} The answers use only the Kotlin features and the
-vocabulary that appear in the CMSC~23 lecture notes
-(\url{https://howdoigithelp.github.io/CMSC23MDNotes/}) or in the exam handout. For example, the
-Factory Method answers use the notes' terms \emph{factory}, \emph{factory method},
-\emph{factory specialization}, \emph{product}, and \emph{product realization}, and the coding
-answers build strings with plain \code{for} loops and \code{+} rather than library shortcuts.
-Terms from outside the notes are mentioned only in passing and are labelled as such.
+\textbf{Scope.} The answers use only the Kotlin features and the vocabulary covered in
+CMSC~23. For example, the Factory Method answers use the terms \emph{factory},
+\emph{factory method}, \emph{factory specialization}, \emph{product}, and \emph{product
+realization}, and the coding answers build strings with plain \code{for} loops and \code{+}
+rather than library shortcuts.
 
 \tableofcontents
 \newpage
@@ -249,7 +247,7 @@ Because strings are immutable, a string method returns a \emph{new} string and l
 original unchanged. The exam handout uses exactly one string method, \code{dropLast(1)},
 which returns the string without its last character, so \code{"abc ".dropLast(1)} is
 \code{"abc"}. Everything else in this reviewer is built with \code{+} and \code{for} loops,
-which is how the lecture notes build strings. For example, the following loop builds a string
+which is all you need. For example, the following loop builds a string
 of \code{n} spaces, which is the C++ equivalent of \code{std::string(n, ' ')}:
 \begin{kt}
 var spaces = ""
@@ -330,8 +328,8 @@ holds \emph{references} to objects, so it can hold objects of any class that imp
 
 In Kotlin, an ordinary type such as \code{String} can never hold \code{null}. If a variable
 is allowed to be null, its type must end with a question mark, such as \code{Int?}. The
-``Elvis'' operator \code{?:} supplies a fallback value when the left side is null; the lecture
-notes use it in the library example as \code{borrowedItems[b] ?: today}. You can also check
+``Elvis'' operator \code{?:} supplies a fallback value when the left side is null, as in
+\code{borrowedItems[b] ?: today}. You can also check
 for null with an ordinary \code{if}, exactly as you would compare a pointer with
 \code{nullptr} in C++.
 \begin{kt}
@@ -484,7 +482,7 @@ public:
 \end{cpp}
 
 \begin{keyidea}[: Run-time polymorphism]
-The lecture notes say that run-time polymorphism is achieved through \emph{specialization}
+Run-time polymorphism is achieved through \emph{specialization}
 (extending a class) and \emph{realization} (implementing an interface). Every \code{open}
 method in Kotlin behaves like a C++ \code{virtual} method called through a pointer: the
 version that runs is chosen by the \emph{actual class of the object at run time}, not by the
@@ -502,14 +500,14 @@ which have no body and must be implemented by subclasses; these correspond to pu
 functions (\code{= 0}) in C++. An abstract class may also contain ordinary methods and
 properties. An abstract class is implicitly \code{open}, so you do not need to write both.
 
-An \textbf{interface} is what the lecture notes call an \emph{abstraction}: it ``only
-contains method names and type signatures with empty bodies.'' It is like a C++ class that
+An \textbf{interface} is an \emph{abstraction}: it only contains method names and type
+signatures with empty bodies. It is like a C++ class that
 contains only pure virtual functions. A class that implements an interface is called a
 \emph{realization} of it, and it must implement all of the interface's methods, although it may
 add extra methods of its own. A class can extend only \emph{one} class, but it can implement
 \emph{many} interfaces.
 
-In the notes' vocabulary, the two type relationships are therefore:
+The two type relationships are therefore:
 \begin{itemize}
   \item \textbf{Realization}: a concrete class implements an abstraction
         (\code{class BarX : Foo}).
@@ -571,12 +569,12 @@ where the default is \code{private}. \\
 \end{tabular}
 \end{center}
 
-\subsection{Other Kotlin features that appear in the lecture notes}
+\subsection{Other Kotlin features worth knowing}
 
 \begin{itemize}
   \item \textbf{Type checks with \code{is}.} The expression \code{b is Book} is true when the
         object's run-time class is \code{Book}, similar to a successful \code{dynamic_cast}
-        in C++. The lecture notes warn that a \code{when} full of \code{is} checks
+        in C++. A \code{when} full of \code{is} checks
         (``introspective checks'') is a \emph{symptom of smelly design}: each class should
         compute its own result through an overridden method instead.
   \item \textbf{Default and named arguments.} A parameter can have a default value, as in
@@ -594,7 +592,7 @@ where the default is \code{private}. \\
 
 \begin{tip}[: Features you do not need]
 Kotlin also has lambdas, \code{map}/\code{filter}, \code{object} singletons, and
-\code{data class}, but the lecture notes do not use them in code, and none of the answers in
+\code{data class}, but none of the answers in
 this reviewer depend on them. If you know only the features in this part, you can answer
 everything on the exam.
 \end{tip}
@@ -779,8 +777,8 @@ Expression & Result & Reason \\
 \end{tabular}
 \end{center}
 \note The compiler uses the \emph{declared} type of a variable to decide which calls are
-allowed; at run time, the \emph{actual} object decides which version runs. The lecture notes
-call this run-time polymorphism, achieved through specialization and realization.
+allowed; at run time, the \emph{actual} object decides which version runs. This is
+run-time polymorphism, achieved through specialization and realization.
 
 \begin{statement}
 Given the following code.
@@ -968,7 +966,7 @@ Apply the factory method pattern to the code above.
 \end{statement}
 \answerhead
 \begin{kt}
-// Factory (a concrete superclass, like Shipment in the lecture notes)
+// Factory (a concrete superclass)
 open class Notifier {
     // Factory method: returns the product abstraction Notification.
     // The default product is SMS, like the old "else" branch.
@@ -982,34 +980,34 @@ open class Notifier {
     }
 }
 
-// Factory specialization (like ExpressShipment in the lecture notes)
+// Factory specialization
 class EmailNotifier : Notifier() {
     override fun newNotification(message: String): Notification {
         return EmailNotification(message)
     }
 }
 \end{kt}
-\explhead The lecture notes describe Factory Method with these terms: the \emph{product} is
+\explhead Factory Method has these parts: the \emph{product} is
 an abstraction (here \code{Notification}) with several \emph{product realizations}
 (\code{SMSNotification}, \code{EmailNotification}); the \emph{factory} is the class that creates
-products (here \code{Notifier}); the \emph{factory method} is a method of the factory
-``specified to return the abstraction \code{Product}'' that replaces the direct constructor
+products (here \code{Notifier}); the \emph{factory method} is a method of the factory that
+returns the product abstraction and replaces the direct constructor
 calls; and a \emph{factory specialization} is a subclass of the factory that overrides the
-factory method. The notes name the method \code{newProduct()} in general and
-\code{newDelivery()} in their shipment example, so it is called \code{newNotification} here.
+factory method. A factory method is conventionally named \code{new} followed by the product's
+name (\code{newProduct()}, \code{newDelivery()}), so it is called \code{newNotification} here.
 
-The notes' recipe was followed step by step. First, the products already share the abstraction
+The refactoring follows four steps. First, the products already share the abstraction
 \code{Notification}. Second, a factory method returning \code{Notification} was added to
 \code{Notifier}. Third, the whole \code{when} (the direct constructor calls) was replaced by a
 call to the factory method, which also removes the parameter \code{notificationType}. Fourth, a
 factory specialization, \code{EmailNotifier}, was created for the extra product realization.
-This mirrors the notes' example, in which \code{Shipment} gets \code{newDelivery()} returning a
+This mirrors the classic shipment example, in which \code{Shipment} gets \code{newDelivery()} returning a
 \code{StandardDelivery} and \code{ExpressShipment} overrides it to return an
 \code{ExpressDelivery}. With this design, \code{Notifier().sendNotification("Hi", "ana")} sends a
 text message and \code{EmailNotifier().sendNotification("Hi", "ana")} sends an email.
 
-\note The notes say ``\emph{if} you choose to build \code{Factory} as a concrete superclass,''
-so an abstract factory is also allowed. In that variant, \code{Notifier} is an
+\note The factory does not have to be a concrete superclass; an abstract factory is also
+allowed. In that variant, \code{Notifier} is an
 \code{abstract class} with \code{abstract fun newNotification(message: String): Notification},
 and there are two factory specializations, \code{SMSNotifier} and \code{EmailNotifier}. Either
 version is correct; use the names consistently in parts b to d.
@@ -1053,14 +1051,13 @@ the code above violate said principle?
 \answerhead To support a new kind of notification, the \code{when} inside
 \code{Notifier.sendNotification} must be edited, so \code{Notifier} has to be modified instead of
 extended.
-\explhead The lecture notes state the Open/Closed Principle as ``classes should be open to
-extension and closed to modification,'' and add that instead of changing a class, you should
+\explhead The Open/Closed Principle states that classes should be open to extension and
+closed to modification: instead of changing a class, you should
 extend it. In the original code, \code{sendNotification} constructs every product realization
 directly inside a \code{when}. Adding, for example, a \code{PushNotification} would require
 opening \code{Notifier} and adding a branch, so every new product realization forces a
-modification of existing code. With Factory Method, as the notes put it, ``instead of modifying
-the factory to incorporate the creation of different product realizations, you instead create an
-extension of the factory'': you write \code{PushNotification : Notification} and a factory
+modification of existing code. With Factory Method, instead of modifying the factory to create
+different product realizations, you create an extension of the factory: you write \code{PushNotification : Notification} and a factory
 specialization \code{PushNotifier : Notifier} that overrides \code{newNotification}, and no
 existing line changes.
 
@@ -1355,7 +1352,7 @@ class ReversedLine(words: List<String>) : Line(words) {
 \end{kt}
 \explhead Calling \code{super.display()} cannot change the order of the words, so this override
 builds the string itself. It visits the indices from the last one down to 0 using \code{downTo},
-which appears in the lecture notes, and removes the extra space at the end with
+and removes the extra space at the end with
 \code{dropLast(1)}, exactly as \code{Line} does.
 
 \problem{4.4}
@@ -1490,8 +1487,8 @@ method returns the concrete class \code{SMSNotification} instead of the abstract
 \explhead First, Kotlin classes are final by default, so \code{EmailNotifier} cannot extend
 \code{Notifier} until it is declared \code{open class Notifier}. Second, the override in
 \code{EmailNotifier} returns an \code{EmailNotification}, which is not an
-\code{SMSNotification}, so the override is rejected. The lecture notes say the factory method
-must be ``specified to return the abstraction \code{Product}'', so the return type must be
+\code{SMSNotification}, so the override is rejected. A factory method must return the product
+abstraction, so the return type must be
 \code{Notification} in both places. Once both errors are fixed, the code is exactly the answer to
 Problem C1a.
 
@@ -1530,7 +1527,7 @@ class Checkout(var strategy: ShippingStrategy) {
     }
 }
 \end{kt}
-\explhead The lecture notes describe Strategy as an abstraction \code{Strategy} with a method
+\explhead Strategy consists of an abstraction \code{Strategy} with a method
 \code{execute(...)}, one realization per strategy, and a class that holds a strategy and calls
 \code{strategy.execute(...)} instead of using a \code{when}. Here the strategy abstraction is
 \code{ShippingStrategy}, its realizations are \code{Standard}, \code{Express}, and
@@ -1547,7 +1544,7 @@ here, the class \emph{holds} a strategy object and \emph{delegates} a calculatio
 Suppose you need indented lines, bordered lines, numbered lines, and every combination of them
 (for example, a line that is both bordered and indented). Explain why writing one subclass of
 \code{Line} per combination leads to a ``class explosion'', and show how the Decorator pattern
-from the lecture notes avoids it.
+avoids it.
 \end{statement}
 \answerhead
 \begin{kt}
@@ -1573,7 +1570,7 @@ class IndentDecorator(wrappedObject: Line, val nSpaces: Int) : BaseDecorator(wra
 \end{kt}
 \explhead With subclassing, every combination needs its own class (\code{IndentedLine},
 \code{BorderedLine}, \code{IndentedBorderedLine}, \code{NumberedBorderedLine}, and so on), so
-with $n$ independent features the number of classes grows like $2^n$. The notes' Decorator uses
+with $n$ independent features the number of classes grows like $2^n$. The Decorator pattern uses
 a \code{BaseDecorator} that specializes the simple class (\code{Line}), keeps a
 \code{protected} attribute \code{wrappedObject}, and declares the decorated method as abstract.
 Each decorator calls \code{wrappedObject}'s version and then adds its own extra behaviour.
@@ -1606,8 +1603,8 @@ Sales: 100
 \end{out}
 \explhead \code{generate} fixes the order of the steps, and it is deliberately not \code{open},
 so specializations cannot change that order. \code{body} is an abstract step with no default,
-so every specialization must implement it; the notes say to make a step abstract when it has no
-sensible default. \code{header} and \code{footer} are concrete steps with default bodies, so a
+so every specialization must implement it; a step should be abstract when it has no sensible
+default. \code{header} and \code{footer} are concrete steps with default bodies, so a
 specialization may override them but does not have to. \code{SalesReport} supplies only
 \code{body}, so the defaults are used for the other two steps.
 
@@ -1652,11 +1649,11 @@ class HeatAlarm : TempObserver {
     }
 }
 \end{kt}
-\explhead The lecture notes' Observer has a publisher with \code{subscribe},
+\explhead Observer consists of a publisher with \code{subscribe},
 \code{unsubscribe}, and \code{notifyObservers}, and an observer abstraction with an
 \code{update} method. Here the publisher is \code{WeatherPublisher}, the observer abstraction is
-\code{TempObserver}, and \code{Display} and \code{HeatAlarm} are its realizations (the notes also
-call observers \emph{subscribers}). The publisher keeps a list, so any number of observers can be
+\code{TempObserver}, and \code{Display} and \code{HeatAlarm} are its realizations (observers are
+also called \emph{subscribers}). The publisher keeps a list, so any number of observers can be
 notified, and it depends only on the abstraction, so new kinds of observers can be added without
 changing it.
 
@@ -1678,7 +1675,7 @@ and \code{B(5)} does not compile. \code{class B(x: Int) : A(x)} takes one argume
 to \code{A}, so \code{B(5)} is legal and sets \code{a} to 5.
 
 \problem{6.3}
-\begin{statement}What is run-time polymorphism, and which two relationships achieve it according to the lecture notes? Give an example from the mock exam.\end{statement}
+\begin{statement}What is run-time polymorphism, and which two relationships achieve it? Give an example from the mock exam.\end{statement}
 \answerhead It means that the version of a method that runs is chosen by the object's actual
 class while the program runs; it is achieved through specialization and realization.
 \explhead In \code{val q: Q = S(); q.yyy()}, the declared type is \code{Q}, but the program
@@ -1690,8 +1687,8 @@ prints ``bar'', because the actual object is an \code{S}, which inherits \code{R
 \begin{statement}Which SOLID principle does \code{ff(l: List<Foo>)} demonstrate, and why?\end{statement}
 \answerhead Mainly the Dependency Inversion Principle; it also illustrates the Open/Closed and
 Liskov Substitution Principles.
-\explhead The notes state DIP as ``object relationships should depend on abstractions instead of
-implementations,'' and \code{ff} depends only on \code{Foo}, never on \code{BarX} or
+\explhead DIP states that object relationships should depend on abstractions instead of
+implementations, and \code{ff} depends only on \code{Foo}, never on \code{BarX} or
 \code{BarY}. New realizations of \code{Foo} can be added without modifying \code{ff} (OCP), and
 substituting any realization into the list always works (LSP).
 
@@ -1704,11 +1701,11 @@ matching products.
 product, and each factory specialization returns a different product realization. In Abstract
 Factory, \code{AbstractFactory} declares \code{newProductA()}, \code{newProductB()}, and so on,
 and each factory variant (\code{FactoryVariant1}, \code{FactoryVariant2}) realizes all of them so
-that its products match, like the normal, blue, and silver monster variants in the notes'
-dungeon example.
+that its products match, like the normal, blue, and silver monster variants of a
+dungeon game.
 
 \problem{6.6}
-\begin{statement}Name the parts of the Factory Method pattern, using the lecture notes' terms.\end{statement}
+\begin{statement}Name the parts of the Factory Method pattern.\end{statement}
 \answerhead Product, product realizations, factory, factory method, and factory specializations.
 \explhead The product is the abstraction returned by the factory method; the product
 realizations are the concrete classes created; the factory is the class that creates products;
@@ -1720,9 +1717,9 @@ specializations are subclasses of the factory that override the factory method.
 \answerhead Every new type forces an edit of the \code{when}; Factory Method, Strategy, and
 State remove it.
 \explhead Editing the \code{when} for every new type violates the Open/Closed Principle, and the
-class depends on every concrete class, which violates the Dependency Inversion Principle. The
-lecture notes also call introspective checks such as \code{b is Book} inside a \code{when} a
-``symptom of smelly design.'' Factory Method removes the smell when the \code{when} chooses which
+class depends on every concrete class, which violates the Dependency Inversion Principle. Introspective
+checks such as \code{b is Book} inside a \code{when} are
+a symptom of smelly design. Factory Method removes the smell when the \code{when} chooses which
 object to create; Strategy or State removes it when the \code{when} chooses which behaviour to
 perform; and in simple cases, giving each class its own overridden method is enough.
 
@@ -1837,9 +1834,9 @@ class BoldDecorator(private val inner: PlainText) : Text {
 abstraction \code{Text}, so decorators cannot be stacked. Fix: \code{private val inner: Text}.
 \explhead Because \code{inner} must be a \code{PlainText}, a decorator cannot wrap another
 decorator: \code{ItalicDecorator(BoldDecorator(PlainText("hi")))} does not compile, since a
-\code{BoldDecorator} is not a \code{PlainText}. The lecture notes require combinations such as
-``bordered fancy'' sentences, so stacking is the whole point of the pattern. Depending on a
-concrete class also violates the Dependency Inversion Principle. (In the notes' version, the
+\code{BoldDecorator} is not a \code{PlainText}. Combinations such as
+``bordered and indented'' are required, so stacking is the whole point of the pattern. Depending on a
+concrete class also violates the Dependency Inversion Principle. (In the standard version, the
 wrapped object is a \code{protected} attribute named \code{wrappedObject}.)
 
 \problem{Bug 2 (Broken Template Method)}
@@ -1879,11 +1876,11 @@ class NewsAgency {
 \end{statement}
 \answerhead (1) It holds only one subscriber instead of a list. (2) It depends on the concrete
 class \code{NewsChannel} instead of an \code{Observer} abstraction.
-\explhead In the lecture notes, a publisher keeps a \emph{list} of observers with
+\explhead In Observer, a publisher keeps a \emph{list} of observers with
 \code{subscribe}, \code{unsubscribe}, and \code{notifyObservers}, and every observer realizes an
 \code{Observer} abstraction with an \code{update} method. This class can notify only one
 subscriber; it should keep a \code{mutableListOf<Observer>()} and loop over it. Because it uses
-\code{NewsChannel} directly, other kinds of subscribers (such as the notes' email subscriber or
+\code{NewsChannel} directly, other kinds of subscribers (such as an email subscriber or a
 file logger) cannot be added without changing \code{NewsAgency}, which violates the Dependency
 Inversion and Open/Closed Principles. (The operator \code{?.} in the given code means ``call
 \code{receive} only if \code{subscriber} is not null.'')
@@ -1912,8 +1909,8 @@ class SetVolumeCommand(private val speaker: Speaker, private val newLevel: Int) 
     }
 }
 \end{kt}
-\explhead The lecture notes say each command stores a \emph{backup} of its receiver, and
-``undoing a command will be as simple as restoring the receiver to its backup.'' The original
+\explhead Each command should store a \emph{backup} of its receiver, so that undoing the
+command is simply restoring the receiver to its backup. The original
 always sets the volume to 0, so if the volume was 70 and the command changed it to 90, undo
 produces 0 instead of 70. Here \code{speaker} is the receiver; an invoker would keep a command
 history and call \code{undo()} on the most recent command.
@@ -1927,7 +1924,7 @@ body \{\}} because payroll accounts earn no interest. Does this violate \textbf{
 \textbf{OCP}? Justify your answer (based on CMSC 23 lecture notes).
 \end{statement}
 \answerhead It violates \textbf{neither}.
-\explhead This is the lecture notes' own OCP example. \code{Bank} originally used an
+\explhead This is the standard OCP example. \code{Bank} originally used an
 \code{if}-\code{else} on the account type; the fix gives the abstraction \code{Account} an
 abstract \code{applyMonthlyChange()}, which \code{CreditAccount} implements by applying interest,
 \code{DebitAccount} by applying interest and deactivating itself if under-balanced, and
@@ -1946,7 +1943,7 @@ variable and discards it when \code{save()} finishes. Is the UML arrow
 Dependency)? Why?
 \end{statement}
 \answerhead \textbf{Weak dependency} (\code{FileManager ..> TempBuffer}).
-\explhead The lecture notes say that in a weak dependency, the client merely \emph{uses}
+\explhead In a weak dependency, the client merely \emph{uses}
 instances of the dependency as parameters, local variables, or return types. Composition is a
 \emph{structural} dependency in which the client \emph{owns} the instances: they are stored as
 attributes and cease to exist with the client. \code{TempBuffer} is never stored as an attribute;
@@ -1957,7 +1954,7 @@ it exists only while \code{save} runs.
 \answerhead Choose Composite for a tree in which an item can contain many children and single
 items and groups are treated the same way; choose Decorator to add behaviour to one object by
 wrapping it.
-\explhead In the notes' Composite (an optional topic), a \code{Component} abstraction is realized
+\explhead In Composite, a \code{Component} abstraction is realized
 by a \code{Leaf} and a \code{Composite}, and the composite keeps its \code{children} with
 \code{addChild()} and \code{removeChild()}; folders containing files and folders are the classic
 example. A decorator, by contrast, wraps exactly one \code{wrappedObject}. Both contain objects
@@ -1967,7 +1964,7 @@ of their own type, but a composite holds a list, while a decorator holds one.
 \begin{statement}When would you choose \textbf{Abstract Factory} over \textbf{Factory Method}?\end{statement}
 \answerhead Choose Abstract Factory when you must create a family of several different products
 that must match; choose Factory Method when specializations decide only one kind of product.
-\explhead In the notes' dungeon example, a normal, blue, or silver dungeon must produce matching
+\explhead In a dungeon game, a normal, blue, or silver dungeon must produce matching
 Bokoblins, Moblins, and Lizalfos. \code{AbstractFactory} declares one factory method per product
 (\code{newProductA()}, \code{newProductB()}), and each factory variant realizes all of them for
 one family, so new variants can be added ``without touching any existing code.'' Factory Method,
@@ -2024,10 +2021,9 @@ class TrafficLight {                                        // the context
 }
 \end{kt}
 \explhead The original stores the state as a string and repeats a \code{when} on it in every
-method. The lecture notes describe State as follows: a context owns a \code{currentState}; an
+method. In the State pattern, a context owns a \code{currentState}; an
 abstraction \code{State} declares the state-dependent methods; there is one realization per
-state; and ``the state may be required to contain a backreference to the context object that
-owns it,'' so that a state can switch the context to the next state. (The notes' example is
+state; and the state may hold a backreference to the context object that owns it, so that a state can switch the context to the next state. (A classic example is
 \code{Matter}, whose states react differently to \code{heat()} and \code{cool()}.) Here
 \code{TrafficLight} is the context, \code{LightState} is the state abstraction, and
 \code{RedState}, \code{GreenState}, and \code{YellowState} are its realizations.
@@ -2044,15 +2040,14 @@ the state objects themselves use the backreference to replace the context's
 
 \subsection{Design patterns at a glance}
 
-The role names below are the ones used in the lecture notes. The notes classify patterns as
+Patterns are classified as
 \emph{creational} (object creation mechanisms), \emph{structural} (assembling objects and
 classes into larger structures), and \emph{behavioral} (communication and the assignment of
-responsibilities between objects). Patterns marked ``optional'' are optional readings in the
-notes.
+responsibilities between objects). Patterns marked ``optional'' are optional readings.
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
 \toprule
-Pattern & Purpose & Parts (notes' terms) & How to recognise it \\
+Pattern & Purpose & Parts & How to recognise it \\
 \midrule
 \endhead
 Factory Method (creational) & Let factory specializations decide which product realization to
@@ -2067,8 +2062,8 @@ Abstract Factory (creational) & Create matching families of products. &
 one realization per family. \\
 \midrule
 Singleton (creational, optional) & Guarantee exactly one instance. & A static attribute holds
-the instance, a builder creates it lazily, and the constructor is private. & The notes call
-singletons ``usually symptoms of bad design.'' \\
+the instance, a builder creates it lazily, and the constructor is private. & Singletons are usually
+a symptom of bad design. \\
 \midrule
 Decorator (structural) & Add extra behaviour to an object by wrapping it, in any combination. &
 Simple class, \code{BaseDecorator} (abstract, specializes the simple class, \code{protected}
@@ -2117,16 +2112,16 @@ abstraction with \code{newIterator()}. & A \code{while (i.hasNext())} loop calli
 \bottomrule
 \end{longtable}
 
-\subsection{The SOLID principles (as stated in the lecture notes)}
+\subsection{The SOLID principles}
 \begin{description}[style=nextline]
   \item[Single Responsibility Principle (SRP)] ``Objects should have cohesive and complete
-        responsibilities.'' The notes' example is a ``God class'' \code{LibraryCard} whose
+        responsibilities.'' Example: a ``God class'' \code{LibraryCard} whose
         \code{penalty} method uses a \code{when} with \code{b is Book}, \code{b is Periodical},
         and \code{b is PC} to decide due dates. The fix assigns each responsibility to the class
         that owns the data: date arithmetic belongs to \code{Date}, and each realization of
         \code{BorrowableItem} computes its own penalty.
   \item[Open/Closed Principle (OCP)] ``Classes should be open to extension and closed to
-        modification''; instead of changing a class, you should extend it. The notes' example is
+        modification''; instead of changing a class, you should extend it. Example:
         \code{Bank}, which originally used an \code{if}-\code{else} on the account type and is
         fixed by giving \code{Account} an abstract \code{applyMonthlyChange()} that each account
         type overrides.
@@ -2135,24 +2130,24 @@ abstraction with \code{newIterator()}. & A \code{while (i.hasNext())} loop calli
         working when it is given any realization of that abstraction, as \code{ff} keeps working
         for every realization of \code{Foo}.
   \item[Interface Segregation Principle (ISP)] ``A client shouldn't be forced to implement
-        methods that it doesn't use.'' The notes' fix is to split a large abstraction into small
+        methods that it doesn't use.'' The fix is to split a large abstraction into small
         \emph{role interfaces}, such as a \code{BreakableProp} instead of putting
         \code{breakProp()} into every \code{Prop}, while warning against creating too many tiny
         interfaces.
   \item[Dependency Inversion Principle (DIP)] ``Object relationships should depend on
-        abstractions instead of implementations.'' The notes' example is a
+        abstractions instead of implementations.'' Example: a
         \code{borrowerReport()} that should call \code{item.commonName()} on the
         \code{BorrowableItem} abstraction instead of reading \code{item.title} from the concrete
         class \code{Book}.
 \end{description}
 
 \subsection{Class relationships and UML}
-The lecture notes divide relationships into \emph{type} relationships and \emph{dependency}
-relationships. Their class diagrams follow PlantUML, whose arrow notation is shown below.
+Relationships are divided into \emph{type} relationships and \emph{dependency}
+relationships. Class diagrams follow PlantUML, whose arrow notation is shown below.
 \begin{center}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
 \toprule
-Relationship & PlantUML & Meaning in the notes, and Kotlin evidence \\
+Relationship & PlantUML & Meaning and Kotlin evidence \\
 \midrule
 Realization & \code{..|>} & A concrete class realizes an abstraction: \code{class BarX : Foo}. \\
 Specialization & \code{--|>} & One class extends another (also called extension or
@@ -2166,9 +2161,9 @@ ceases to exist with the client (it is usually created inside the client). \\
 \bottomrule
 \end{tabular}
 \end{center}
-The notes' example is a \code{DragonPriest}: its mask and staff can be dropped and picked up by
+Example: a \code{DragonPriest}: its mask and staff can be dropped and picked up by
 others, so they are \emph{aggregated}, while its character model exists only as long as the
-priest does, so it is \emph{composed}. In the notes' UML, abstract methods, abstractions, and
+priest does, so it is \emph{composed}. In UML, abstract methods, abstractions, and
 abstract classes are written in italics, and types are written after a colon.
 
 \subsection{Exam-day checklist}
@@ -2188,7 +2183,7 @@ abstract classes are written in italics, and types are written after a colon.
   \item Build strings with \code{for} loops and \code{+}, as the exam's \code{Line} class does.
   \item In Factory Method, add a factory method that returns the product abstraction, replace
         the constructor calls with it, and create one factory specialization per extra product
-        realization. Name the parts with the notes' words: factory, factory method, factory
+        realization. Name the parts: factory, factory method, factory
         specialization, product, product realization.
   \item A complete OCP answer names the class that must be edited and the reason: ``adding a
         new product realization requires modifying the \code{when} inside class X; with the

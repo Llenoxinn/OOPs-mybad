@@ -71,7 +71,7 @@ class EmailNotification(val message: String) : Notification {
     }
 }
 
-// Factory (a concrete superclass, like Shipment in the lecture notes)
+// Factory (a concrete superclass)
 open class Notifier {
     // Factory method: returns the product abstraction Notification
     open fun newNotification(message: String): Notification {
@@ -84,7 +84,7 @@ open class Notifier {
     }
 }
 
-// Factory specialization (like ExpressShipment in the lecture notes)
+// Factory specialization
 class EmailNotifier : Notifier() {
     override fun newNotification(message: String): Notification {
         return EmailNotification(message)

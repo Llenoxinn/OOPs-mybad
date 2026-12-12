@@ -151,7 +151,7 @@ val list = listOf(a, b, d, Rect(1, 1))
 
 ## 4. Coding: Write the Specialization
 
-Each problem follows the IndentedLine template. All answers use only plain parameters, `val` attributes, `for` loops, `+`, and `super` — the same tools as the exam's `Line` class and the lecture notes.
+Each problem follows the IndentedLine template. All answers use only plain parameters, `val` attributes, `for` loops, `+`, and `super` — the same tools as the exam's `Line` class.
 ```kotlin
 class Child(inheritedParam: T, val newAttribute: U) : Parent(inheritedParam) {
     override fun method(): R { /* use super.method() */ }
@@ -207,7 +207,7 @@ class ReversedLine(words: List<String>) : Line(words) {
     }
 }
 ```
-`super.display()` cannot reorder the words, so the override builds the string itself, walking the indices backwards with `downTo` (used in the lecture notes) and removing the last space with `dropLast(1)` like `Line` does.
+`super.display()` cannot reorder the words, so the override builds the string itself, walking the indices backwards with `downTo` and removing the last space with `dropLast(1)` like `Line` does.
 </details>
 
 ### 4.4 `DiscountedProduct`
@@ -256,7 +256,7 @@ To extend `IndentedLine`, it must first be declared `open class IndentedLine` (K
 
 ---
 
-## 5. Design Patterns: Refactor & Name the Parts (lecture-notes terms)
+## 5. Design Patterns: Refactor & Name the Parts
 
 ### 5.1 Factory Method — Documents
 ```kotlin
@@ -315,7 +315,7 @@ class EmailNotifier : Notifier() {
 <details><summary>▶ Answer</summary>
 
 1. `Notifier` isn't `open` → `EmailNotifier` can't extend it (**compile error**; classes are final by default).
-2. The factory method returns the concrete `SMSNotification`, so the override returning `EmailNotification` is rejected (**compile error**). The notes say the factory method is "specified to return the abstraction `Product`" → return type must be `Notification`.
+2. The factory method returns the concrete `SMSNotification`, so the override returning `EmailNotification` is rejected (**compile error**). A factory method must return the product abstraction → return type must be `Notification`.
 
 With both fixed, it is exactly the mock exam's answer.
 </details>
@@ -347,12 +347,12 @@ class Checkout(var strategy: ShippingStrategy) {
 }
 // val c = Checkout(Standard()); c.fee(2.0) == 70.0; c.strategy = Express(); c.fee(2.0) == 150.0
 ```
-Lecture-notes Strategy: a `Strategy` abstraction with `execute(...)`, one realization per strategy, and a class that holds a strategy and calls `strategy.execute(...)`. Here: abstraction `ShippingStrategy`, realizations `Standard`/`Express`/`Pickup`, used by `Checkout`.
+Strategy: a `Strategy` abstraction with `execute(...)`, one realization per strategy, and a class that holds a strategy and calls `strategy.execute(...)`. Here: abstraction `ShippingStrategy`, realizations `Standard`/`Express`/`Pickup`, used by `Checkout`.
 **Factory Method vs Strategy:** in FM a *subclass of the factory* decides which object to *create*; in Strategy the class *holds* a strategy object and *delegates* a calculation to it (swappable any time).
 </details>
 
 ### 5.4 Decorator — Line formatting
-Instead of `IndentedLine`, `BorderedLine`, `IndentedBorderedLine`, `NumberedBorderedLine`…, how does the lecture notes' Decorator avoid the class explosion? Sketch it.
+Instead of `IndentedLine`, `BorderedLine`, `IndentedBorderedLine`, `NumberedBorderedLine`…, how does Decorator avoid the class explosion? Sketch it.
 
 <details><summary>▶ Answer</summary>
 
@@ -379,7 +379,7 @@ class IndentDecorator(wrappedObject: Line, val nSpaces: Int) : BaseDecorator(wra
 // IndentDecorator(BorderedLine(plain), 2).display()  → "  [hi you]"
 // BorderedLine(IndentDecorator(plain, 2)).display()  → "[  hi you]"
 ```
-Notes' parts: the simple class (`Line`), an abstract `BaseDecorator` that **specializes** it and keeps a **`protected` `wrappedObject`**, and decorators that call `wrappedObject`'s version and then add something extra. One class per feature instead of one per combination (2ⁿ). Order of wrapping matters.
+Parts: the simple class (`Line`), an abstract `BaseDecorator` that **specializes** it and keeps a **`protected` `wrappedObject`**, and decorators that call `wrappedObject`'s version and then add something extra. One class per feature instead of one per combination (2ⁿ). Order of wrapping matters.
 </details>
 
 ### 5.5 Template Method — spot it
@@ -396,7 +396,7 @@ a) Which pattern? b) Which is the template method? c) Which steps *must* be impl
 
 <details><summary>▶ Answer</summary>
 
-a) Template Method. b) `generate()` (not `open`, so the order of steps is fixed). c) `body()` is an abstract step with no default → must be implemented; `header()`/`footer()` are concrete steps with defaults → may be overridden. (The notes: make a step abstract when it has no default.) d)
+a) Template Method. b) `generate()` (not `open`, so the order of steps is fixed). c) `body()` is an abstract step with no default → must be implemented; `header()`/`footer()` are concrete steps with defaults → may be overridden. (Make a step abstract when it has no default.) d)
 ```
 === REPORT ===
 Sales: 100
@@ -438,7 +438,7 @@ class HeatAlarm : TempObserver {
     }
 }
 ```
-Notes' parts: a **publisher** with `subscribe`/`unsubscribe`/`notifyObservers`, and an **observer (subscriber)** abstraction with `update(...)`.
+Parts: a **publisher** with `subscribe`/`unsubscribe`/`notifyObservers`, and an **observer (subscriber)** abstraction with `update(...)`.
 </details>
 
 ---
@@ -447,10 +447,10 @@ Notes' parts: a **publisher** with `subscribe`/`unsubscribe`/`notifyObservers`, 
 
 1. Why must `Line` be declared `open` for `IndentedLine` to compile?
 2. Difference between `class B : A(12)` and `class B(x: Int) : A(x)`?
-3. What is run-time polymorphism, and which two relationships achieve it (lecture notes)? Example from the mock exam.
+3. What is run-time polymorphism, and which two relationships achieve it? Example from the mock exam.
 4. Which SOLID principle does `ff(l: List<Foo>)` demonstrate, and why?
 5. How does Factory Method differ from Abstract Factory?
-6. Name the parts of Factory Method in the lecture notes' terms.
+6. Name the parts of Factory Method.
 7. Why is a `when` on a type code a code smell? Which patterns remove it?
 
 <details><summary>▶ Answer</summary>
@@ -459,9 +459,9 @@ Notes' parts: a **publisher** with `subscribe`/`unsubscribe`/`notifyObservers`, 
 2. The first always passes 12 (`B` takes no args, so `B(5)` fails); the second forwards a caller-supplied value.
 3. The version of a method that runs is chosen by the object's **actual** class at run time; achieved through **specialization** and **realization**. `val q: Q = S(); q.yyy()` prints `bar`.
 4. **DIP** ("depend on abstractions instead of implementations"): `ff` uses only `Foo`. Also **OCP** (new `Foo` realizations need no change to `ff`) and **LSP** (any realization can be substituted).
-5. FM: **one** factory method, overridden by factory specializations. AF: an `AbstractFactory` with **several** factory methods (`newProductA()`, `newProductB()`), realized by factory variants that each create a matching family (the notes' dungeon monster variants).
+5. FM: **one** factory method, overridden by factory specializations. AF: an `AbstractFactory` with **several** factory methods (`newProductA()`, `newProductB()`), realized by factory variants that each create a matching family (e.g. matching dungeon monster variants).
 6. Product, product realizations, factory, factory method, factory specializations.
-7. Every new type forces editing the `when` (OCP violation) and couples the class to all concretes (DIP); the notes call `is`-checks in a `when` a "symptom of smelly design". Factory Method (creation), Strategy / State (behaviour), or plain overriding.
+7. Every new type forces editing the `when` (OCP violation) and couples the class to all concretes (DIP); `is`-checks in a `when` are a symptom of smelly design. Factory Method (creation), Strategy / State (behaviour), or plain overriding.
 </details>
 
 ---
@@ -474,5 +474,5 @@ Notes' parts: a **publisher** with `subscribe`/`unsubscribe`/`notifyObservers`, 
 - [ ] Declared type decides **what compiles**; the actual object decides **what runs**.
 - [ ] Specialization template: plain param for inherited attributes, `val` for new attributes, `override`, `super.method()`.
 - [ ] Build strings with `for` loops and `+`, like the exam's `Line` class.
-- [ ] Factory Method in the notes' words: factory, factory method (returns the product abstraction), factory specialization, product, product realization.
+- [ ] Factory Method parts: factory, factory method (returns the product abstraction), factory specialization, product, product realization.
 - [ ] OCP answer = "adding a new type requires modifying the `when` in existing class X; with the pattern we extend instead".
