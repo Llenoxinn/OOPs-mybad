@@ -14,6 +14,7 @@ A structured, self-contained study repository featuring clear lecture notes, run
 
 - **Short on time or feeling overwhelmed?** Read **[`MASTER_REVIEWER.md`](MASTER_REVIEWER.md)** — the entire course (C/C++→Kotlin bridge, OOP, UML, SOLID, all 10 Core Design Patterns, code skeletons, and exam traps) compacted into **one single file**.
 - **Want to test yourself right away?** Open [`07-exam-reviewer/FLASHCARDS.md`](07-exam-reviewer/FLASHCARDS.md) and [`07-exam-reviewer/MOCK_EXAM.md`](07-exam-reviewer/MOCK_EXAM.md).
+- **Want everything in one printable PDF?** Open [`07-exam-reviewer/latex/LE2_COMPLETE_REVIEWER.pdf`](07-exam-reviewer/latex/LE2_COMPLETE_REVIEWER.pdf): Kotlin syntax for C/C++ programmers, full LE2 solutions, practice drills with solutions, Mock Exam 2 with expanded answers, and a pattern/SOLID/UML reference (source: [`LE2_COMPLETE_REVIEWER.tex`](07-exam-reviewer/latex/LE2_COMPLETE_REVIEWER.tex)).
 - **Reviewing the 2nd Mock Exam (LE2)?** See [`07-exam-reviewer/LE2_MOCK_EXAM_SOLUTIONS.md`](07-exam-reviewer/LE2_MOCK_EXAM_SOLUTIONS.md) for worked answers, then drill with [`LE2_PRACTICE_DRILLS.md`](07-exam-reviewer/LE2_PRACTICE_DRILLS.md).
 - **Want deeper examples or runnable `.kt` files?** Browse any individual module below.
 
