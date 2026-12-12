@@ -9,7 +9,13 @@
 \usepackage{microtype}
 \DisableLigatures[-]{encoding = T1, family = tt*}  % keep "--" as two hyphens in code
 \usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
 \usepackage{listings}
+% Syntax colours (used only inside code listings)
+\definecolor{codekw}{HTML}{1F4E9A}   % keywords: dark blue
+\definecolor{codestr}{HTML}{2E7D32}  % strings: green
+\definecolor{codecmt}{HTML}{8A8A8A}  % comments: grey
+\definecolor{codeid}{HTML}{1A1A1A}   % everything else: near black
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{longtable}
@@ -41,9 +47,10 @@
 
 \lstdefinestyle{base}{
   basicstyle=\ttfamily\small,
-  keywordstyle=\bfseries,
-  stringstyle=\ttfamily,
-  commentstyle=\itshape,
+  keywordstyle=\color{codekw}\bfseries,
+  stringstyle=\color{codestr},
+  commentstyle=\color{codecmt}\itshape,
+  identifierstyle=\color{codeid},
   frame=lines,
   framerule=0.4pt,
   framesep=4pt,
@@ -938,7 +945,7 @@ different behavior for \code{display}. The string returned by the \code{Indented
 attribute called \code{nSpaces} which is set as an integer passed to \code{IndentedLine}'s
 primary constructor (along with the attribute \code{words}). For example, when you call
 \code{display} on an instance of \code{IndentedLine(listOf("Hello","World"), 4)}, it will return
-the string \texttt{"~~~~Hello~World"}.
+the string \mbox{\texttt{"~~~~Hello~World"}}.
 \end{statement}
 \answerhead
 \begin{kt}
@@ -955,7 +962,7 @@ class IndentedLine(words: List<String>, val nSpaces: Int) : Line(words) {
 \explhead The loop runs \code{nSpaces} times and adds one space each time, in the same style as
 the loop in \code{Line.display}. The method then returns those spaces followed by the parent's
 version of the line, so \code{IndentedLine(listOf("Hello","World"), 4).display()} returns
-\texttt{"~~~~Hello~World"}. When \code{nSpaces} is 0, the range \code{1..0} is empty, so no spaces
+\mbox{\texttt{"~~~~Hello~World"}}. When \code{nSpaces} is 0, the range \code{1..0} is empty, so no spaces
 are added. Each part of the header has a reason, and a grader will check all of them:
 \begin{enumerate}
   \item \code{words: List<String>} has \textbf{no} \code{val}. The property \code{words}
@@ -1467,13 +1474,13 @@ class BoxedLine(words: List<String>, val nPad: Int) : Line(words) {
 }
 \end{kt}
 If it extends \code{IndentedLine} instead, \code{IndentedLine} must be declared \code{open}, and
-the output becomes \texttt{"--~~x--"}.
+the output becomes \mbox{\texttt{"--~~x--"}}.
 \explhead One loop builds the dashes, and the same string is placed on both sides. Kotlin
 classes are final by default, so \code{IndentedLine} can only be specialized after it is
 declared \code{open class IndentedLine}. The header then becomes
 \code{class BoxedLine(words: List<String>, val nPad: Int) : IndentedLine(words, nPad)}. In that
 case, \code{super.display()} already contains the two spaces of indentation, so the dashes are
-placed around \texttt{"~~x"}.
+placed around \mbox{\texttt{"~~x"}}.
 
 \subsection{Drill 5: Design pattern refactoring}
 
@@ -1639,8 +1646,8 @@ a \code{BaseDecorator} that specializes the simple class (\code{Line}), keeps a
 Each decorator calls \code{wrappedObject}'s version and then adds its own extra behaviour.
 Because a decorator is itself a \code{Line}, decorators can wrap each other in any order:
 with \code{val plain = Line(listOf("hi", "you"))},
-\code{IndentDecorator(BorderedLine(plain), 2).display()} returns \texttt{"~~[hi~you]"}, while
-\code{BorderedLine(IndentDecorator(plain, 2)).display()} returns \texttt{"[~~hi~you]"}.
+\code{IndentDecorator(BorderedLine(plain), 2).display()} returns \mbox{\texttt{"~~[hi~you]"}}, while
+\code{BorderedLine(IndentDecorator(plain, 2)).display()} returns \mbox{\texttt{"[~~hi~you]"}}.
 
 \problem{5.5}
 \begin{statement}
