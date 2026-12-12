@@ -1,6 +1,7 @@
 # LE2 Practice Drills — Problems in the Same Style as the 2nd Mock Exam
 
 > Same format as the LE2 handout: **trace the output → write a subclass → refactor into a pattern and name the roles**. Answers are hidden in `▶ Answer` blocks — try first, then check.
+> Full PDF version (problem → answer → explanation): [`latex/LE2_COMPLETE_REVIEWER.pdf`](latex/LE2_COMPLETE_REVIEWER.pdf)
 > Worked solutions to the original handout: [`LE2_MOCK_EXAM_SOLUTIONS.md`](LE2_MOCK_EXAM_SOLUTIONS.md)
 
 ---
@@ -86,7 +87,7 @@ class O : N() {
 3. **P-bye**
 4. **M-hi/N-bye** — `both()` is in P, but `hi()`/`bye()` inside it dispatch on the **runtime** object (N). This is the #1 trap.
 5. **O-hi+M-hi/N-bye** — `super.hi()` in O means "the version in N's chain" → M's.
-6. **O-hi+M-hi** — dynamic dispatch.
+6. **O-hi+M-hi** — the actual object is an `O`, so its override runs (run-time polymorphism).
 7. **Compile error** — declared type `P` has no `extra()`.
 8. **N-extra** — inherited.
 </details>
@@ -150,25 +151,30 @@ val list = listOf(a, b, d, Rect(1, 1))
 
 ## 4. Coding: Write the Specialization
 
-Each problem follows the IndentedLine template:
+Each problem follows the IndentedLine template. All answers use only plain parameters, `val` attributes, `for` loops, `+`, and `super` — the same tools as the exam's `Line` class and the lecture notes.
 ```kotlin
-class Child(inherited: T, val extra: U) : Parent(inherited) {
+class Child(inheritedParam: T, val newAttribute: U) : Parent(inheritedParam) {
     override fun method(): R { /* use super.method() */ }
 }
 ```
 
-### 4.1 `ShoutedLine`
-Using the `Line` class from the exam, write `ShoutedLine` whose `display()` returns the line in UPPERCASE followed by `nBangs` exclamation marks. `ShoutedLine(listOf("hi","there"), 3).display()` → `"HI THERE!!!"`.
+### 4.1 `ExclaimedLine`
+Using the `Line` class from the exam, write `ExclaimedLine`, whose `display` returns the line followed by `nBangs` exclamation marks. `ExclaimedLine(listOf("hi","there"), 3).display()` → `"hi there!!!"`.
 
 <details><summary>▶ Answer</summary>
 
 ```kotlin
-class ShoutedLine(words: List<String>, val nBangs: Int) : Line(words) {
+class ExclaimedLine(words: List<String>, val nBangs: Int) : Line(words) {
     override fun display(): String {
-        return super.display().uppercase() + "!".repeat(nBangs)
+        var bangs = ""
+        for (i in 1..nBangs) {
+            bangs = bangs + "!"
+        }
+        return super.display() + bangs
     }
 }
 ```
+The loop adds one `!` per repetition, and the result goes *after* the parent's line.
 </details>
 
 ### 4.2 `NumberedLine`
@@ -178,7 +184,9 @@ class ShoutedLine(words: List<String>, val nBangs: Int) : Line(words) {
 
 ```kotlin
 class NumberedLine(words: List<String>, val lineNo: Int) : Line(words) {
-    override fun display(): String = "$lineNo: " + super.display()
+    override fun display(): String {
+        return "$lineNo: " + super.display()
+    }
 }
 ```
 </details>
@@ -190,10 +198,16 @@ class NumberedLine(words: List<String>, val lineNo: Int) : Line(words) {
 
 ```kotlin
 class ReversedLine(words: List<String>) : Line(words) {
-    override fun display(): String = Line(words.reversed()).display()
+    override fun display(): String {
+        var concatenation = ""
+        for (i in words.size - 1 downTo 0) {
+            concatenation = concatenation + words[i] + " "
+        }
+        return concatenation.dropLast(1)
+    }
 }
 ```
-or build the string with a loop over `words.reversed()` then `dropLast(1)`. (`super.display()` alone can't reorder, so reuse `Line` on a reversed list.)
+`super.display()` cannot reorder the words, so the override builds the string itself, walking the indices backwards with `downTo` (used in the lecture notes) and removing the last space with `dropLast(1)` like `Line` does.
 </details>
 
 ### 4.4 `DiscountedProduct`
@@ -210,29 +224,39 @@ Write `DiscountedProduct` with an attribute `percent: Int`. `total` applies the 
 
 ```kotlin
 class DiscountedProduct(name: String, price: Double, val percent: Int) : Product(name, price) {
-    override fun total(qty: Int): Double = super.total(qty) * (100 - percent) / 100
-    override fun label(): String = super.label() + " (-$percent%)"
+    override fun total(qty: Int): Double {
+        return super.total(qty) * (100 - percent) / 100
+    }
+    override fun label(): String {
+        return super.label() + " (-$percent%)"
+    }
 }
 ```
-`30.0 * 80 / 100 = 24.0` ✓
+`30.0 * 80 / 100 = 24.0` ✓. `name` and `price` have no `val` because they are already attributes of `Product`.
 </details>
 
 ### 4.5 `BoxedLine` (harder)
-`display()` wraps the line with `nPad` dashes on each side: `BoxedLine(listOf("x"), 2).display()` → `"--x--"`. Then: what does `IndentedLine(listOf("x"), 1)` print if you change `BoxedLine` to extend `IndentedLine` instead (and pass `nPad` as `nSpaces` too)?
+`display()` wraps the line with `nPad` dashes on each side: `BoxedLine(listOf("x"), 2).display()` → `"--x--"`. Then: what must change, and what is the output, if `BoxedLine` extends `IndentedLine(words, nPad)` instead of `Line`?
 
 <details><summary>▶ Answer</summary>
 
 ```kotlin
 class BoxedLine(words: List<String>, val nPad: Int) : Line(words) {
-    override fun display(): String = "-".repeat(nPad) + super.display() + "-".repeat(nPad)
+    override fun display(): String {
+        var dashes = ""
+        for (i in 1..nPad) {
+            dashes = dashes + "-"
+        }
+        return dashes + super.display() + dashes
+    }
 }
 ```
-If `class BoxedLine(words: List<String>, val nPad: Int) : IndentedLine(words, nPad)` (IndentedLine must be made `open`), then `super.display()` already has the indent: `BoxedLine(listOf("x"), 2).display()` → `"--  x--"`. Note IndentedLine must be `open` — Kotlin classes are **final by default**.
+To extend `IndentedLine`, it must first be declared `open class IndentedLine` (Kotlin classes are **final by default**). Then `super.display()` already includes the indent, so `BoxedLine(listOf("x"), 2).display()` → `"--  x--"`.
 </details>
 
 ---
 
-## 5. Design Patterns: Refactor & Name the Roles
+## 5. Design Patterns: Refactor & Name the Parts (lecture-notes terms)
 
 ### 5.1 Factory Method — Documents
 ```kotlin
@@ -256,45 +280,47 @@ a) Apply Factory Method (change only `Editor`, add classes). b) Factory method n
 <details><summary>▶ Answer</summary>
 
 ```kotlin
-abstract class Editor {
-    abstract fun createDocument(path: String): Document
+open class Editor {
+    open fun newDocument(path: String): Document {
+        return PdfDoc(path)
+    }
     fun openFile(path: String): String {
-        val doc = createDocument(path)
+        val doc = newDocument(path)
         return "Editor: " + doc.open()
     }
 }
-class PdfEditor : Editor() {
-    override fun createDocument(path: String): Document = PdfDoc(path)
-}
 class WordEditor : Editor() {
-    override fun createDocument(path: String): Document = WordDoc(path)
+    override fun newDocument(path: String): Document {
+        return WordDoc(path)
+    }
 }
 ```
-b) `createDocument` c) `Editor` (creator), `PdfEditor`, `WordEditor` (concrete creators) d) `Document` (product), `PdfDoc`, `WordDoc` (concrete products) e) Adding `ExcelDoc` requires editing the `when` inside `Editor.openFile` — modification, not extension.
+b) `newDocument` c) `Editor` (factory) and `WordEditor` (factory specialization) d) `Document` (product abstraction), `PdfDoc`, `WordDoc` (product realizations) e) Adding `ExcelDoc` requires editing the `when` inside `Editor.openFile` — the factory is modified instead of extended. (Abstract variant with `PdfEditor` + `WordEditor` is equally correct.)
 </details>
 
 ### 5.2 Factory Method — spot the mistakes
 A classmate submitted this. List every problem.
 ```kotlin
 class Notifier {
-    open fun createNotification(message: String): SMSNotification = SMSNotification(message)
+    open fun newNotification(message: String): SMSNotification = SMSNotification(message)
     fun sendNotification(message: String, recipient: String) {
-        createNotification(message).send(recipient)
+        newNotification(message).send(recipient)
     }
 }
 class EmailNotifier : Notifier() {
-    override fun createNotification(message: String) = EmailNotification(message)
+    override fun newNotification(message: String) = EmailNotification(message)
 }
 ```
 
 <details><summary>▶ Answer</summary>
 
-1. `Notifier` isn't `open`/`abstract` → `EmailNotifier` can't extend it (**compile error**).
-2. Return type is the concrete `SMSNotification`, not the `Notification` interface → `EmailNotifier`'s override returning `EmailNotification` is an incompatible return type (**compile error**). The factory method must return the **product interface**.
-3. Design: better to make `Notifier` abstract with `abstract fun createNotification(...): Notification` and add `SMSNotifier`, so the base class isn't secretly coupled to SMS.
+1. `Notifier` isn't `open` → `EmailNotifier` can't extend it (**compile error**; classes are final by default).
+2. The factory method returns the concrete `SMSNotification`, so the override returning `EmailNotification` is rejected (**compile error**). The notes say the factory method is "specified to return the abstraction `Product`" → return type must be `Notification`.
+
+With both fixed, it is exactly the mock exam's answer.
 </details>
 
-### 5.3 Strategy (likely next pattern) — Shipping fees
+### 5.3 Strategy — Shipping fees
 ```kotlin
 class Checkout {
     fun fee(method: Int, kg: Double): Double = when (method) {
@@ -304,45 +330,56 @@ class Checkout {
     }
 }
 ```
-Refactor with Strategy so the method can be **swapped at runtime**. Name the roles.
+Refactor with Strategy so the method can be **swapped at runtime**. Name the parts.
 
 <details><summary>▶ Answer</summary>
 
 ```kotlin
-interface ShippingStrategy { fun fee(kg: Double): Double }
-class Standard : ShippingStrategy { override fun fee(kg: Double) = 50.0 + 10 * kg }
-class Express  : ShippingStrategy { override fun fee(kg: Double) = 120.0 + 15 * kg }
-class Pickup   : ShippingStrategy { override fun fee(kg: Double) = 0.0 }
+interface ShippingStrategy { fun execute(kg: Double): Double }
+class Standard : ShippingStrategy { override fun execute(kg: Double): Double = 50.0 + 10 * kg }
+class Express  : ShippingStrategy { override fun execute(kg: Double): Double = 120.0 + 15 * kg }
+class Pickup   : ShippingStrategy { override fun execute(kg: Double): Double = 0.0 }
 
 class Checkout(var strategy: ShippingStrategy) {
-    fun fee(kg: Double) = strategy.fee(kg)
+    fun fee(kg: Double): Double {
+        return strategy.execute(kg)
+    }
 }
-// val c = Checkout(Standard()); c.strategy = Express()
+// val c = Checkout(Standard()); c.fee(2.0) == 70.0; c.strategy = Express(); c.fee(2.0) == 150.0
 ```
-Context: `Checkout`. Strategy: `ShippingStrategy`. Concrete strategies: `Standard`, `Express`, `Pickup`.
-**Factory Method vs Strategy:** FM *creates an object* via subclass override (inheritance, decided once); Strategy *delegates an algorithm* to an object you hold (composition, swappable at runtime).
+Lecture-notes Strategy: a `Strategy` abstraction with `execute(...)`, one realization per strategy, and a class that holds a strategy and calls `strategy.execute(...)`. Here: abstraction `ShippingStrategy`, realizations `Standard`/`Express`/`Pickup`, used by `Checkout`.
+**Factory Method vs Strategy:** in FM a *subclass of the factory* decides which object to *create*; in Strategy the class *holds* a strategy object and *delegates* a calculation to it (swappable any time).
 </details>
 
 ### 5.4 Decorator — Line formatting
-Instead of `IndentedLine`, `ShoutedLine`, `IndentedShoutedLine`, `ShoutedIndentedNumberedLine`…, how would Decorator avoid the class explosion? Sketch it.
+Instead of `IndentedLine`, `BorderedLine`, `IndentedBorderedLine`, `NumberedBorderedLine`…, how does the lecture notes' Decorator avoid the class explosion? Sketch it.
 
 <details><summary>▶ Answer</summary>
 
 ```kotlin
-interface Displayable { fun display(): String }
-class PlainLine(val words: List<String>) : Displayable {
-    override fun display() = words.joinToString(" ")
+// SimpleClass: Line from the exam
+abstract class BaseDecorator(protected val wrappedObject: Line) : Line(wrappedObject.words) {
+    abstract override fun display(): String
 }
-abstract class LineDecorator(val inner: Displayable) : Displayable
-class Indent(inner: Displayable, val n: Int) : LineDecorator(inner) {
-    override fun display() = " ".repeat(n) + inner.display()
+class BorderedLine(wrappedObject: Line) : BaseDecorator(wrappedObject) {
+    override fun display(): String {
+        return "[" + wrappedObject.display() + "]"
+    }
 }
-class Shout(inner: Displayable) : LineDecorator(inner) {
-    override fun display() = inner.display().uppercase()
+class IndentDecorator(wrappedObject: Line, val nSpaces: Int) : BaseDecorator(wrappedObject) {
+    override fun display(): String {
+        var spaces = ""
+        for (i in 1..nSpaces) {
+            spaces = spaces + " "
+        }
+        return spaces + wrappedObject.display()
+    }
 }
-// Indent(Shout(PlainLine(listOf("hi","you"))), 2).display() → "  HI YOU"
+// val plain = Line(listOf("hi", "you"))
+// IndentDecorator(BorderedLine(plain), 2).display()  → "  [hi you]"
+// BorderedLine(IndentDecorator(plain, 2)).display()  → "[  hi you]"
 ```
-Component: `Displayable`. Concrete component: `PlainLine`. Decorator: `LineDecorator` (wraps **and** implements the component). Concrete decorators: `Indent`, `Shout`. Order matters: `Shout(Indent(...))` gives the same here but not in general.
+Notes' parts: the simple class (`Line`), an abstract `BaseDecorator` that **specializes** it and keeps a **`protected` `wrappedObject`**, and decorators that call `wrappedObject`'s version and then add something extra. One class per feature instead of one per combination (2ⁿ). Order of wrapping matters.
 </details>
 
 ### 5.5 Template Method — spot it
@@ -355,11 +392,11 @@ abstract class Report {
 }
 class SalesReport : Report() { override fun body() = "Sales: 100" }
 ```
-a) Which pattern? b) Which is the template method? c) Which are hooks vs. primitive (required) steps? d) Output of `SalesReport().generate()`?
+a) Which pattern? b) Which is the template method? c) Which steps *must* be implemented and which *may* be overridden? d) Output of `SalesReport().generate()`?
 
 <details><summary>▶ Answer</summary>
 
-a) Template Method. b) `generate()` (non-open, fixes the order of steps). c) `body()` is the abstract **primitive operation** (must override); `header()`/`footer()` are **hooks** (optional overrides with defaults). d)
+a) Template Method. b) `generate()` (not `open`, so the order of steps is fixed). c) `body()` is an abstract step with no default → must be implemented; `header()`/`footer()` are concrete steps with defaults → may be overridden. (The notes: make a step abstract when it has no default.) d)
 ```
 === REPORT ===
 Sales: 100
@@ -367,27 +404,64 @@ Sales: 100
 ```
 </details>
 
----
-
-## 6. Short-Answer Theory (likely 1–2 pointers each)
-
-1. Why must `Line` be declared `open` for `IndentedLine` to compile?
-2. Difference between `class B : A(12)` and `class B(x: Int) : A(x)`?
-3. What is dynamic dispatch? Give an example from the mock exam.
-4. Which SOLID principle does `ff(l: List<Foo>)` demonstrate, and why?
-5. Factory Method uses ______ (inheritance/composition); Abstract Factory uses ______.
-6. Name the four roles of Factory Method.
-7. Why is a `when` on a type code a code smell? Name two patterns that remove it.
+### 5.6 Observer — a weather publisher
+Write a `WeatherPublisher` with a list of observers and `subscribe`, `unsubscribe`, `notifyObservers`. Write an observer that prints the temperature and one that warns above 35.
 
 <details><summary>▶ Answer</summary>
 
-1. Kotlin classes are **final by default**; `open` allows subclassing. Same for methods: `display` must be `open` to be overridden.
-2. The first always passes 12 (B takes no args); the second forwards a caller-supplied value.
-3. The method version is chosen by the object's **runtime** class, not the variable's declared type. `val q: Q = S(); q.yyy()` prints `bar`.
-4. **OCP** (and **DIP**): `ff` depends on the `Foo` abstraction; new `Foo` implementations work without modifying `ff`. Also shows **LSP**: any `Foo` can be substituted.
-5. Inheritance; composition.
-6. Product, Concrete Product, Creator, Concrete Creator.
-7. Every new type forces editing the `when` (OCP violation) and couples the class to all concretes. Factory Method (for creation), Strategy / State (for behaviour), plain polymorphism.
+```kotlin
+interface TempObserver { fun update(temp: Double) }
+
+class WeatherPublisher {
+    private val observers = mutableListOf<TempObserver>()
+    private var temperature = 0.0
+    fun subscribe(o: TempObserver) { observers.add(o) }
+    fun unsubscribe(o: TempObserver) { observers.remove(o) }
+    fun notifyObservers() {
+        for (o in observers) {
+            o.update(temperature)
+        }
+    }
+    fun setTemperature(t: Double) {
+        temperature = t
+        notifyObservers()
+    }
+}
+class Display : TempObserver {
+    override fun update(temp: Double) { println("Now: $temp C") }
+}
+class HeatAlarm : TempObserver {
+    override fun update(temp: Double) {
+        if (temp > 35) {
+            println("WARNING: heat!")
+        }
+    }
+}
+```
+Notes' parts: a **publisher** with `subscribe`/`unsubscribe`/`notifyObservers`, and an **observer (subscriber)** abstraction with `update(...)`.
+</details>
+
+---
+
+## 6. Short-Answer Theory
+
+1. Why must `Line` be declared `open` for `IndentedLine` to compile?
+2. Difference between `class B : A(12)` and `class B(x: Int) : A(x)`?
+3. What is run-time polymorphism, and which two relationships achieve it (lecture notes)? Example from the mock exam.
+4. Which SOLID principle does `ff(l: List<Foo>)` demonstrate, and why?
+5. How does Factory Method differ from Abstract Factory?
+6. Name the parts of Factory Method in the lecture notes' terms.
+7. Why is a `when` on a type code a code smell? Which patterns remove it?
+
+<details><summary>▶ Answer</summary>
+
+1. Kotlin classes are **final by default**; `open` allows specialization. Same for methods: `display` must be `open` to be overridden.
+2. The first always passes 12 (`B` takes no args, so `B(5)` fails); the second forwards a caller-supplied value.
+3. The version of a method that runs is chosen by the object's **actual** class at run time; achieved through **specialization** and **realization**. `val q: Q = S(); q.yyy()` prints `bar`.
+4. **DIP** ("depend on abstractions instead of implementations"): `ff` uses only `Foo`. Also **OCP** (new `Foo` realizations need no change to `ff`) and **LSP** (any realization can be substituted).
+5. FM: **one** factory method, overridden by factory specializations. AF: an `AbstractFactory` with **several** factory methods (`newProductA()`, `newProductB()`), realized by factory variants that each create a matching family (the notes' dungeon monster variants).
+6. Product, product realizations, factory, factory method, factory specializations.
+7. Every new type forces editing the `when` (OCP violation) and couples the class to all concretes (DIP); the notes call `is`-checks in a `when` a "symptom of smelly design". Factory Method (creation), Strategy / State (behaviour), or plain overriding.
 </details>
 
 ---
@@ -395,9 +469,10 @@ Sales: 100
 ## 7. Exam-Day Checklist
 
 - [ ] Tracing: write a value table; assignments happen **before** the `return` below them.
-- [ ] `: Parent(arg)` — the argument is fixed per subclass; child with no params can't take args.
-- [ ] Nearest override up the chain wins; methods called *inside* a parent method still dispatch to the runtime class.
-- [ ] Declared type decides **what compiles**; runtime type decides **what runs**.
-- [ ] Subclass template: plain param for inherited fields, `val` for new attributes, `override`, `super.method()`.
-- [ ] Factory method returns the **interface**; creator is **abstract**; one concrete creator per product; type-code parameter disappears.
-- [ ] OCP answer = "adding a new type requires modifying the `when` in existing class X".
+- [ ] `: Parent(arg)` — the argument is fixed per subclass; a child with no params can't take args.
+- [ ] Nearest override up the chain wins; methods called *inside* a parent method still run the actual object's version.
+- [ ] Declared type decides **what compiles**; the actual object decides **what runs**.
+- [ ] Specialization template: plain param for inherited attributes, `val` for new attributes, `override`, `super.method()`.
+- [ ] Build strings with `for` loops and `+`, like the exam's `Line` class.
+- [ ] Factory Method in the notes' words: factory, factory method (returns the product abstraction), factory specialization, product, product realization.
+- [ ] OCP answer = "adding a new type requires modifying the `when` in existing class X; with the pattern we extend instead".

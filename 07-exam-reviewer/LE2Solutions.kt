@@ -44,7 +44,13 @@ open class Line(val words: List<String>) {
 }
 
 class IndentedLine(words: List<String>, val nSpaces: Int) : Line(words) {
-    override fun display(): String = " ".repeat(nSpaces) + super.display()
+    override fun display(): String {
+        var spaces = ""
+        for (i in 1..nSpaces) {
+            spaces = spaces + " "
+        }
+        return spaces + super.display()
+    }
 }
 
 // ===================== Part C — Factory Method =====================
@@ -65,22 +71,24 @@ class EmailNotification(val message: String) : Notification {
     }
 }
 
-// Creator
-abstract class Notifier {
-    // The factory method
-    abstract fun createNotification(message: String): Notification
+// Factory (a concrete superclass, like Shipment in the lecture notes)
+open class Notifier {
+    // Factory method: returns the product abstraction Notification
+    open fun newNotification(message: String): Notification {
+        return SMSNotification(message)
+    }
 
     fun sendNotification(message: String, recipient: String) {
-        val notification = createNotification(message)
+        val notification = newNotification(message)
         notification.send(recipient)
     }
 }
-// Concrete creators
-class SMSNotifier : Notifier() {
-    override fun createNotification(message: String): Notification = SMSNotification(message)
-}
+
+// Factory specialization (like ExpressShipment in the lecture notes)
 class EmailNotifier : Notifier() {
-    override fun createNotification(message: String): Notification = EmailNotification(message)
+    override fun newNotification(message: String): Notification {
+        return EmailNotification(message)
+    }
 }
 
 fun main() {
@@ -103,6 +111,6 @@ fun main() {
     println("[" + IndentedLine(listOf("Hello", "World"), 4).display() + "]") // [    Hello World]
 
     println("--- Part C ---")
-    val notifiers: List<Notifier> = listOf(SMSNotifier(), EmailNotifier())
+    val notifiers: List<Notifier> = listOf(Notifier(), EmailNotifier())
     for (n in notifiers) n.sendNotification("Exam in 2 days!", "student")
 }
