@@ -19,7 +19,7 @@
 | A7 | `0` (if `v = BarY()`) | `BarY`'s `x` and `y` are hard-coded to `0` |
 | A8 | sum of every element's `f()` | `ff` uses polymorphism over `List<Foo>` |
 | B1 | `IndentedLine` (code below) | override `display()` + reuse `super.display()` |
-| C | factory method `newNotification` in `Notifier` + factory specialization `EmailNotifier` | Factory Method (lecture-notes terms) |
+| C | factory method `newNotification` in `Notifier` + factory specialization `EmailNotifier` | Factory Method |
 
 > ⚠️ **The handout never defines `u`, `v`, `w`.** On the real exam they will be given (e.g. `val u = BarX(3, 4)`, `val v = BarY()`, `val w = listOf(u, v)`). The *method* below works for any values.
 
@@ -174,7 +174,7 @@ class IndentedLine(words: List<String>, val nSpaces: Int) : Line(words) {
 
 `IndentedLine(listOf("Hello", "World"), 4).display()` → `"    Hello World"` (4 spaces).
 
-The loop builds the spaces in the same style as the loop in `Line.display`, which is how the lecture notes build strings. (`1..0` is an empty range, so `nSpaces = 0` correctly adds nothing.)
+The loop builds the spaces in the same style as the loop in `Line.display`. (`1..0` is an empty range, so `nSpaces = 0` correctly adds nothing.)
 
 **What the grader checks — and the mistakes that cost points:**
 
@@ -187,7 +187,7 @@ The loop builds the spaces in the same style as the loop in `Line.display`, whic
 | `super.display()` | copy-pasting the loop | Reuse — that's the point of a specialization. |
 | Return a `String` | `println(...)` inside `display` | The spec says display **returns** a string. |
 
-**UML of the relationship:** `IndentedLine --|> Line` (specialization, in the lecture notes' terms).
+**UML of the relationship:** `IndentedLine --|> Line` (specialization).
 
 ---
 
@@ -209,16 +209,16 @@ class Notifier {
 }
 ```
 
-**Lecture-notes vocabulary** (use these words on the exam):
+**Vocabulary** (use these words on the exam):
 - **product** = the abstraction every created object realizes → `Notification`
 - **product realizations** → `SMSNotification`, `EmailNotification`
 - **factory** = the class that creates products → `Notifier`
-- **factory method** = a method of the factory "specified to return the abstraction `Product`" that replaces the constructor calls; the notes name it `newProduct()` / `newDelivery()` → here `newNotification`
+- **factory method** = a method of the factory that returns the product abstraction and replaces the constructor calls; conventionally named `new` + product (`newProduct()`, `newDelivery()`) → here `newNotification`
 - **factory specialization** = a subclass of the factory that overrides the factory method
 
 **Refactored (only `Notifier` changed + new code added):**
 ```kotlin
-// Factory (a concrete superclass, like Shipment in the lecture notes)
+// Factory (a concrete superclass)
 open class Notifier {
     // Factory method: returns the product abstraction Notification.
     // The default product is SMS, like the old "else" branch.
@@ -232,7 +232,7 @@ open class Notifier {
     }
 }
 
-// Factory specialization (like ExpressShipment in the lecture notes)
+// Factory specialization
 class EmailNotifier : Notifier() {
     override fun newNotification(message: String): Notification {
         return EmailNotification(message)
@@ -245,15 +245,15 @@ fun main() {
 }
 ```
 
-This mirrors the notes' shipment example: `Shipment` gets `newDelivery()` returning a `StandardDelivery`, and the factory specialization `ExpressShipment` overrides it to return an `ExpressDelivery`.
+This mirrors the classic shipment example: `Shipment` gets `newDelivery()` returning a `StandardDelivery`, and the factory specialization `ExpressShipment` overrides it to return an `ExpressDelivery`.
 
-**Recipe (the notes' "how to implement" steps):**
+**Recipe:**
 1. Make sure the products share a product abstraction (`Notification` already exists).
 2. Add a factory method to the factory that returns the product abstraction.
 3. Replace the direct constructor calls (the whole `when`) with a call to the factory method. The type-code parameter disappears.
 4. For each extra product realization, create a factory specialization that overrides the factory method.
 
-> **Equally correct variant:** the notes say "*if* you choose to build `Factory` as a concrete superclass…", so the factory may also be abstract: `abstract class Notifier` with `abstract fun newNotification(message: String): Notification`, plus two factory specializations `SMSNotifier` and `EmailNotifier`. Pick one and name things consistently in b–d.
+> **Equally correct variant:** the factory may also be abstract: `abstract class Notifier` with `abstract fun newNotification(message: String): Notification`, plus two factory specializations `SMSNotifier` and `EmailNotifier`. Pick one and name things consistently in b–d.
 
 ### C-b. Name of the factory method
 **`newNotification`** — declared in `Notifier` as `open fun newNotification(message: String): Notification` and overridden in `EmailNotifier`.
@@ -268,7 +268,7 @@ This mirrors the notes' shipment example: `Shipment` gets `newDelivery()` return
 - **`SMSNotification`** and **`EmailNotification`** — the product realizations.
 
 ### C-e. How does the original code violate the Open/Closed Principle?
-> **OCP (lecture notes):** "Classes should be open to extension and closed to modification." Instead of changing a class, you should extend it.
+> **OCP:** classes should be open to extension and closed to modification. Instead of changing a class, you should extend it.
 
 In the original, `Notifier.sendNotification` constructs every product realization directly in a `when`. To add a new channel (e.g. `PushNotification`) you **must open and edit `Notifier`** to add a branch, so the factory is modified every time a product realization is added.
 
@@ -283,4 +283,4 @@ In the original, `Notifier.sendNotification` constructs every product realizatio
 |---|---|---|
 | A. Tracing | order of statements, constructor arguments in `: Parent(…)`, nearest override wins, polymorphism over a list | Trace with a table: variable values after each line |
 | B. Coding | write a **specialization** with an **extra constructor attribute** that **overrides** a method and **calls `super`** | Memorise the template: `class Child(p: T, val extra: U) : Parent(p) { override fun m(): R { … super.m() … } }` |
-| C. Patterns | refactor a `when` on a type code into a pattern; name the parts; connect to a SOLID principle | Know each pattern's parts in the lecture notes' terms (see [`LE2_PRACTICE_DRILLS.md`](LE2_PRACTICE_DRILLS.md) §5) |
+| C. Patterns | refactor a `when` on a type code into a pattern; name the parts; connect to a SOLID principle | Know each pattern's parts (see [`LE2_PRACTICE_DRILLS.md`](LE2_PRACTICE_DRILLS.md) §5) |
