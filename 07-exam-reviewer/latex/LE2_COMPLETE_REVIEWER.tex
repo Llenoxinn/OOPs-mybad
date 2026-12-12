@@ -16,7 +16,8 @@
 \usepackage{enumitem}
 \usepackage{amsmath}
 \usepackage{fancyhdr}
-\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage[hidelinks,bookmarksdepth=3,bookmarksopen=true]{hyperref}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.5em}
@@ -66,7 +67,25 @@
 % ------------------------------------------------------------------
 %  Problem / answer / explanation structure
 % ------------------------------------------------------------------
-\newcommand{\problem}[1]{\par\bigskip\noindent\textbf{Problem #1}\par\nopagebreak}
+% Each problem is an unnumbered heading with its own PDF bookmark.
+\newcommand{\problem}[1]{\phantomsection\addcontentsline{toc}{subsubsection}{Problem #1}%
+  \subsubsection*{Problem #1}}
+% Heading for a block of code shared by several problems.
+\newcommand{\givencode}[1]{\subsubsection*{Given code: #1}}
+
+% ------------------------------------------------------------------
+%  Headings and table of contents
+% ------------------------------------------------------------------
+\titleformat{\part}[display]{\normalfont\filcenter}{\large\scshape Part \thepart}{0.8em}
+  {\Huge\bfseries}[\vspace{0.6em}\titlerule]
+\titlespacing*{\part}{0pt}{4em}{3em}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.8em}{}[\vspace{0.15em}\titlerule]
+\titlespacing*{\section}{0pt}{1.6em}{1em}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.4em}{0.6em}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\subsubsection}{0pt}{1.3em}{0.3em}
+\setcounter{tocdepth}{2}
 \newenvironment{statement}{\begin{list}{}{\leftmargin=1.5em\rightmargin=0pt
   \topsep=0.2em\parsep=0.4em}\item\relax}{\end{list}}
 \newcommand{\answerhead}{\par\smallskip\noindent\textbf{Answer.}\ }
@@ -89,8 +108,7 @@
 
 \title{\textbf{CMSC 23: OOP \& Design Patterns in Kotlin}\\[0.4em]
 \Large The Complete LE2 Reviewer\\[0.3em]
-\normalsize Kotlin syntax for C/C++ programmers $\cdot$ 2nd Mock Exam solutions $\cdot$
-Practice drills $\cdot$ Mock Exam 2 $\cdot$ Pattern \& SOLID reference}
+\normalsize Kotlin Foundations \quad\textperiodcentered\quad Exam Practice \quad\textperiodcentered\quad Reference}
 \date{}
 
 \frenchspacing
@@ -100,14 +118,24 @@ Practice drills $\cdot$ Mock Exam 2 $\cdot$ Pattern \& SOLID reference}
 
 \section*{How to use this reviewer}
 
-Section~\ref{part:kotlin} explains the Kotlin syntax used on the exam by comparing each feature
-with C or C++. Section~\ref{part:le2} reproduces every problem of the 2nd Mock Exam (LE2) and
-gives the answer and a full explanation directly after it. Section~\ref{part:drills} contains
-new practice problems in the same style, and Section~\ref{part:me2} contains Mock Exam~2, both
-in the same problem--answer--explanation format. Section~\ref{part:ref} summarises the design
-patterns, the SOLID principles, and the class relationships, and ends with a checklist for the
-morning of the exam. When practising, cover everything below a problem with a sheet of paper,
-write your own answer, and only then compare.
+The reviewer is divided into three parts.
+
+\begin{description}[leftmargin=1.5em, style=nextline]
+  \item[Part I: Kotlin Foundations (Sections~\ref{part:kotlin} and~\ref{sec:oopkotlin})]
+        Explains the Kotlin syntax used on the exam by comparing each feature with C or C++,
+        first the basics and then classes, inheritance, and interfaces.
+  \item[Part II: Exam Practice (Sections~\ref{part:le2} to~\ref{part:me2})]
+        Reproduces every problem of the 2nd Mock Exam (LE2), followed by new practice drills
+        in the same style and by Mock Exam~2. Every item is laid out as
+        \emph{problem}, then \emph{answer}, then \emph{explanation}.
+  \item[Part III: Reference (Sections~\ref{part:ref} to~\ref{sec:checklist})]
+        Summarises the design patterns, the SOLID principles, and the class relationships, and
+        ends with a checklist for the morning of the exam.
+\end{description}
+
+When practising, cover everything below a problem with a sheet of paper, write your own
+answer, and only then compare. Every problem also appears in the PDF bookmarks panel, so you
+can jump straight to it.
 
 \textbf{Scope.} The answers use only the Kotlin features and the vocabulary covered in
 CMSC~23. For example, the Factory Method answers use the terms \emph{factory},
@@ -115,12 +143,16 @@ CMSC~23. For example, the Factory Method answers use the terms \emph{factory},
 realization}, and the coding answers build strings with plain \code{for} loops and \code{+}
 rather than library shortcuts.
 
+\clearpage
 \tableofcontents
 \newpage
 
+\clearpage
 % ==================================================================
-\section{Kotlin Syntax for C and C++ Programmers}\label{part:kotlin}
+\part{Kotlin Foundations}
 % ==================================================================
+
+\section{Kotlin Basics for C and C++ Programmers}\label{part:kotlin}
 
 Kotlin and C++ share most of their ideas: both have variables, functions, loops, classes,
 inheritance, and virtual (overridable) methods. What differs is mostly the \emph{spelling}
@@ -339,6 +371,14 @@ if (x != null) {
     println(x + 1)          // inside this block Kotlin knows x is not null
 }
 \end{kt}
+
+% ==================================================================
+\section{Object-Oriented Kotlin}\label{sec:oopkotlin}
+% ==================================================================
+
+This section covers the object-oriented features that every exam problem relies on: how a
+class stores its data, how one class specializes another, and how abstract classes and
+interfaces define behaviour that other classes provide.
 
 \subsection{Classes and the primary constructor}
 
@@ -629,12 +669,18 @@ Code & Why it does not compile, and the fix \\
 \bottomrule
 \end{longtable}
 
+\clearpage
 % ==================================================================
-\section{2nd Mock Exam (LE2): Problems, Answers, and Explanations}\label{part:le2}
+\part{Exam Practice}
 % ==================================================================
 
+\section{2nd Mock Exam (LE2)}\label{part:le2}
+
 Each item below reproduces the problem exactly as it appears on the handout, followed by the
-answer and then the explanation.
+answer and then the explanation. The exam has three parts: tracing the output of given code
+(Part~A), writing a specialization (Part~B), and applying a design pattern (Part~C).
+
+\subsection{Answer key at a glance}
 
 \begin{center}
 \begin{tabular}{@{}cl>{\raggedright\arraybackslash}p{9.4cm}@{}}
@@ -659,7 +705,11 @@ C1a--e & code & Add the factory method \code{newNotification} to \code{Notifier}
 
 \begin{statement}
 Answer the following questions. No need to write your solutions.
+\end{statement}
 
+\givencode{classes \texttt{A} and \texttt{B}}
+
+\begin{statement}
 Given the following code.
 \begin{kt}
 open class A(var a: Int) {
@@ -723,6 +773,8 @@ constructed, the parent constructor \code{A} is called with the argument 12. In 
 method is inherited unchanged), and \code{B(5)} does not compile, because \code{B} has no
 constructor parameter.
 
+\givencode{classes \texttt{Q}, \texttt{R}, and \texttt{S}}
+
 \begin{statement}
 Given the following code.
 \begin{kt}
@@ -779,6 +831,8 @@ Expression & Result & Reason \\
 \note The compiler uses the \emph{declared} type of a variable to decide which calls are
 allowed; at run time, the \emph{actual} object decides which version runs. This is
 run-time polymorphism, achieved through specialization and realization.
+
+\givencode{interface \texttt{Foo} and function \texttt{ff}}
 
 \begin{statement}
 Given the following code.
@@ -922,6 +976,8 @@ In UML, \code{IndentedLine} is a \emph{specialization} of \code{Line}
 
 \subsection{Part C: Design patterns --- Factory Method}
 
+\givencode{notifications}
+
 \begin{statement}
 1. Factory Method
 
@@ -1062,6 +1118,7 @@ specialization \code{PushNotifier : Notifier} that overrides \code{newNotificati
 existing line changes.
 
 % ==================================================================
+\clearpage
 \section{Practice Drills in the LE2 Style}\label{part:drills}
 % ==================================================================
 
@@ -1071,6 +1128,8 @@ solve the problem, and then check. When a question asks what a statement prints,
 also be ``compile error''.
 
 \subsection{Drill 1: Methods that change properties}
+
+\givencode{class \texttt{Counter}}
 
 \begin{statement}
 Given the following code.
@@ -1143,6 +1202,8 @@ returns 10. The override then adds 1.
 
 \subsection{Drill 2: Which override runs?}
 
+\givencode{classes \texttt{P}, \texttt{M}, \texttt{N}, and \texttt{O}}
+
 \begin{statement}
 Given the following code.
 \begin{kt}
@@ -1212,6 +1273,8 @@ declared type is \code{P}.
 \explhead \code{O} inherits \code{extra} from \code{N}.
 
 \subsection{Drill 3: Abstractions and lists}
+
+\givencode{interface \texttt{Shape}}
 
 \begin{statement}
 Given the following code.
@@ -1724,7 +1787,12 @@ object to create; Strategy or State removes it when the \code{when} chooses whic
 perform; and in simple cases, giving each class its own overridden method is enough.
 
 % ==================================================================
-\section{Mock Exam 2 (Harder Edge Cases)}\label{part:me2}
+\clearpage
+\section{Mock Exam 2: Harder Edge Cases}\label{part:me2}
+
+Mock Exam~2 tests the same topics as LE2 from a different angle: spotting compile errors,
+debugging broken pattern implementations, comparing similar concepts, and refactoring a class
+into the State pattern.
 % ==================================================================
 
 \subsection{Part I: Will this compile?}
@@ -2034,11 +2102,12 @@ a state switches to it with \code{light.currentState = EmergencyState(light)}, w
 the state objects themselves use the backreference to replace the context's
 \code{currentState}.
 
+\clearpage
 % ==================================================================
-\section{Reference: Patterns, SOLID, UML, and the Exam-Day Checklist}\label{part:ref}
+\part{Reference}
 % ==================================================================
 
-\subsection{Design patterns at a glance}
+\section{Design Patterns at a Glance}\label{part:ref}
 
 Patterns are classified as
 \emph{creational} (object creation mechanisms), \emph{structural} (assembling objects and
@@ -2112,7 +2181,7 @@ abstraction with \code{newIterator()}. & A \code{while (i.hasNext())} loop calli
 \bottomrule
 \end{longtable}
 
-\subsection{The SOLID principles}
+\section{The SOLID Principles}
 \begin{description}[style=nextline]
   \item[Single Responsibility Principle (SRP)] ``Objects should have cohesive and complete
         responsibilities.'' Example: a ``God class'' \code{LibraryCard} whose
@@ -2141,7 +2210,7 @@ abstraction with \code{newIterator()}. & A \code{while (i.hasNext())} loop calli
         class \code{Book}.
 \end{description}
 
-\subsection{Class relationships and UML}
+\section{Class Relationships and UML}
 Relationships are divided into \emph{type} relationships and \emph{dependency}
 relationships. Class diagrams follow PlantUML, whose arrow notation is shown below.
 \begin{center}
@@ -2166,7 +2235,7 @@ others, so they are \emph{aggregated}, while its character model exists only as 
 priest does, so it is \emph{composed}. In UML, abstract methods, abstractions, and
 abstract classes are written in italics, and types are written after a colon.
 
-\subsection{Exam-day checklist}
+\section{Exam-Day Checklist}\label{sec:checklist}
 \begin{enumerate}
   \item When tracing, write a table of values and remember that an assignment has already
         happened by the time the \code{return} statement below it runs.
