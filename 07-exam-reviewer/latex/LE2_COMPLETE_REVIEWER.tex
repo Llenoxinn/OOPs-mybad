@@ -8,43 +8,30 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 \DisableLigatures[-]{encoding = T1, family = tt*}  % keep "--" as two hyphens in code
-\usepackage[margin=2.2cm]{geometry}
-\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
 \usepackage{listings}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{enumitem}
-\usepackage[most]{tcolorbox}
 \usepackage{amsmath}
-\setlength{\parindent}{0pt}
-\setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 
-\setlength{\parskip}{0.55em}
-\setlist{itemsep=0.25em, topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=0.2em, topsep=0.3em}
 
 % ------------------------------------------------------------------
-%  Colours
-% ------------------------------------------------------------------
-\definecolor{kwcolor}{HTML}{7F52FF}
-\definecolor{strcolor}{HTML}{067D17}
-\definecolor{cmtcolor}{HTML}{8C8C8C}
-\definecolor{bgcode}{HTML}{F7F7FA}
-\definecolor{trapred}{HTML}{C0392B}
-\definecolor{keyblue}{HTML}{1F5FA8}
-\definecolor{tipgreen}{HTML}{1E7D4F}
-
-% ------------------------------------------------------------------
-%  Kotlin listings language
+%  Code listings (black and white)
 % ------------------------------------------------------------------
 \lstdefinelanguage{Kotlin}{
   morekeywords={fun,val,var,class,open,override,abstract,interface,return,
     if,else,when,for,in,while,do,private,protected,public,internal,super,
     this,null,true,false,object,companion,is,as,import,package,data,init,
     constructor,throw,try,catch,finally,lateinit,vararg,until,downTo,step,
-    final,sealed,enum,by,get,set},
+    final,sealed,enum,by},
   sensitive=true,
   morecomment=[l]{//},
   morecomment=[s]{/*}{*/},
@@ -53,42 +40,43 @@
 
 \lstdefinestyle{base}{
   basicstyle=\ttfamily\small,
-  keywordstyle=\color{kwcolor}\bfseries,
-  stringstyle=\color{strcolor},
-  commentstyle=\color{cmtcolor}\itshape,
-  backgroundcolor=\color{bgcode},
-  frame=single,
-  rulecolor=\color{black!15},
+  keywordstyle=\bfseries,
+  stringstyle=\ttfamily,
+  commentstyle=\itshape,
+  frame=lines,
+  framerule=0.4pt,
   framesep=4pt,
-  xleftmargin=6pt,
-  xrightmargin=6pt,
+  xleftmargin=0pt,
   columns=flexible,
   keepspaces=true,
   showstringspaces=false,
   breaklines=true,
   tabsize=4,
-  aboveskip=0.6em,
-  belowskip=0.6em,
+  aboveskip=0.7em,
+  belowskip=0.7em,
 }
 \lstset{style=base, language=Kotlin}
 \lstnewenvironment{kt}{\lstset{style=base,language=Kotlin}}{}
 \lstnewenvironment{cpp}{\lstset{style=base,language=C++}}{}
-\lstnewenvironment{out}{\lstset{style=base,language={},backgroundcolor=\color{white}}}{}
+\lstnewenvironment{out}{\lstset{style=base,language={},frame=none,xleftmargin=1.5em}}{}
 
 % Inline code
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 
 % ------------------------------------------------------------------
-%  Boxes
+%  Problem / answer / explanation structure
 % ------------------------------------------------------------------
-\newtcolorbox{trap}[1][]{enhanced, breakable, colback=trapred!5, colframe=trapred,
-  fonttitle=\bfseries, title={Trap#1}, boxrule=0.6pt, arc=2pt}
-\newtcolorbox{keyidea}[1][]{enhanced, breakable, colback=keyblue!5, colframe=keyblue,
-  fonttitle=\bfseries, title={Key idea#1}, boxrule=0.6pt, arc=2pt}
-\newtcolorbox{tip}[1][]{enhanced, breakable, colback=tipgreen!5, colframe=tipgreen,
-  fonttitle=\bfseries, title={Exam tip#1}, boxrule=0.6pt, arc=2pt}
-\newtcolorbox{answer}[1][]{enhanced, breakable, colback=white, colframe=black!40,
-  fonttitle=\bfseries, title={Answer#1}, boxrule=0.5pt, arc=2pt}
+\newcommand{\problem}[1]{\par\bigskip\noindent\textbf{Problem #1}\par\nopagebreak}
+\newenvironment{statement}{\begin{list}{}{\leftmargin=1.5em\rightmargin=0pt
+  \topsep=0.2em\parsep=0.4em}\item\relax}{\end{list}}
+\newcommand{\answerhead}{\par\smallskip\noindent\textbf{Answer.}\ }
+\newcommand{\explhead}{\par\smallskip\noindent\textbf{Explanation.}\ }
+\newcommand{\note}{\par\smallskip\noindent\textit{Note.}\ }
+
+% Plain labelled paragraphs used in the syntax guide
+\newenvironment{trap}[1][]{\par\smallskip\noindent\textit{Common mistake#1.}\ }{\par\smallskip}
+\newenvironment{keyidea}[1][]{\par\smallskip\noindent\textit{Key idea#1.}\ }{\par\smallskip}
+\newenvironment{tip}[1][]{\par\smallskip\noindent\textit{Tip#1.}\ }{\par\smallskip}
 
 % ------------------------------------------------------------------
 %  Header / footer
@@ -110,22 +98,24 @@ Practice drills $\cdot$ Mock Exam 2 $\cdot$ Pattern \& SOLID reference}
 \maketitle
 \thispagestyle{empty}
 
-\begin{keyidea}[: How to use this reviewer]
-This document is meant to be read in order. Part~\ref{part:kotlin} teaches you the Kotlin
-syntax you need by comparing every feature with the C or C++ code you already know.
-Part~\ref{part:le2} solves the 2nd Mock Exam (LE2) question by question and explains
-\emph{why} each answer is correct. Part~\ref{part:drills} gives you new practice problems
-written in the same style as LE2, and their full solutions are collected separately in
-Part~\ref{part:drillans} so that you can test yourself honestly. Part~\ref{part:me2}
-contains Mock Exam~2 together with an expanded answer key. Part~\ref{part:ref} is a
-compact reference for the design patterns, the SOLID principles, and UML arrows, and it
-ends with a checklist to read on the morning of the exam.
+\section*{How to use this reviewer}
 
-A good two-day plan is the following. On day one, read Parts~\ref{part:kotlin} and
-\ref{part:le2} carefully and type the code into \url{https://play.kotlinlang.org} to see it
-run. On day two, answer the drills in Part~\ref{part:drills} and Mock Exam~2 without looking
-at the answers, check yourself, and then reread the reference in Part~\ref{part:ref}.
-\end{keyidea}
+Section~\ref{part:kotlin} explains the Kotlin syntax used on the exam by comparing each feature
+with C or C++. Section~\ref{part:le2} reproduces every problem of the 2nd Mock Exam (LE2) and
+gives the answer and a full explanation directly after it. Section~\ref{part:drills} contains
+new practice problems in the same style, and Section~\ref{part:me2} contains Mock Exam~2, both
+in the same problem--answer--explanation format. Section~\ref{part:ref} summarises the design
+patterns, the SOLID principles, and the class relationships, and ends with a checklist for the
+morning of the exam. When practising, cover everything below a problem with a sheet of paper,
+write your own answer, and only then compare.
+
+\textbf{Alignment with the lecture notes.} The answers use only the Kotlin features and the
+vocabulary that appear in the CMSC~23 lecture notes
+(\url{https://howdoigithelp.github.io/CMSC23MDNotes/}) or in the exam handout. For example, the
+Factory Method answers use the notes' terms \emph{factory}, \emph{factory method},
+\emph{factory specialization}, \emph{product}, and \emph{product realization}, and the coding
+answers build strings with plain \code{for} loops and \code{+} rather than library shortcuts.
+Terms from outside the notes are mentioned only in passing and are labelled as such.
 
 \tableofcontents
 \newpage
@@ -255,21 +245,18 @@ val age = 19
 println("Name: $name, next year: ${age + 1}")   // Name: Ana, next year: 20
 \end{kt}
 
-Because strings are immutable, every string method returns a \emph{new} string and leaves
-the original unchanged. The following methods appear in the exam and the drills:
-\begin{center}
-\begin{tabular}{@{}ll@{}}
-\toprule
-Expression & Result \\
-\midrule
-\code{"abc ".dropLast(1)} & \code{"abc"} (removes the last character) \\
-\code{" ".repeat(4)} & a string of four spaces \\
-\code{"hi".uppercase()} & \code{"HI"} \\
-\code{listOf("a","b").joinToString(" ")} & \code{"a b"} \\
-\code{"hello".length} & \code{5} (a property, so no parentheses) \\
-\bottomrule
-\end{tabular}
-\end{center}
+Because strings are immutable, a string method returns a \emph{new} string and leaves the
+original unchanged. The exam handout uses exactly one string method, \code{dropLast(1)},
+which returns the string without its last character, so \code{"abc ".dropLast(1)} is
+\code{"abc"}. Everything else in this reviewer is built with \code{+} and \code{for} loops,
+which is how the lecture notes build strings. For example, the following loop builds a string
+of \code{n} spaces, which is the C++ equivalent of \code{std::string(n, ' ')}:
+\begin{kt}
+var spaces = ""
+for (i in 1..n) {
+    spaces = spaces + " "
+}
+\end{kt}
 
 \subsection{Control flow: \texorpdfstring{\code{if}}{if}, \texorpdfstring{\code{when}}{when}, and loops}
 
@@ -342,13 +329,17 @@ holds \emph{references} to objects, so it can hold objects of any class that imp
 \subsection{Null safety (brief)}
 
 In Kotlin, an ordinary type such as \code{String} can never hold \code{null}. If a variable
-is allowed to be null, its type must end with a question mark, such as \code{String?}. The
-operator \code{?.} calls a method only if the value is not null, and the ``Elvis'' operator
-\code{?:} supplies a fallback value when the left side is null.
+is allowed to be null, its type must end with a question mark, such as \code{Int?}. The
+``Elvis'' operator \code{?:} supplies a fallback value when the left side is null; the lecture
+notes use it in the library example as \code{borrowedItems[b] ?: today}. You can also check
+for null with an ordinary \code{if}, exactly as you would compare a pointer with
+\code{nullptr} in C++.
 \begin{kt}
-var s: String? = null
-println(s?.length)          // prints null instead of crashing
-println(s?.length ?: 0)     // prints 0
+var x: Int? = null
+val y: Int = x ?: 0         // y is 0, because x is null
+if (x != null) {
+    println(x + 1)          // inside this block Kotlin knows x is not null
+}
 \end{kt}
 
 \subsection{Classes and the primary constructor}
@@ -469,7 +460,13 @@ the parameter with \code{val} becomes a new property of the subclass.
 \begin{kt}
 //            forwarded to Line       new property      calls Line(words)
 class IndentedLine(words: List<String>, val nSpaces: Int) : Line(words) {
-    override fun display(): String = " ".repeat(nSpaces) + super.display()
+    override fun display(): String {
+        var spaces = ""
+        for (i in 1..nSpaces) {
+            spaces = spaces + " "
+        }
+        return spaces + super.display()
+    }
 }
 \end{kt}
 The C++ equivalent of the line above is shown below. Notice that \code{super.display()} in
@@ -486,10 +483,12 @@ public:
 };
 \end{cpp}
 
-\begin{keyidea}[: Dynamic dispatch]
-Every \code{open} method in Kotlin behaves like a C++ \code{virtual} method called through a
-pointer. The version that runs is chosen by the \emph{actual class of the object at run
-time}, not by the declared type of the variable. Because Kotlin variables are always
+\begin{keyidea}[: Run-time polymorphism]
+The lecture notes say that run-time polymorphism is achieved through \emph{specialization}
+(extending a class) and \emph{realization} (implementing an interface). Every \code{open}
+method in Kotlin behaves like a C++ \code{virtual} method called through a pointer: the
+version that runs is chosen by the \emph{actual class of the object at run time}, not by the
+declared type of the variable. Many textbooks call this mechanism \emph{dynamic dispatch}. Because Kotlin variables are always
 references, there is no ``object slicing'' as there is in C++ when you copy a derived object
 into a base-class variable by value. A method that is marked \code{override} is
 automatically \code{open} again for further subclasses, unless you write
@@ -503,9 +502,20 @@ which have no body and must be implemented by subclasses; these correspond to pu
 functions (\code{= 0}) in C++. An abstract class may also contain ordinary methods and
 properties. An abstract class is implicitly \code{open}, so you do not need to write both.
 
-An \textbf{interface} is like a C++ class that contains only pure virtual functions. It
-cannot store state (no fields with values), but it may provide default method bodies. A
-class can extend only \emph{one} class, but it can implement \emph{many} interfaces.
+An \textbf{interface} is what the lecture notes call an \emph{abstraction}: it ``only
+contains method names and type signatures with empty bodies.'' It is like a C++ class that
+contains only pure virtual functions. A class that implements an interface is called a
+\emph{realization} of it, and it must implement all of the interface's methods, although it may
+add extra methods of its own. A class can extend only \emph{one} class, but it can implement
+\emph{many} interfaces.
+
+In the notes' vocabulary, the two type relationships are therefore:
+\begin{itemize}
+  \item \textbf{Realization}: a concrete class implements an abstraction
+        (\code{class BarX : Foo}).
+  \item \textbf{Specialization} (also called extension or inheritance): one class extends
+        another class (\code{class R : Q()}).
+\end{itemize}
 
 \begin{minipage}[t]{0.48\textwidth}
 \begin{cpp}
@@ -561,26 +571,37 @@ where the default is \code{private}. \\
 \end{tabular}
 \end{center}
 
-\subsection{Type checks, casts, and a few extra features}
+\subsection{Other Kotlin features that appear in the lecture notes}
 
 \begin{itemize}
-  \item \code{x is Circle} checks the run-time class, like a successful \code{dynamic_cast}.
-        Inside an \code{if (x is Circle)} block, Kotlin automatically treats \code{x} as a
-        \code{Circle}; this is called a \emph{smart cast}.
-  \item \code{x as Circle} performs a cast and throws an exception if it fails.
-  \item A \textbf{lambda} is an anonymous function written in braces, such as
-        \code{{ n -> n * 2 }}. When a lambda has one parameter, it can be called
-        \code{it}: \code{nums.map { it * 2 }} doubles every number, and
-        \code{nums.filter { it > 2 }} keeps only the numbers greater than two.
-  \item \code{object Logger { ... }} declares a class that has exactly one instance, which
-        is how the Singleton pattern is written in Kotlin.
-  \item \code{data class Point(val x: Int, val y: Int)} automatically generates
-        \code{toString}, \code{equals}, and \code{copy}.
+  \item \textbf{Type checks with \code{is}.} The expression \code{b is Book} is true when the
+        object's run-time class is \code{Book}, similar to a successful \code{dynamic_cast}
+        in C++. The lecture notes warn that a \code{when} full of \code{is} checks
+        (``introspective checks'') is a \emph{symptom of smelly design}: each class should
+        compute its own result through an overridden method instead.
+  \item \textbf{Default and named arguments.} A parameter can have a default value, as in
+        \code{fun introduce(name: String, age: Int = 18)}, and a caller can name the arguments,
+        as in \code{introduce(age = 90, name = "Rub")}.
+  \item \textbf{Secondary constructors.} Besides the primary constructor, a class may declare
+        \code{constructor(...) : this(...)}, which must call the primary constructor. You will
+        rarely need this on the exam.
+  \item \textbf{Custom exceptions.} A new exception type is a specialization of the built-in
+        class \code{Exception}, written
+        \code{class DivisionByZeroError(message: String) : Exception(message)}. It is raised
+        with \code{throw} and handled with
+        \texttt{try \{ ... \} catch (ex: DivisionByZeroError) \{ ... \}}.
 \end{itemize}
+
+\begin{tip}[: Features you do not need]
+Kotlin also has lambdas, \code{map}/\code{filter}, \code{object} singletons, and
+\code{data class}, but the lecture notes do not use them in code, and none of the answers in
+this reviewer depend on them. If you know only the features in this part, you can answer
+everything on the exam.
+\end{tip}
 
 \subsection{Common compile errors and what they mean}
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{9.0cm}@{}}
 \toprule
 Code & Why it does not compile, and the fix \\
 \midrule
@@ -611,40 +632,37 @@ Code & Why it does not compile, and the fix \\
 \end{longtable}
 
 % ==================================================================
-\section{2nd Mock Exam (LE2): Complete Solutions}\label{part:le2}
+\section{2nd Mock Exam (LE2): Problems, Answers, and Explanations}\label{part:le2}
 % ==================================================================
 
-\subsection{Answer summary}
+Each item below reproduces the problem exactly as it appears on the handout, followed by the
+answer and then the explanation.
 
 \begin{center}
-\begin{tabular}{@{}cl>{\raggedright\arraybackslash}p{9cm}@{}}
+\begin{tabular}{@{}cl>{\raggedright\arraybackslash}p{9.4cm}@{}}
 \toprule
 Item & Answer & Reason in one sentence \\
 \midrule
-A1 & \code{6} & The assignment \code{a = b} runs before the return, so the method returns \code{3 + 3}. \\
+A1 & \code{6} & The assignment \code{a = b} runs before the return, so the method returns $3 + 3$. \\
 A2 & \code{7} & The constructor stores 7 and nothing changes it afterwards. \\
 A3 & \code{12} & \code{B} always calls the parent constructor as \code{A(12)}. \\
 A4 & \code{foobar} & \code{zzz} is declared directly in \code{S}. \\
 A5 & \code{bar} & \code{S} inherits the override of \code{yyy} from its parent \code{R}. \\
 A6 & $x + y$ of \code{u} & \code{u} is a \code{BarX}, and \code{BarX.f} adds its two properties. \\
-A7 & \code{0} & A \code{BarY} always has $x = 0$ and $y = 0$, so $x - y = 0$. \\
-A8 & sum of all \code{f()} & \code{ff} calls each element's own \code{f} and adds the results. \\
-B1 & see code & Override \code{display} and prepend spaces to \code{super.display()}. \\
-C & see code & Make \code{Notifier} abstract with a factory method \code{createNotification}. \\
+A7 & \code{0} & A \code{BarY} always has $x = 0$ and $y = 0$. \\
+A8 & sum of all \code{f()} & \code{ff} adds the result of each element's own \code{f}. \\
+B1a & code & Override \code{display} and put spaces before \code{super.display()}. \\
+C1a--e & code & Add the factory method \code{newNotification} to \code{Notifier} and override it in a factory specialization. \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\begin{trap}[: Missing definitions on the handout]
-The mock exam handout asks about \code{u}, \code{v}, and \code{w} but never shows how they are
-defined. On the real exam the definitions will be given, for example
-\code{val u = BarX(3, 4)}, \code{val v = BarY()}, and \code{val w = listOf(u, v)}. The method
-explained below works for any values, and the worked examples use these sample definitions.
-\end{trap}
-
 \subsection{Part A: Basic OOP principles}
 
-\subsubsection*{Code 1}
+\begin{statement}
+Answer the following questions. No need to write your solutions.
+
+Given the following code.
 \begin{kt}
 open class A(var a: Int) {
     open fun mtdx(b: Int): Int {
@@ -652,23 +670,25 @@ open class A(var a: Int) {
         return b + a
     }
 }
+
 open class B : A(12) {
 }
 \end{kt}
+\end{statement}
 
-\paragraph{A1. What does \code{println(A(5).mtdx(3))} print?}
-\begin{answer}
-It prints \textbf{6}.
-
-The expression \code{A(5)} creates a new object whose property \code{a} is 5. The call
-\code{mtdx(3)} then runs with the parameter \code{b} equal to 3. The first statement in the
-method, \code{a = b}, overwrites the property, so \code{a} becomes 3. The second statement
-returns \code{b + a}, and at that moment both values are 3, so the result is $3 + 3 = 6$.
-
+\problem{A1}
+\begin{statement}
+What will \code{println(A(5).mtdx(3))} print?
+\end{statement}
+\answerhead It prints \textbf{6}.
+\explhead The expression \code{A(5)} creates an object whose property \code{a} is 5. The call
+\code{mtdx(3)} runs with the parameter \code{b} equal to 3. The first statement of the method,
+\code{a = b}, overwrites the property, so \code{a} becomes 3. The second statement returns
+\code{b + a}; at that moment both values are 3, so the result is $3 + 3 = 6$.
 \begin{center}
 \begin{tabular}{@{}lccl@{}}
 \toprule
-Moment & \code{a} & \code{b} & Explanation \\
+Moment & \code{a} & \code{b} & What happens \\
 \midrule
 after \code{A(5)} & 5 & --- & the constructor stores 5 \\
 start of \code{mtdx(3)} & 5 & 3 & the parameter receives 3 \\
@@ -677,103 +697,112 @@ after \code{a = b} & 3 & 3 & the property is overwritten \\
 \bottomrule
 \end{tabular}
 \end{center}
-\end{answer}
-\begin{trap}
-The tempting wrong answer is 8, which you get if you add the original value 5 to 3.
-Statements execute from top to bottom, so the assignment has already happened when the
-return statement runs. In fact, \code{mtdx(b)} always returns $2b$ regardless of the
-starting value of \code{a}.
-\end{trap}
+\note The tempting wrong answer is 8, which you get by adding the original value 5 to 3.
+Statements run from top to bottom, so the assignment has already happened when the
+\code{return} runs. In fact, \code{mtdx(b)} always returns $2b$, whatever the starting value
+of \code{a} was.
 
-\paragraph{A2. What does \code{println(A(7).a)} print?}
-\begin{answer}
-It prints \textbf{7}. Because the constructor parameter is written \code{var a: Int}, Kotlin
-creates a property named \code{a} and stores the argument 7 in it. No method is called on
-the object, so the value is still 7 when it is printed.
+\problem{A2}
+\begin{statement}
+What will \code{println(A(7).a)} print?
+\end{statement}
+\answerhead It prints \textbf{7}.
+\explhead Because the constructor parameter is written \code{var a: Int}, Kotlin creates a
+property named \code{a} and stores the argument 7 in it. No method is called on the object, so
+the value is still 7 when it is printed. A related question could ask about
+\code{val obj = A(7); obj.mtdx(2); println(obj.a)}. That prints 2, because \code{mtdx} changes
+the property, and the change stays in the object after the method returns.
 
-A related question could ask about \code{val obj = A(7); obj.mtdx(2); println(obj.a)}. That
-prints 2, because \code{mtdx} changes the property as a side effect, and the change remains
-in the object after the method returns.
-\end{answer}
+\problem{A3}
+\begin{statement}
+What will \code{println(B().a)} print?
+\end{statement}
+\answerhead It prints \textbf{12}.
+\explhead The declaration \code{class B : A(12)} means that every time a \code{B} is
+constructed, the parent constructor \code{A} is called with the argument 12. In C++ terms,
+\code{B} has the constructor \code{B() : A(12) {}}. The property \code{a} is inherited from
+\code{A}, so \code{B().a} is 12. For the same reason, \code{B().mtdx(10)} returns 20 (the
+method is inherited unchanged), and \code{B(5)} does not compile, because \code{B} has no
+constructor parameter.
 
-\paragraph{A3. What does \code{println(B().a)} print?}
-\begin{answer}
-It prints \textbf{12}. The declaration \code{class B : A(12)} means that every time a
-\code{B} is constructed, the parent constructor \code{A} is called with the argument 12. In
-C++ terms, \code{B} has a default constructor written as \code{B() : A(12) {}}. The
-property \code{a} is inherited from \code{A}, so \code{B().a} is 12.
-
-Two related facts are worth knowing. First, \code{B().mtdx(10)} returns 20, because \code{B}
-inherits \code{mtdx} unchanged. Second, \code{B(5)} does not compile, because \code{B} has no
-constructor parameter and therefore cannot accept an argument.
-\end{answer}
-
-\subsubsection*{Code 2}
+\begin{statement}
+Given the following code.
 \begin{kt}
 open class Q {
-    open fun yyy() { println("foo") }
+    open fun yyy() {
+        println("foo")
+    }
 }
 open class R : Q() {
-    override fun yyy() { println("bar") }
+    override fun yyy() {
+        println("bar")
+    }
 }
 open class S : R() {
-    open fun zzz() { println("foobar") }
+    open fun zzz() {
+        println("foobar")
+    }
 }
 \end{kt}
+\end{statement}
 
-\paragraph{A4. What does \code{S().zzz()} print?}
-\begin{answer}
-It prints \textbf{foobar}. The method \code{zzz} is declared directly inside class \code{S},
-so there is nothing to look up in a parent class.
-\end{answer}
+\problem{A4}
+\begin{statement}
+What will \code{S().zzz()} print?
+\end{statement}
+\answerhead It prints \textbf{foobar}.
+\explhead The method \code{zzz} is declared directly inside class \code{S}, so no parent class
+needs to be searched.
 
-\paragraph{A5. What does \code{S().yyy()} print?}
-\begin{answer}
-It prints \textbf{bar}. When a method is called, Kotlin starts searching in the actual class
-of the object and moves upward through the parent classes until it finds an implementation.
-Class \code{S} does not define \code{yyy}, so the search moves to its parent \code{R}.
-Class \code{R} overrides \code{yyy} to print ``bar'', so that version runs and the search
-stops. The original version in \code{Q}, which prints ``foo'', is never reached.
-
-\[
-\texttt{S (no yyy)} \;\longrightarrow\; \texttt{R (yyy prints "bar")} \;\text{found, stop}
-\]
-\end{answer}
-
-The examiner can easily change this question, so you should be able to answer all of the
-following variants.
+\problem{A5}
+\begin{statement}
+What will \code{S().yyy()} print?
+\end{statement}
+\answerhead It prints \textbf{bar}.
+\explhead When a method is called, Kotlin starts at the actual class of the object and moves up
+through the parent classes until it finds an implementation. Class \code{S} does not define
+\code{yyy}, so the search moves to its parent \code{R}. Class \code{R} overrides \code{yyy} to
+print ``bar'', so that version runs and the search stops; the version in \code{Q}, which prints
+``foo'', is never reached. The examiner can easily change this question, so make sure you can
+also answer the following variants.
 \begin{center}
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{6.2cm}@{}}
 \toprule
 Expression & Result & Reason \\
 \midrule
 \code{Q().yyy()} & foo & \code{Q} uses its own version. \\
 \code{R().yyy()} & bar & \code{R} overrides the method. \\
-\code{val q: Q = S(); q.yyy()} & bar & Dynamic dispatch uses the run-time class \code{S}. \\
+\code{val q: Q = S(); q.yyy()} & bar & The actual object is an \code{S}, so \code{R}'s override runs. \\
 \code{val q: Q = S(); q.zzz()} & compile error & The declared type \code{Q} has no \code{zzz}. \\
 \code{R().zzz()} & compile error & \code{zzz} belongs to the subclass \code{S}, not to \code{R}. \\
 \bottomrule
 \end{tabular}
 \end{center}
-\begin{keyidea}[: The two-step rule]
-The compiler looks at the \emph{declared} type of a variable to decide which method calls are
-allowed. At run time, the program looks at the \emph{actual} object to decide which version
-of the method runs. Remember the rule as ``the declared type decides what compiles; the
-actual object decides what runs.''
-\end{keyidea}
+\note The compiler uses the \emph{declared} type of a variable to decide which calls are
+allowed; at run time, the \emph{actual} object decides which version runs. The lecture notes
+call this run-time polymorphism, achieved through specialization and realization.
 
-\subsubsection*{Code 3}
+\begin{statement}
+Given the following code.
 \begin{kt}
-interface Foo { fun f(): Int }
+interface Foo {
+    fun f(): Int
+}
 
 class BarX(val x: Int, val y: Int) : Foo {
-    override fun f(): Int { return x + y }
+    override fun f(): Int {
+        return x + y
+    }
 }
+
 class BarY : Foo {
     val x: Int = 0
     val y: Int = 0
-    override fun f(): Int { return x - y }
+    override fun f(): Int {
+        return x - y
+    }
 }
+
 fun ff(l: List<Foo>): Int {
     var sum: Int = 0
     for (elem in l) {
@@ -782,29 +811,42 @@ fun ff(l: List<Foo>): Int {
     return sum
 }
 \end{kt}
+\end{statement}
 
-\paragraph{A6. What does \code{println(u.f())} print?}
-\begin{answer}
-Because \code{u} is a \code{BarX}, the call runs \code{BarX.f}, which returns the sum of the
-two constructor arguments. With \code{val u = BarX(3, 4)} the output is $3 + 4 =
-\mathbf{7}$. With \code{val u = BarX(10, -2)} the output would be 8.
-\end{answer}
+\note The handout asks about \code{u}, \code{v}, and \code{w} but does not show how they are
+defined. On the real exam the definitions will be given. The explanations below use the sample
+definitions \code{val u = BarX(3, 4)}, \code{val v = BarY()}, and
+\code{val w = listOf(BarX(3, 4), BarY(), BarX(1, 2))}; the method works for any values.
 
-\paragraph{A7. What does \code{println(v.f())} print?}
-\begin{answer}
-If \code{v} is a \code{BarY}, it prints \textbf{0}. Class \code{BarY} has no constructor
-parameters; its properties \code{x} and \code{y} are declared in the class body with the fixed
-value 0, and since they are \code{val}, they can never change. The method therefore always
-returns $0 - 0 = 0$.
-\end{answer}
+\problem{A6}
+\begin{statement}
+What will \code{println(u.f())} print?
+\end{statement}
+\answerhead It prints the sum of the two arguments given to \code{BarX}; for
+\code{BarX(3, 4)}, it prints \textbf{7}.
+\explhead Because \code{u} is a \code{BarX}, the call runs \code{BarX.f}, which returns
+\code{x + y}. The values of \code{x} and \code{y} are the constructor arguments, because they are
+declared with \code{val} in the primary constructor.
 
-\paragraph{A8. What does \code{println(ff(w))} print?}
-\begin{answer}
-The function \code{ff} starts with \code{sum = 0}, visits every element of the list, calls
-that element's own \code{f()}, and adds the result to \code{sum}. Each element runs the
-version of \code{f} from its own class, which is polymorphism through the interface.
+\problem{A7}
+\begin{statement}
+What will \code{println(v.f())} print?
+\end{statement}
+\answerhead If \code{v} is a \code{BarY}, it prints \textbf{0}.
+\explhead Class \code{BarY} has no constructor parameters. Its properties \code{x} and \code{y}
+are declared in the class body with the fixed value 0, and because they are \code{val}, they can
+never change. The method therefore always returns $0 - 0 = 0$. Note that \code{BarY(5, 3)} would
+be a compile error, because \code{BarY} takes no arguments.
 
-For example, with \code{val w = listOf(BarX(3, 4), BarY(), BarX(1, 2))}:
+\problem{A8}
+\begin{statement}
+What will \code{println(ff(w))} print?
+\end{statement}
+\answerhead It prints the sum of \code{f()} over every element of \code{w}; for the sample list,
+it prints \textbf{10}.
+\explhead The function \code{ff} starts with \code{sum = 0}, visits each element, calls that
+element's own \code{f()}, and adds the result. Each element runs the version of \code{f} from its
+own class, which is polymorphism through the abstraction \code{Foo}.
 \begin{center}
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -816,20 +858,17 @@ Element & Method that runs & Value & \code{sum} afterwards \\
 \bottomrule
 \end{tabular}
 \end{center}
-The output is \textbf{10}. A shortcut is that every \code{BarY} contributes zero, so you only
-need to add the sums of the \code{BarX} objects. If the list is empty, the loop never runs and
-the result is 0.
-\end{answer}
-\begin{keyidea}[: Why this is an OOP question]
-The function \code{ff} depends only on the interface \code{Foo}; it never mentions
-\code{BarX} or \code{BarY}. If someone later writes \code{class BarZ : Foo}, the function
-\code{ff} will accept it without being modified. This illustrates polymorphism, the
-Open/Closed Principle, and the Dependency Inversion Principle at the same time.
-\end{keyidea}
+Every \code{BarY} contributes 0, so you only need to add the sums of the \code{BarX} objects. An
+empty list gives 0. Because \code{ff} depends only on the abstraction \code{Foo}, a new
+realization such as \code{class BarZ : Foo} would work without changing \code{ff}; this
+illustrates the Dependency Inversion and Open/Closed Principles.
 
 \subsection{Part B: OOP principles coding}
 
-The exam gives the following class.
+\problem{B1a}
+\begin{statement}
+Given the code below for a class called \code{Line}. This class represents a list of words
+separated by spaces. The method \code{display} returns a string representation of this line.
 \begin{kt}
 open class Line(val words: List<String>) {
     open fun display(): String {
@@ -837,27 +876,19 @@ open class Line(val words: List<String>) {
         for (w in words) {
             concatenation = concatenation + w + " "
         }
-        return concatenation.dropLast(1) // removes the extra space
+        return concatenation.dropLast(1) //removes the extra space
     }
 }
 \end{kt}
-The loop appends each word followed by a space, so for \code{["Hello", "World"]} it builds
-\code{"Hello World "}. The call \code{dropLast(1)} removes the final space and returns
-\code{"Hello World"}.
-
-\paragraph{B1. Write \code{IndentedLine}.}
-\begin{answer}
-\begin{kt}
-class IndentedLine(words: List<String>, val nSpaces: Int) : Line(words) {
-    override fun display(): String {
-        return " ".repeat(nSpaces) + super.display()
-    }
-}
-\end{kt}
-The call \code{IndentedLine(listOf("Hello", "World"), 4).display()} returns
-\code{"    Hello World"}, which is the original line preceded by four spaces.
-
-If you forget the \code{repeat} function during the exam, a loop is equally correct.
+a. Create a specialization of \code{Line} called \code{IndentedLine}. This specialization has a
+different behavior for \code{display}. The string returned by the \code{IndentedLine}'s
+\code{display} is prepended by spaces. The number of spaces to prepend is controlled by an
+attribute called \code{nSpaces} which is set as an integer passed to \code{IndentedLine}'s
+primary constructor (along with the attribute \code{words}). For example, when you call
+\code{display} on an instance of \code{IndentedLine(listOf("Hello","World"), 4)}, it will return
+the string \texttt{"~~~~Hello~World"}.
+\end{statement}
+\answerhead
 \begin{kt}
 class IndentedLine(words: List<String>, val nSpaces: Int) : Line(words) {
     override fun display(): String {
@@ -869,54 +900,55 @@ class IndentedLine(words: List<String>, val nSpaces: Int) : Line(words) {
     }
 }
 \end{kt}
-When \code{nSpaces} is 0, the range \code{1..0} is empty, so no spaces are added, which is
-the correct behaviour.
-\end{answer}
-
-Each part of the header has a specific reason, and a grader will look for all of them.
+\explhead The loop runs \code{nSpaces} times and adds one space each time, in the same style as
+the loop in \code{Line.display}. The method then returns those spaces followed by the parent's
+version of the line, so \code{IndentedLine(listOf("Hello","World"), 4).display()} returns
+\texttt{"~~~~Hello~World"}. When \code{nSpaces} is 0, the range \code{1..0} is empty, so no spaces
+are added. Each part of the header has a reason, and a grader will check all of them:
 \begin{enumerate}
   \item \code{words: List<String>} has \textbf{no} \code{val}. The property \code{words}
-        already exists in \code{Line}. If you wrote \code{val words}, the subclass would try
-        to declare a second property with the same name, which Kotlin rejects because the
-        parent's property is not \code{open}. The parameter is only passed along to the
-        parent.
-  \item \code{val nSpaces: Int} \textbf{does} have \code{val}. The problem states that
-        \code{nSpaces} is an \emph{attribute}, so it must be stored as a property of the
-        object.
-  \item \code{: Line(words)} calls the parent constructor and gives it the list of words.
-        Without this call, the inherited property \code{words} would never be initialised.
-  \item \code{override} is required because the method replaces the parent's
-        \code{display}. This is allowed only because \code{Line.display} is marked
+        already exists in \code{Line}; writing \code{val words} would declare a second property
+        with the same name, which Kotlin rejects. The parameter is only passed to the parent.
+  \item \code{val nSpaces: Int} \textbf{does} have \code{val}, because the problem calls
+        \code{nSpaces} an \emph{attribute}, so it must be stored in the object.
+  \item \code{: Line(words)} calls the parent's constructor and gives it the words.
+  \item \code{override} is required, and it is allowed only because \code{Line.display} is
         \code{open}.
-  \item \code{super.display()} reuses the parent's code instead of copying the loop. This is
-        the purpose of specialisation: the subclass changes only what is different.
-  \item The method \emph{returns} a string. Printing inside \code{display} would not satisfy
-        the specification.
+  \item \code{super.display()} reuses the parent's code instead of copying the loop, which is
+        the purpose of a specialization.
+  \item The method \emph{returns} the string; printing inside \code{display} would not meet the
+        specification.
 \end{enumerate}
-In UML, the relationship is a \emph{specialisation} (inheritance), drawn as
-\code{IndentedLine --|> Line}.
+In UML, \code{IndentedLine} is a \emph{specialization} of \code{Line}
+(\code{IndentedLine --|> Line}).
 
 \subsection{Part C: Design patterns --- Factory Method}
 
-The exam gives this code and says that you may change only \code{Notifier} and add new code.
+\begin{statement}
+1. Factory Method
+
+a. Apply the factory method pattern to the following. Note that you can only change
+\code{Notifier} and/or add new code.
 \begin{kt}
 interface Notification {
     fun send(recipient: String)
 }
-class SMSNotification(val message: String) : Notification {
+
+class SMSNotification(val message: String): Notification {
     override fun send(recipient: String) {
         println("sending text message to $recipient")
         println(message)
         println("message sent")
     }
 }
-class EmailNotification(val message: String) : Notification {
+class EmailNotification(val message: String): Notification {
     override fun send(recipient: String) {
         println("sending email to $recipient")
         println(message)
         println("email sent")
     }
 }
+
 class Notifier {
     fun sendNotification(notificationType: Int, message: String, recipient: String) {
         val notification = when (notificationType) {
@@ -928,111 +960,123 @@ class Notifier {
     }
 }
 \end{kt}
+\end{statement}
 
-\paragraph{C-a. Apply the Factory Method pattern.}
-\begin{answer}
+\problem{C1a}
+\begin{statement}
+Apply the factory method pattern to the code above.
+\end{statement}
+\answerhead
 \begin{kt}
-// Creator: abstract, keeps the workflow
-abstract class Notifier {
-    // The factory method
-    abstract fun createNotification(message: String): Notification
+// Factory (a concrete superclass, like Shipment in the lecture notes)
+open class Notifier {
+    // Factory method: returns the product abstraction Notification.
+    // The default product is SMS, like the old "else" branch.
+    open fun newNotification(message: String): Notification {
+        return SMSNotification(message)
+    }
 
-    // The workflow depends only on the Notification interface
     fun sendNotification(message: String, recipient: String) {
-        val notification = createNotification(message)
+        val notification = newNotification(message)   // replaces the when
         notification.send(recipient)
     }
 }
 
-// Concrete creators: each one decides which product to build
-class SMSNotifier : Notifier() {
-    override fun createNotification(message: String): Notification {
-        return SMSNotification(message)
-    }
-}
-
+// Factory specialization (like ExpressShipment in the lecture notes)
 class EmailNotifier : Notifier() {
-    override fun createNotification(message: String): Notification {
+    override fun newNotification(message: String): Notification {
         return EmailNotification(message)
     }
 }
-
-fun main() {
-    val notifier: Notifier = EmailNotifier()
-    notifier.sendNotification("Exam in 2 days!", "ana")
-}
 \end{kt}
-The program prints the following.
-\begin{out}
-sending email to ana
-Exam in 2 days!
-email sent
-\end{out}
-\end{answer}
+\explhead The lecture notes describe Factory Method with these terms: the \emph{product} is
+an abstraction (here \code{Notification}) with several \emph{product realizations}
+(\code{SMSNotification}, \code{EmailNotification}); the \emph{factory} is the class that creates
+products (here \code{Notifier}); the \emph{factory method} is a method of the factory
+``specified to return the abstraction \code{Product}'' that replaces the direct constructor
+calls; and a \emph{factory specialization} is a subclass of the factory that overrides the
+factory method. The notes name the method \code{newProduct()} in general and
+\code{newDelivery()} in their shipment example, so it is called \code{newNotification} here.
 
-The refactoring can be performed on any similar problem with the following five steps.
-\begin{enumerate}
-  \item Find the \code{when} or \code{if} chain that decides which concrete class to create.
-  \item Make the class that contains it \code{abstract}. This class becomes the
-        \textbf{Creator}.
-  \item Replace the \code{when} with a call to a new \code{abstract} method, the
-        \textbf{factory method}, whose return type is the product \emph{interface}, not a
-        concrete class.
-  \item Remove the type-code parameter (here \code{notificationType}), because choosing a
-        subclass now replaces choosing a number.
-  \item Write one \textbf{Concrete Creator} subclass for each branch of the old \code{when};
-        each subclass overrides the factory method to return one concrete product.
-\end{enumerate}
-Some instructors prefer the factory method to be \code{protected abstract}, because only
-\code{sendNotification} is supposed to call it. Both versions are correct, and using
-\code{protected} shows a deeper understanding of encapsulation.
+The notes' recipe was followed step by step. First, the products already share the abstraction
+\code{Notification}. Second, a factory method returning \code{Notification} was added to
+\code{Notifier}. Third, the whole \code{when} (the direct constructor calls) was replaced by a
+call to the factory method, which also removes the parameter \code{notificationType}. Fourth, a
+factory specialization, \code{EmailNotifier}, was created for the extra product realization.
+This mirrors the notes' example, in which \code{Shipment} gets \code{newDelivery()} returning a
+\code{StandardDelivery} and \code{ExpressShipment} overrides it to return an
+\code{ExpressDelivery}. With this design, \code{Notifier().sendNotification("Hi", "ana")} sends a
+text message and \code{EmailNotifier().sendNotification("Hi", "ana")} sends an email.
 
-\paragraph{C-b. What is the name of the factory method?}
-\begin{answer}
-The factory method is \textbf{\code{createNotification}}, declared in \code{Notifier} as
-\code{abstract fun createNotification(message: String): Notification}.
-\end{answer}
+\note The notes say ``\emph{if} you choose to build \code{Factory} as a concrete superclass,''
+so an abstract factory is also allowed. In that variant, \code{Notifier} is an
+\code{abstract class} with \code{abstract fun newNotification(message: String): Notification},
+and there are two factory specializations, \code{SMSNotifier} and \code{EmailNotifier}. Either
+version is correct; use the names consistently in parts b to d.
 
-\paragraph{C-c. Which classes are considered factories?}
-\begin{answer}
-The factories, also called creators, are \textbf{\code{Notifier}}, which is the abstract
-Creator that declares the factory method, and \textbf{\code{SMSNotifier}} and
-\textbf{\code{EmailNotifier}}, which are the Concrete Creators that implement it.
-\end{answer}
+\problem{C1b}
+\begin{statement}
+After applying the factory method pattern what is the name of the factory method in your code?
+\end{statement}
+\answerhead \textbf{\code{newNotification}}.
+\explhead It is the method declared in \code{Notifier} as
+\code{open fun newNotification(message: String): Notification} and overridden in
+\code{EmailNotifier}. It is the factory method because it creates the product and returns it
+as the product abstraction. Any clear name is acceptable as long as you name the method you
+actually wrote.
 
-\paragraph{C-d. Which classes are considered products?}
-\begin{answer}
-The products are \textbf{\code{Notification}}, which is the Product interface, and
-\textbf{\code{SMSNotification}} and \textbf{\code{EmailNotification}}, which are the Concrete
-Products.
-\end{answer}
+\problem{C1c}
+\begin{statement}
+Which classes are considered factories?
+\end{statement}
+\answerhead \textbf{\code{Notifier}} and \textbf{\code{EmailNotifier}}.
+\explhead \code{Notifier} is the factory: it declares the factory method and uses it.
+\code{EmailNotifier} is a factory specialization: it overrides the factory method to create a
+different product realization. (In the abstract variant, the factories are \code{Notifier},
+\code{SMSNotifier}, and \code{EmailNotifier}.)
 
-\paragraph{C-e. How does the original code violate the Open/Closed Principle?}
-\begin{answer}
-The Open/Closed Principle states that a software entity should be open for extension but
-closed for modification. In the original code, the \code{when} expression inside
-\code{Notifier.sendNotification} names every concrete notification class. To support a new
-kind of notification, such as \code{PushNotification}, a programmer must open
-\code{Notifier} and add a new branch to the \code{when}. Existing, tested code must therefore
-be modified every time the system is extended, so \code{Notifier} is not closed for
-modification. The design also couples \code{Notifier} to every concrete product class,
-and it relies on ``magic numbers'': a mistyped type code silently falls into the
-\code{else} branch and sends an SMS.
+\problem{C1d}
+\begin{statement}
+Which classes are considered products?
+\end{statement}
+\answerhead \textbf{\code{Notification}}, \textbf{\code{SMSNotification}}, and
+\textbf{\code{EmailNotification}}.
+\explhead \code{Notification} is the product abstraction, which is the return type of the
+factory method. \code{SMSNotification} and \code{EmailNotification} are its product
+realizations, the objects the factories actually create.
 
-After applying Factory Method, adding push notifications only requires writing a new class
-\code{PushNotification : Notification} and a new class \code{PushNotifier : Notifier} that
-overrides \code{createNotification}. No existing line of code changes.
-\end{answer}
+\problem{C1e}
+\begin{statement}
+When the factory method pattern is applied, it adheres to the Open/Closed Principle, how does
+the code above violate said principle?
+\end{statement}
+\answerhead To support a new kind of notification, the \code{when} inside
+\code{Notifier.sendNotification} must be edited, so \code{Notifier} has to be modified instead of
+extended.
+\explhead The lecture notes state the Open/Closed Principle as ``classes should be open to
+extension and closed to modification,'' and add that instead of changing a class, you should
+extend it. In the original code, \code{sendNotification} constructs every product realization
+directly inside a \code{when}. Adding, for example, a \code{PushNotification} would require
+opening \code{Notifier} and adding a branch, so every new product realization forces a
+modification of existing code. With Factory Method, as the notes put it, ``instead of modifying
+the factory to incorporate the creation of different product realizations, you instead create an
+extension of the factory'': you write \code{PushNotification : Notification} and a factory
+specialization \code{PushNotifier : Notifier} that overrides \code{newNotification}, and no
+existing line changes.
 
 % ==================================================================
 \section{Practice Drills in the LE2 Style}\label{part:drills}
 % ==================================================================
 
-Answer each drill on paper before looking at Part~\ref{part:drillans}. When a question asks
-what a statement prints, the answer might also be ``compile error'', so check the code
-carefully.
+These drills follow the same three kinds of questions as LE2: tracing output, writing a
+specialization, and refactoring into a design pattern. Cover the answer with a sheet of paper,
+solve the problem, and then check. When a question asks what a statement prints, the answer may
+also be ``compile error''.
 
 \subsection{Drill 1: Methods that change properties}
+
+\begin{statement}
+Given the following code.
 \begin{kt}
 open class Counter(var n: Int) {
     open fun step(k: Int): Int {
@@ -1052,18 +1096,58 @@ class Doubler(n: Int) : Counter(n) {
     }
 }
 \end{kt}
-\begin{enumerate}[label=1.\arabic*]
-  \item \code{println(Counter(3).step(4))}
-  \item \code{println(TenCounter().n)}
-  \item \code{println(TenCounter().step(5))}
-  \item \code{val c = Counter(2); c.step(3); println(c.n)}
-  \item \code{val c = Counter(2); c.step(3); println(c.reset() + c.n)}
-  \item \code{println(Doubler(1).step(2))}
-  \item \code{val c: Counter = Doubler(0); println(c.step(1))}
-  \item \code{println(TenCounter(5).n)}
-\end{enumerate}
+\end{statement}
+
+\problem{1.1}
+\begin{statement}What will \code{println(Counter(3).step(4))} print?\end{statement}
+\answerhead \textbf{14}.
+\explhead The step sets $n = 3 + 4 = 7$ and then returns $7 \times 2 = 14$.
+
+\problem{1.2}
+\begin{statement}What will \code{println(TenCounter().n)} print?\end{statement}
+\answerhead \textbf{10}.
+\explhead \code{TenCounter} always calls its parent constructor as \code{Counter(10)}.
+
+\problem{1.3}
+\begin{statement}What will \code{println(TenCounter().step(5))} print?\end{statement}
+\answerhead \textbf{30}.
+\explhead The step sets $n = 10 + 5 = 15$ and returns $15 \times 2 = 30$.
+
+\problem{1.4}
+\begin{statement}What will \code{val c = Counter(2); c.step(3); println(c.n)} print?\end{statement}
+\answerhead \textbf{5}.
+\explhead The call \code{c.step(3)} sets \code{c.n} to 5, and the change remains in the object
+after the method returns. The return value 10 is simply discarded.
+
+\problem{1.5}
+\begin{statement}What will \code{val c = Counter(2); c.step(3); println(c.reset() + c.n)} print?\end{statement}
+\answerhead \textbf{5}.
+\explhead After the step, \code{c.n} is 5. The left operand \code{c.reset()} is evaluated first:
+it returns the old value 5 and sets \code{n} to 0. The right operand \code{c.n} is then 0, so the
+sum is $5 + 0 = 5$.
+
+\problem{1.6}
+\begin{statement}What will \code{println(Doubler(1).step(2))} print?\end{statement}
+\answerhead \textbf{11}.
+\explhead \code{Doubler.step(2)} calls \code{super.step(4)}, which sets $n = 1 + 4 = 5$ and
+returns 10. The override then adds 1.
+
+\problem{1.7}
+\begin{statement}What will \code{val c: Counter = Doubler(0); println(c.step(1))} print?\end{statement}
+\answerhead \textbf{5}.
+\explhead The declared type is \code{Counter}, but the actual object is a \code{Doubler}, so
+\code{Doubler.step} runs. It calls \code{super.step(2)}, which sets $n = 0 + 2 = 2$ and returns
+4, and then it adds 1.
+
+\problem{1.8}
+\begin{statement}What will \code{println(TenCounter(5).n)} print?\end{statement}
+\answerhead \textbf{Compile error}.
+\explhead \code{TenCounter} has no constructor parameter, so it cannot accept the argument 5.
 
 \subsection{Drill 2: Which override runs?}
+
+\begin{statement}
+Given the following code.
 \begin{kt}
 open class P {
     open fun hi() = "P-hi"
@@ -1081,18 +1165,59 @@ class O : N() {
     override fun hi() = "O-hi+" + super.hi()
 }
 \end{kt}
-\begin{enumerate}[label=2.\arabic*]
-  \item \code{println(N().hi())}
-  \item \code{println(N().bye())}
-  \item \code{println(M().bye())}
-  \item \code{println(N().both())}
-  \item \code{println(O().both())}
-  \item \code{val p: P = O(); println(p.hi())}
-  \item \code{val p: P = N(); println(p.extra())}
-  \item \code{println(O().extra())}
-\end{enumerate}
+\end{statement}
 
-\subsection{Drill 3: Interfaces and lists}
+\problem{2.1}
+\begin{statement}What will \code{println(N().hi())} print?\end{statement}
+\answerhead \textbf{M-hi}.
+\explhead \code{N} does not override \code{hi}, so the nearest version above it, in \code{M},
+runs.
+
+\problem{2.2}
+\begin{statement}What will \code{println(N().bye())} print?\end{statement}
+\answerhead \textbf{N-bye}.
+\explhead \code{N} overrides \code{bye} itself.
+
+\problem{2.3}
+\begin{statement}What will \code{println(M().bye())} print?\end{statement}
+\answerhead \textbf{P-bye}.
+\explhead \code{M} does not override \code{bye}, so the version in \code{P} runs.
+
+\problem{2.4}
+\begin{statement}What will \code{println(N().both())} print?\end{statement}
+\answerhead \textbf{M-hi/N-bye}.
+\explhead The method \code{both} is defined in \code{P}, but the calls to \code{hi()} and
+\code{bye()} inside it use the actual object, which is an \code{N}. A parent method that calls
+overridable methods therefore runs the \emph{child's} versions. This is the most common trap of
+this kind.
+
+\problem{2.5}
+\begin{statement}What will \code{println(O().both())} print?\end{statement}
+\answerhead \textbf{O-hi+M-hi/N-bye}.
+\explhead \code{O.hi} returns \code{"O-hi+"} followed by \code{super.hi()}. Inside \code{O},
+\code{super.hi()} means the version that \code{O}'s parent \code{N} would use, which is
+\code{M}'s version, \code{"M-hi"}. The \code{bye} part comes from \code{N}.
+
+\problem{2.6}
+\begin{statement}What will \code{val p: P = O(); println(p.hi())} print?\end{statement}
+\answerhead \textbf{O-hi+M-hi}.
+\explhead The actual object is an \code{O}, so \code{O}'s override runs even though the
+declared type is \code{P}.
+
+\problem{2.7}
+\begin{statement}What will \code{val p: P = N(); println(p.extra())} print?\end{statement}
+\answerhead \textbf{Compile error}.
+\explhead The compiler checks the declared type \code{P}, which has no method \code{extra}.
+
+\problem{2.8}
+\begin{statement}What will \code{println(O().extra())} print?\end{statement}
+\answerhead \textbf{N-extra}.
+\explhead \code{O} inherits \code{extra} from \code{N}.
+
+\subsection{Drill 3: Abstractions and lists}
+
+\begin{statement}
+Given the following code.
 \begin{kt}
 interface Shape { fun area(): Int }
 
@@ -1121,54 +1246,182 @@ val b = Sq(4)
 val d = Dot()
 val list = listOf(a, b, d, Rect(1, 1))
 \end{kt}
-\begin{enumerate}[label=3.\arabic*]
-  \item \code{println(a.area())}
-  \item \code{println(d.area())}
-  \item \code{println(d.r)}
-  \item \code{println(total(list))}
-  \item \code{println(countBig(list, 6))}
-  \item \code{println(total(listOf()))}
-  \item \code{val s: Shape = Sq(3); println(s.s)}
-  \item \code{println(Dot(5).area())}
-\end{enumerate}
+\end{statement}
 
-\subsection{Drill 4: Write the specialisation}
-Each problem follows the same template as \code{IndentedLine}:
+\problem{3.1}
+\begin{statement}What will \code{println(a.area())} print?\end{statement}
+\answerhead \textbf{6}.
+\explhead \code{a} is a \code{Rect} with width 2 and height 3, and $2 \times 3 = 6$.
+
+\problem{3.2}
+\begin{statement}What will \code{println(d.area())} print?\end{statement}
+\answerhead \textbf{0}.
+\explhead \code{Dot.area} returns the literal 0; the property \code{r} is not used.
+
+\problem{3.3}
+\begin{statement}What will \code{println(d.r)} print?\end{statement}
+\answerhead \textbf{5}.
+\explhead \code{r} is a public property initialised to 5 in the class body.
+
+\problem{3.4}
+\begin{statement}What will \code{println(total(list))} print?\end{statement}
+\answerhead \textbf{23}.
+\explhead The areas are 6, 16, 0, and 1, and $6 + 16 + 0 + 1 = 23$. Each element runs its own
+class's \code{area}.
+
+\problem{3.5}
+\begin{statement}What will \code{println(countBig(list, 6))} print?\end{statement}
+\answerhead \textbf{2}.
+\explhead Of the areas 6, 16, 0, and 1, only 6 and 16 are at least 6.
+
+\problem{3.6}
+\begin{statement}What will \code{println(total(listOf()))} print?\end{statement}
+\answerhead \textbf{0}.
+\explhead The list is empty, so the loop body never runs and \code{t} stays 0.
+
+\problem{3.7}
+\begin{statement}What will \code{val s: Shape = Sq(3); println(s.s)} print?\end{statement}
+\answerhead \textbf{Compile error}.
+\explhead The declared type \code{Shape} has no property \code{s}. Writing
+\code{val s = Sq(3)} instead would make the declared type \code{Sq}, and it would print 3.
+
+\problem{3.8}
+\begin{statement}What will \code{println(Dot(5).area())} print?\end{statement}
+\answerhead \textbf{Compile error}.
+\explhead \code{Dot} has no constructor parameter, so it cannot accept the argument 5.
+
+\subsection{Drill 4: Write the specialization}
+
+Every problem in this drill follows the same template as \code{IndentedLine}: inherited
+attributes are plain parameters passed to the parent, new attributes use \code{val}, and the
+overriding method usually calls \code{super}.
+
+\problem{4.1}
+\begin{statement}
+Using the \code{Line} class from the exam, write \code{ExclaimedLine}, whose \code{display}
+returns the line followed by \code{nBangs} exclamation marks. For example,
+\code{ExclaimedLine(listOf("hi", "there"), 3).display()} returns \code{"hi there!!!"}.
+\end{statement}
+\answerhead
 \begin{kt}
-class Child(inheritedParam: T, val newAttribute: U) : Parent(inheritedParam) {
-    override fun method(): R { /* use super.method() */ }
+class ExclaimedLine(words: List<String>, val nBangs: Int) : Line(words) {
+    override fun display(): String {
+        var bangs = ""
+        for (i in 1..nBangs) {
+            bangs = bangs + "!"
+        }
+        return super.display() + bangs
+    }
 }
 \end{kt}
-\begin{enumerate}[label=4.\arabic*]
-  \item Using the \code{Line} class from the exam, write \code{ShoutedLine}, whose
-        \code{display} returns the line in upper case followed by \code{nBangs} exclamation
-        marks. For example, \code{ShoutedLine(listOf("hi", "there"), 3).display()} returns
-        \code{"HI THERE!!!"}.
-  \item Write \code{NumberedLine}, whose \code{display} returns the line number, a colon, a
-        space, and then the line. For example,
-        \code{NumberedLine(listOf("a", "b"), 7).display()} returns \code{"7: a b"}.
-  \item Write \code{ReversedLine}, which has no extra attribute and whose \code{display}
-        returns the words in reverse order. For example,
-        \code{ReversedLine(listOf("a", "b", "c")).display()} returns \code{"c b a"}.
-  \item Given the class below, write \code{DiscountedProduct} with an extra attribute
-        \code{percent: Int}. Its \code{total} applies the discount, and its \code{label}
-        appends \texttt{" (-20\%)"} for a 20 percent discount. For example,
-        \code{DiscountedProduct("Pen", 10.0, 20).total(3)} returns \code{24.0}.
+\explhead The loop adds one exclamation mark per repetition. The result is placed
+\emph{after} the parent's version of the line, which is the only difference from
+\code{IndentedLine}.
+
+\problem{4.2}
+\begin{statement}
+Write \code{NumberedLine}, whose \code{display} returns the line number, a colon, a space, and
+then the line. For example, \code{NumberedLine(listOf("a", "b"), 7).display()} returns
+\code{"7: a b"}.
+\end{statement}
+\answerhead
+\begin{kt}
+class NumberedLine(words: List<String>, val lineNo: Int) : Line(words) {
+    override fun display(): String {
+        return "$lineNo: " + super.display()
+    }
+}
+\end{kt}
+\explhead The string template \code{"$lineNo: "} inserts the number followed by a colon and a
+space, and the parent's line is appended after it.
+
+\problem{4.3}
+\begin{statement}
+Write \code{ReversedLine}, which has no extra attribute and whose \code{display} returns the
+words in reverse order. For example, \code{ReversedLine(listOf("a", "b", "c")).display()}
+returns \code{"c b a"}.
+\end{statement}
+\answerhead
+\begin{kt}
+class ReversedLine(words: List<String>) : Line(words) {
+    override fun display(): String {
+        var concatenation = ""
+        for (i in words.size - 1 downTo 0) {
+            concatenation = concatenation + words[i] + " "
+        }
+        return concatenation.dropLast(1)
+    }
+}
+\end{kt}
+\explhead Calling \code{super.display()} cannot change the order of the words, so this override
+builds the string itself. It visits the indices from the last one down to 0 using \code{downTo},
+which appears in the lecture notes, and removes the extra space at the end with
+\code{dropLast(1)}, exactly as \code{Line} does.
+
+\problem{4.4}
+\begin{statement}
+Given the class below, write \code{DiscountedProduct} with an extra attribute
+\code{percent: Int}. Its \code{total} applies the discount, and its \code{label} appends
+\texttt{" (-20\%)"} for a 20 percent discount. For example,
+\code{DiscountedProduct("Pen", 10.0, 20).total(3)} returns \code{24.0}.
 \begin{kt}
 open class Product(val name: String, val price: Double) {
     open fun total(qty: Int): Double = price * qty
     open fun label(): String = "$name @ $price"
 }
 \end{kt}
-  \item Write \code{BoxedLine}, whose \code{display} surrounds the line with \code{nPad}
-        dashes on each side, so that \code{BoxedLine(listOf("x"), 2).display()} returns
-        \code{"--x--"}. Then explain what must change, and what the output becomes, if
-        \code{BoxedLine} extends \code{IndentedLine(words, nPad)} instead of \code{Line}.
-\end{enumerate}
+\end{statement}
+\answerhead
+\begin{kt}
+class DiscountedProduct(name: String, price: Double, val percent: Int) : Product(name, price) {
+    override fun total(qty: Int): Double {
+        return super.total(qty) * (100 - percent) / 100
+    }
+    override fun label(): String {
+        return super.label() + " (-$percent%)"
+    }
+}
+\end{kt}
+\explhead The parent computes the full price, and the override keeps only
+$(100 - \text{percent})$ percent of it. For three pens, the full price is $30.0$, and
+$30.0 \times 80 / 100 = 24.0$. Both \code{name} and \code{price} are passed to the parent
+without \code{val}, because they are already attributes of \code{Product}.
+
+\problem{4.5}
+\begin{statement}
+Write \code{BoxedLine}, whose \code{display} surrounds the line with \code{nPad} dashes on each
+side, so that \code{BoxedLine(listOf("x"), 2).display()} returns \code{"--x--"}. Then explain
+what must change, and what the output becomes, if \code{BoxedLine} extends
+\code{IndentedLine(words, nPad)} instead of \code{Line}.
+\end{statement}
+\answerhead
+\begin{kt}
+class BoxedLine(words: List<String>, val nPad: Int) : Line(words) {
+    override fun display(): String {
+        var dashes = ""
+        for (i in 1..nPad) {
+            dashes = dashes + "-"
+        }
+        return dashes + super.display() + dashes
+    }
+}
+\end{kt}
+If it extends \code{IndentedLine} instead, \code{IndentedLine} must be declared \code{open}, and
+the output becomes \texttt{"--~~x--"}.
+\explhead One loop builds the dashes, and the same string is placed on both sides. Kotlin
+classes are final by default, so \code{IndentedLine} can only be specialized after it is
+declared \code{open class IndentedLine}. The header then becomes
+\code{class BoxedLine(words: List<String>, val nPad: Int) : IndentedLine(words, nPad)}. In that
+case, \code{super.display()} already contains the two spaces of indentation, so the dashes are
+placed around \texttt{"~~x"}.
 
 \subsection{Drill 5: Design pattern refactoring}
 
-\paragraph{5.1 Factory Method: documents.}
+\problem{5.1}
+\begin{statement}
+Apply the factory method pattern to the following, changing only \code{Editor} and adding new
+code. Then (b) name the factory method, (c) list the factories, (d) list the products, and (e)
+explain how the original code violates the Open/Closed Principle.
 \begin{kt}
 interface Document { fun open(): String }
 class PdfDoc(val path: String) : Document { override fun open() = "PDF $path" }
@@ -1185,27 +1438,67 @@ class Editor {
     }
 }
 \end{kt}
-(a) Apply Factory Method, changing only \code{Editor} and adding classes. (b) Name the
-factory method. (c) List the factories. (d) List the products. (e) Explain the OCP violation
-in the original code.
+\end{statement}
+\answerhead
+\begin{kt}
+open class Editor {
+    open fun newDocument(path: String): Document {
+        return PdfDoc(path)
+    }
+    fun openFile(path: String): String {
+        val doc = newDocument(path)
+        return "Editor: " + doc.open()
+    }
+}
+class WordEditor : Editor() {
+    override fun newDocument(path: String): Document {
+        return WordDoc(path)
+    }
+}
+\end{kt}
+(b) \code{newDocument}. (c) \code{Editor} and \code{WordEditor}. (d) \code{Document},
+\code{PdfDoc}, and \code{WordDoc}. (e) Adding a new format requires editing the \code{when} in
+\code{Editor.openFile}.
+\explhead This is the same refactoring as the exam. \code{Editor} is the factory; it keeps its
+default product (\code{PdfDoc}, matching the old \code{else} branch) and gains a factory method
+that returns the product abstraction \code{Document}. \code{WordEditor} is a factory
+specialization. \code{Document} is the product abstraction, and \code{PdfDoc} and \code{WordDoc}
+are its product realizations. In the original code, supporting a new format such as
+\code{ExcelDoc} would mean modifying \code{Editor}; after the refactoring, you add
+\code{ExcelDoc : Document} and a factory specialization \code{ExcelEditor : Editor} instead.
+Making \code{Editor} abstract with the specializations \code{PdfEditor} and \code{WordEditor} is
+an equally correct variant.
 
-\paragraph{5.2 Factory Method: find the mistakes.} A classmate submitted the following code.
-List every problem and explain how to fix it.
+\problem{5.2}
+\begin{statement}
+A classmate submitted the following code. List every problem and explain how to fix it.
 \begin{kt}
 class Notifier {
-    open fun createNotification(message: String): SMSNotification = SMSNotification(message)
+    open fun newNotification(message: String): SMSNotification = SMSNotification(message)
     fun sendNotification(message: String, recipient: String) {
-        createNotification(message).send(recipient)
+        newNotification(message).send(recipient)
     }
 }
 class EmailNotifier : Notifier() {
-    override fun createNotification(message: String) = EmailNotification(message)
+    override fun newNotification(message: String) = EmailNotification(message)
 }
 \end{kt}
+\end{statement}
+\answerhead There are two compile errors: \code{Notifier} is not \code{open}, and the factory
+method returns the concrete class \code{SMSNotification} instead of the abstraction
+\code{Notification}.
+\explhead First, Kotlin classes are final by default, so \code{EmailNotifier} cannot extend
+\code{Notifier} until it is declared \code{open class Notifier}. Second, the override in
+\code{EmailNotifier} returns an \code{EmailNotification}, which is not an
+\code{SMSNotification}, so the override is rejected. The lecture notes say the factory method
+must be ``specified to return the abstraction \code{Product}'', so the return type must be
+\code{Notification} in both places. Once both errors are fixed, the code is exactly the answer to
+Problem C1a.
 
-\paragraph{5.3 Strategy: shipping fees.} Refactor the following code with the Strategy
-pattern so that the shipping method can be changed while the program runs, and name the
-roles.
+\problem{5.3}
+\begin{statement}
+Refactor the following code with the Strategy pattern so that the shipping method can be changed
+while the program runs, and name the parts.
 \begin{kt}
 class Checkout {
     fun fee(method: Int, kg: Double): Double = when (method) {
@@ -1215,12 +1508,85 @@ class Checkout {
     }
 }
 \end{kt}
+\end{statement}
+\answerhead
+\begin{kt}
+interface ShippingStrategy {
+    fun execute(kg: Double): Double
+}
+class Standard : ShippingStrategy {
+    override fun execute(kg: Double): Double = 50.0 + 10 * kg
+}
+class Express : ShippingStrategy {
+    override fun execute(kg: Double): Double = 120.0 + 15 * kg
+}
+class Pickup : ShippingStrategy {
+    override fun execute(kg: Double): Double = 0.0
+}
 
-\paragraph{5.4 Decorator: line formatting.} Suppose you need indented lines, shouted lines,
-numbered lines, and every combination of them. Explain why subclassing leads to a
-``class explosion'', and sketch how the Decorator pattern avoids it.
+class Checkout(var strategy: ShippingStrategy) {
+    fun fee(kg: Double): Double {
+        return strategy.execute(kg)
+    }
+}
+\end{kt}
+\explhead The lecture notes describe Strategy as an abstraction \code{Strategy} with a method
+\code{execute(...)}, one realization per strategy, and a class that holds a strategy and calls
+\code{strategy.execute(...)} instead of using a \code{when}. Here the strategy abstraction is
+\code{ShippingStrategy}, its realizations are \code{Standard}, \code{Express}, and
+\code{Pickup}, and \code{Checkout} is the class that uses a strategy. Because \code{strategy} is
+a \code{var}, it can be swapped while the program runs:
+\code{val c = Checkout(Standard())} gives \code{c.fee(2.0) = 70.0}, and after
+\code{c.strategy = Express()}, the same call gives \code{150.0}. New strategies can be added
+without modifying \code{Checkout}, which satisfies the Open/Closed Principle. Compare this with
+Factory Method: there, a \emph{subclass} of the factory decides which object to \emph{create};
+here, the class \emph{holds} a strategy object and \emph{delegates} a calculation to it.
 
-\paragraph{5.5 Template Method: identify it.}
+\problem{5.4}
+\begin{statement}
+Suppose you need indented lines, bordered lines, numbered lines, and every combination of them
+(for example, a line that is both bordered and indented). Explain why writing one subclass of
+\code{Line} per combination leads to a ``class explosion'', and show how the Decorator pattern
+from the lecture notes avoids it.
+\end{statement}
+\answerhead
+\begin{kt}
+abstract class BaseDecorator(protected val wrappedObject: Line) : Line(wrappedObject.words) {
+    abstract override fun display(): String
+}
+
+class BorderedLine(wrappedObject: Line) : BaseDecorator(wrappedObject) {
+    override fun display(): String {
+        return "[" + wrappedObject.display() + "]"
+    }
+}
+
+class IndentDecorator(wrappedObject: Line, val nSpaces: Int) : BaseDecorator(wrappedObject) {
+    override fun display(): String {
+        var spaces = ""
+        for (i in 1..nSpaces) {
+            spaces = spaces + " "
+        }
+        return spaces + wrappedObject.display()
+    }
+}
+\end{kt}
+\explhead With subclassing, every combination needs its own class (\code{IndentedLine},
+\code{BorderedLine}, \code{IndentedBorderedLine}, \code{NumberedBorderedLine}, and so on), so
+with $n$ independent features the number of classes grows like $2^n$. The notes' Decorator uses
+a \code{BaseDecorator} that specializes the simple class (\code{Line}), keeps a
+\code{protected} attribute \code{wrappedObject}, and declares the decorated method as abstract.
+Each decorator calls \code{wrappedObject}'s version and then adds its own extra behaviour.
+Because a decorator is itself a \code{Line}, decorators can wrap each other in any order:
+with \code{val plain = Line(listOf("hi", "you"))},
+\code{IndentDecorator(BorderedLine(plain), 2).display()} returns \texttt{"~~[hi~you]"}, while
+\code{BorderedLine(IndentDecorator(plain, 2)).display()} returns \texttt{"[~~hi~you]"}.
+
+\problem{5.5}
+\begin{statement}
+Given the code below, (a) which pattern is this, (b) which method is the template method, (c)
+which steps must a specialization implement and which may it override, and (d) what does
+\code{SalesReport().generate()} return?
 \begin{kt}
 abstract class Report {
     fun generate(): String = header() + "\n" + body() + "\n" + footer()
@@ -1230,288 +1596,149 @@ abstract class Report {
 }
 class SalesReport : Report() { override fun body() = "Sales: 100" }
 \end{kt}
-(a) Which pattern is this? (b) Which method is the template method? (c) Which methods are
-hooks and which are required steps? (d) What does \code{SalesReport().generate()} return?
-
-\paragraph{5.6 Observer: a weather station.} Write a \code{WeatherStation} that keeps a list of
-observers, lets observers subscribe and unsubscribe, and notifies all of them whenever the
-temperature changes. Write two observers: one that prints the temperature and one that
-prints a warning when it is above 35.
-
-\subsection{Drill 6: Short-answer theory}
-\begin{enumerate}[label=6.\arabic*]
-  \item Why must \code{Line} be declared \code{open} for \code{IndentedLine} to compile?
-  \item What is the difference between \code{class B : A(12)} and
-        \code{class B(x: Int) : A(x)}?
-  \item What is dynamic dispatch? Give an example from the mock exam.
-  \item Which SOLID principle does \code{ff(l: List<Foo>)} demonstrate, and why?
-  \item Does Factory Method rely on inheritance or composition? What about Abstract Factory?
-  \item Name the four roles of the Factory Method pattern.
-  \item Why is a \code{when} on a type code considered a code smell, and which patterns can
-        remove it?
-\end{enumerate}
-
-% ==================================================================
-\section{Practice Drills: Full Solutions}\label{part:drillans}
-% ==================================================================
-
-\subsection{Drill 1 solutions}
-\begin{enumerate}[label=1.\arabic*]
-  \item \textbf{14.} The step sets $n = 3 + 4 = 7$ and then returns $7 \times 2 = 14$.
-  \item \textbf{10.} \code{TenCounter} always calls \code{Counter(10)}.
-  \item \textbf{30.} The step sets $n = 10 + 5 = 15$ and returns $15 \times 2 = 30$.
-  \item \textbf{5.} The call \code{c.step(3)} changes \code{c.n} to 5, and the change stays in
-        the object after the method returns. The return value 10 is simply discarded.
-  \item \textbf{5.} After the step, \code{c.n} is 5. The left operand \code{c.reset()} is
-        evaluated first: it returns the old value 5 and sets \code{n} to 0. The right operand
-        \code{c.n} is then 0, so the sum is $5 + 0 = 5$.
-  \item \textbf{11.} \code{Doubler.step(2)} calls \code{super.step(4)}, which sets
-        $n = 1 + 4 = 5$ and returns 10. The override then adds 1, giving 11.
-  \item \textbf{5.} The declared type is \code{Counter}, but the object is a \code{Doubler},
-        so \code{Doubler.step} runs. It calls \code{super.step(2)}, which sets $n = 0 + 2 = 2$
-        and returns 4, and then it adds 1.
-  \item \textbf{Compile error.} \code{TenCounter} has no constructor parameter, so it cannot
-        accept the argument 5.
-\end{enumerate}
-
-\subsection{Drill 2 solutions}
-\begin{enumerate}[label=2.\arabic*]
-  \item \textbf{M-hi.} \code{N} does not override \code{hi}, so the nearest version above it,
-        in \code{M}, runs.
-  \item \textbf{N-bye.} \code{N} overrides \code{bye} itself.
-  \item \textbf{P-bye.} \code{M} does not override \code{bye}, so the version in \code{P} runs.
-  \item \textbf{M-hi/N-bye.} The method \code{both} is defined in \code{P}, but the calls to
-        \code{hi()} and \code{bye()} inside it are dispatched on the actual object, which is an
-        \code{N}. This is the most common trap of this kind: a parent method that calls
-        overridable methods will run the \emph{child's} versions.
-  \item \textbf{O-hi+M-hi/N-bye.} Inside \code{O}, \code{super.hi()} means ``the version of
-        \code{hi} that \code{O}'s parent \code{N} would use'', which is \code{M}'s version.
-  \item \textbf{O-hi+M-hi.} Dynamic dispatch uses the run-time class \code{O}.
-  \item \textbf{Compile error.} The declared type \code{P} has no method called \code{extra}.
-  \item \textbf{N-extra.} \code{O} inherits \code{extra} from \code{N}.
-\end{enumerate}
-
-\subsection{Drill 3 solutions}
-\begin{enumerate}[label=3.\arabic*]
-  \item \textbf{6}, because $2 \times 3 = 6$.
-  \item \textbf{0}. The property \code{r} is irrelevant, since \code{area} returns the literal 0.
-  \item \textbf{5}. The property \code{r} is public by default.
-  \item \textbf{23}, because the areas are $6 + 16 + 0 + 1$.
-  \item \textbf{2}. The areas are 6, 16, 0, and 1, and only 6 and 16 are at least 6.
-  \item \textbf{0}. The list is empty, so the loop never runs.
-  \item \textbf{Compile error.} The declared type \code{Shape} has no property \code{s}. Writing
-        \code{val s = Sq(3)} instead would make the declared type \code{Sq}, and it would print 3.
-  \item \textbf{Compile error.} \code{Dot} has no constructor parameter.
-\end{enumerate}
-
-\subsection{Drill 4 solutions}
-\paragraph{4.1}
-\begin{kt}
-class ShoutedLine(words: List<String>, val nBangs: Int) : Line(words) {
-    override fun display(): String {
-        return super.display().uppercase() + "!".repeat(nBangs)
-    }
-}
-\end{kt}
-\paragraph{4.2}
-\begin{kt}
-class NumberedLine(words: List<String>, val lineNo: Int) : Line(words) {
-    override fun display(): String = "$lineNo: " + super.display()
-}
-\end{kt}
-\paragraph{4.3} Calling \code{super.display()} cannot change the order of the words, so the
-cleanest solution builds a temporary \code{Line} from the reversed list and reuses its
-\code{display}.
-\begin{kt}
-class ReversedLine(words: List<String>) : Line(words) {
-    override fun display(): String = Line(words.reversed()).display()
-}
-\end{kt}
-\paragraph{4.4} The total for three pens is $30.0$, and keeping 80 percent of it gives
-$30.0 \times 80 / 100 = 24.0$.
-\begin{kt}
-class DiscountedProduct(name: String, price: Double, val percent: Int) : Product(name, price) {
-    override fun total(qty: Int): Double = super.total(qty) * (100 - percent) / 100
-    override fun label(): String = super.label() + " (-$percent%)"
-}
-\end{kt}
-\paragraph{4.5}
-\begin{kt}
-class BoxedLine(words: List<String>, val nPad: Int) : Line(words) {
-    override fun display(): String =
-        "-".repeat(nPad) + super.display() + "-".repeat(nPad)
-}
-\end{kt}
-To extend \code{IndentedLine} instead, \code{IndentedLine} must first be declared
-\code{open class IndentedLine}, because Kotlin classes are final by default. The header then
-becomes \code{class BoxedLine(words: List<String>, val nPad: Int) : IndentedLine(words, nPad)}.
-In that case \code{super.display()} already contains the indentation, so
-\code{BoxedLine(listOf("x"), 2).display()} returns \code{"--  x--"}, with two spaces between the
-dashes and the word.
-
-\subsection{Drill 5 solutions}
-\paragraph{5.1}
-\begin{kt}
-abstract class Editor {
-    abstract fun createDocument(path: String): Document
-    fun openFile(path: String): String {
-        val doc = createDocument(path)
-        return "Editor: " + doc.open()
-    }
-}
-class PdfEditor : Editor() {
-    override fun createDocument(path: String): Document = PdfDoc(path)
-}
-class WordEditor : Editor() {
-    override fun createDocument(path: String): Document = WordDoc(path)
-}
-\end{kt}
-(b) The factory method is \code{createDocument}. (c) The factories are \code{Editor} (the
-Creator) and \code{PdfEditor} and \code{WordEditor} (the Concrete Creators). (d) The products
-are \code{Document} (the Product) and \code{PdfDoc} and \code{WordDoc} (the Concrete
-Products). (e) Supporting a new format such as \code{ExcelDoc} would require editing the
-\code{when} inside \code{Editor.openFile}, which means modifying existing code instead of
-extending it.
-
-\paragraph{5.2} The submission has three problems.
-\begin{enumerate}
-  \item \code{Notifier} is not declared \code{open} or \code{abstract}, so \code{EmailNotifier}
-        cannot extend it. This is a compile error.
-  \item The factory method's return type is the concrete class \code{SMSNotification}. The
-        override in \code{EmailNotifier} returns an \code{EmailNotification}, which is not a
-        subtype of \code{SMSNotification}, so this is a second compile error. A factory method
-        must return the product \emph{interface}, \code{Notification}.
-  \item As a design issue, the base class silently creates SMS messages, so it is still
-        coupled to one concrete product. The correct design makes \code{Notifier} abstract,
-        declares \code{abstract fun createNotification(message: String): Notification}, and
-        adds a separate \code{SMSNotifier}.
-\end{enumerate}
-
-\paragraph{5.3}
-\begin{kt}
-interface ShippingStrategy { fun fee(kg: Double): Double }
-class Standard : ShippingStrategy { override fun fee(kg: Double) = 50.0 + 10 * kg }
-class Express  : ShippingStrategy { override fun fee(kg: Double) = 120.0 + 15 * kg }
-class Pickup   : ShippingStrategy { override fun fee(kg: Double) = 0.0 }
-
-class Checkout(var strategy: ShippingStrategy) {
-    fun fee(kg: Double): Double = strategy.fee(kg)
-}
-
-fun main() {
-    val c = Checkout(Standard())
-    println(c.fee(2.0))      // 70.0
-    c.strategy = Express()   // swapped at run time
-    println(c.fee(2.0))      // 150.0
-}
-\end{kt}
-The Context is \code{Checkout}, the Strategy interface is \code{ShippingStrategy}, and the
-Concrete Strategies are \code{Standard}, \code{Express}, and \code{Pickup}. The difference from
-Factory Method is important: Factory Method uses \emph{inheritance} so that a subclass decides
-which object to \emph{create}, while Strategy uses \emph{composition} so that the context holds
-an algorithm object that can be \emph{replaced} at run time.
-
-\paragraph{5.4} With subclassing, every combination of features needs its own class:
-\code{IndentedLine}, \code{ShoutedLine}, \code{IndentedShoutedLine}, \code{NumberedShoutedLine},
-and so on. With $n$ independent features, the number of classes grows like $2^n$. The
-Decorator pattern instead creates one small class per feature, and each decorator wraps
-another object of the same interface, so features can be stacked in any combination at run
-time.
-\begin{kt}
-interface Displayable { fun display(): String }
-
-class PlainLine(val words: List<String>) : Displayable {
-    override fun display() = words.joinToString(" ")
-}
-abstract class LineDecorator(val inner: Displayable) : Displayable
-
-class Indent(inner: Displayable, val n: Int) : LineDecorator(inner) {
-    override fun display() = " ".repeat(n) + inner.display()
-}
-class Shout(inner: Displayable) : LineDecorator(inner) {
-    override fun display() = inner.display().uppercase()
-}
-// Indent(Shout(PlainLine(listOf("hi", "you"))), 2).display() returns "  HI YOU"
-\end{kt}
-The Component is \code{Displayable}, the Concrete Component is \code{PlainLine}, the
-Decorator is \code{LineDecorator} (it both implements the component interface and holds a
-component), and the Concrete Decorators are \code{Indent} and \code{Shout}.
-
-\paragraph{5.5} (a) This is the Template Method pattern. (b) The template method is
-\code{generate}. It is deliberately \emph{not} \code{open}, so subclasses cannot change the
-order of the steps. (c) \code{body} is a required (primitive) step, because it is abstract and
-every subclass must implement it. \code{header} and \code{footer} are hooks, because they have
-default implementations that subclasses may override if they wish. (d) The method returns
-the following three lines.
+\end{statement}
+\answerhead (a) Template Method. (b) \code{generate}. (c) \code{body} must be implemented;
+\code{header} and \code{footer} may be overridden. (d) The three lines below.
 \begin{out}
 === REPORT ===
 Sales: 100
 --- end ---
 \end{out}
+\explhead \code{generate} fixes the order of the steps, and it is deliberately not \code{open},
+so specializations cannot change that order. \code{body} is an abstract step with no default,
+so every specialization must implement it; the notes say to make a step abstract when it has no
+sensible default. \code{header} and \code{footer} are concrete steps with default bodies, so a
+specialization may override them but does not have to. \code{SalesReport} supplies only
+\code{body}, so the defaults are used for the other two steps.
 
-\paragraph{5.6}
+\problem{5.6}
+\begin{statement}
+Write a publisher class \code{WeatherPublisher} that keeps a list of observers, has the methods
+\code{subscribe}, \code{unsubscribe}, and \code{notifyObservers}, and notifies every observer
+whenever the temperature changes. Write two observers: one that prints the temperature and one
+that prints a warning when it is above 35.
+\end{statement}
+\answerhead
 \begin{kt}
-interface TempObserver { fun update(temp: Double) }
+interface TempObserver {
+    fun update(temp: Double)
+}
 
-class WeatherStation {
+class WeatherPublisher {
     private val observers = mutableListOf<TempObserver>()
+    private var temperature = 0.0
+
     fun subscribe(o: TempObserver) { observers.add(o) }
     fun unsubscribe(o: TempObserver) { observers.remove(o) }
+    fun notifyObservers() {
+        for (o in observers) {
+            o.update(temperature)
+        }
+    }
     fun setTemperature(t: Double) {
-        for (o in observers) o.update(t)   // notify everyone
+        temperature = t
+        notifyObservers()
     }
 }
+
 class Display : TempObserver {
     override fun update(temp: Double) { println("Now: $temp C") }
 }
 class HeatAlarm : TempObserver {
     override fun update(temp: Double) {
-        if (temp > 35) println("WARNING: heat!")
+        if (temp > 35) {
+            println("WARNING: heat!")
+        }
     }
 }
 \end{kt}
-The Subject is \code{WeatherStation}, the Observer interface is \code{TempObserver}, and the
-Concrete Observers are \code{Display} and \code{HeatAlarm}. The subject depends only on the
-interface, and it keeps a \emph{list} of observers, which makes the relationship one-to-many.
+\explhead The lecture notes' Observer has a publisher with \code{subscribe},
+\code{unsubscribe}, and \code{notifyObservers}, and an observer abstraction with an
+\code{update} method. Here the publisher is \code{WeatherPublisher}, the observer abstraction is
+\code{TempObserver}, and \code{Display} and \code{HeatAlarm} are its realizations (the notes also
+call observers \emph{subscribers}). The publisher keeps a list, so any number of observers can be
+notified, and it depends only on the abstraction, so new kinds of observers can be added without
+changing it.
 
-\subsection{Drill 6 solutions}
-\begin{enumerate}[label=6.\arabic*]
-  \item Kotlin classes are final by default, which means they cannot be extended unless they
-        are marked \code{open}. In the same way, \code{display} must be \code{open} so that the
-        subclass is allowed to override it.
-  \item \code{class B : A(12)} has no constructor parameters and always passes the fixed value
-        12 to \code{A}. \code{class B(x: Int) : A(x)} takes a value from whoever creates the
-        object and forwards it to \code{A}, so \code{B(5)} would be legal.
-  \item Dynamic dispatch means that the version of a method that runs is chosen by the
-        run-time class of the object rather than the declared type of the variable. For
-        example, \code{val q: Q = S(); q.yyy()} prints ``bar'', because the object is an
-        \code{S}, which inherits \code{R}'s override.
-  \item It demonstrates the Open/Closed Principle, because new \code{Foo} implementations can
-        be added without modifying \code{ff}. It also demonstrates the Dependency Inversion
-        Principle, because \code{ff} depends on the abstraction \code{Foo} rather than on
-        concrete classes, and the Liskov Substitution Principle, because any \code{Foo} can be
-        substituted into the list.
-  \item Factory Method relies on inheritance, because a subclass overrides the factory method.
-        Abstract Factory relies on composition, because the client holds a factory object and
-        calls its creation methods.
-  \item The four roles are the Product, the Concrete Product, the Creator, and the Concrete
-        Creator.
-  \item Every new type forces a programmer to edit the \code{when}, which violates the
-        Open/Closed Principle, and the class becomes coupled to every concrete type. Factory
-        Method removes the smell when the \code{when} chooses which object to create; Strategy
-        or State removes it when the \code{when} chooses which behaviour to perform; and in
-        simple cases, plain polymorphism through an interface is enough.
-\end{enumerate}
+\subsection{Drill 6: Short-answer theory}
+
+\problem{6.1}
+\begin{statement}Why must \code{Line} be declared \code{open} for \code{IndentedLine} to compile?\end{statement}
+\answerhead Because Kotlin classes are final by default.
+\explhead A final class cannot be specialized, so \code{open} is required before any class can
+extend \code{Line}. In the same way, \code{display} must be \code{open} so that the subclass is
+allowed to override it.
+
+\problem{6.2}
+\begin{statement}What is the difference between \code{class B : A(12)} and \code{class B(x: Int) : A(x)}?\end{statement}
+\answerhead The first always passes 12 to \code{A}; the second forwards a value chosen by the
+caller.
+\explhead \code{class B : A(12)} has no constructor parameters, so it is created with \code{B()}
+and \code{B(5)} does not compile. \code{class B(x: Int) : A(x)} takes one argument and passes it
+to \code{A}, so \code{B(5)} is legal and sets \code{a} to 5.
+
+\problem{6.3}
+\begin{statement}What is run-time polymorphism, and which two relationships achieve it according to the lecture notes? Give an example from the mock exam.\end{statement}
+\answerhead It means that the version of a method that runs is chosen by the object's actual
+class while the program runs; it is achieved through specialization and realization.
+\explhead In \code{val q: Q = S(); q.yyy()}, the declared type is \code{Q}, but the program
+prints ``bar'', because the actual object is an \code{S}, which inherits \code{R}'s override
+(specialization). In \code{ff}, the same call \code{elem.f()} runs \code{BarX.f} for a
+\code{BarX} and \code{BarY.f} for a \code{BarY} (realization of \code{Foo}).
+
+\problem{6.4}
+\begin{statement}Which SOLID principle does \code{ff(l: List<Foo>)} demonstrate, and why?\end{statement}
+\answerhead Mainly the Dependency Inversion Principle; it also illustrates the Open/Closed and
+Liskov Substitution Principles.
+\explhead The notes state DIP as ``object relationships should depend on abstractions instead of
+implementations,'' and \code{ff} depends only on \code{Foo}, never on \code{BarX} or
+\code{BarY}. New realizations of \code{Foo} can be added without modifying \code{ff} (OCP), and
+substituting any realization into the list always works (LSP).
+
+\problem{6.5}
+\begin{statement}How does Factory Method differ from Abstract Factory?\end{statement}
+\answerhead Factory Method has one factory method that factory specializations override;
+Abstract Factory has an abstraction with several factory methods, realized once per family of
+matching products.
+\explhead In Factory Method, a method such as \code{newNotification} creates one kind of
+product, and each factory specialization returns a different product realization. In Abstract
+Factory, \code{AbstractFactory} declares \code{newProductA()}, \code{newProductB()}, and so on,
+and each factory variant (\code{FactoryVariant1}, \code{FactoryVariant2}) realizes all of them so
+that its products match, like the normal, blue, and silver monster variants in the notes'
+dungeon example.
+
+\problem{6.6}
+\begin{statement}Name the parts of the Factory Method pattern, using the lecture notes' terms.\end{statement}
+\answerhead Product, product realizations, factory, factory method, and factory specializations.
+\explhead The product is the abstraction returned by the factory method; the product
+realizations are the concrete classes created; the factory is the class that creates products;
+the factory method is the method that replaces the direct constructor calls; and the factory
+specializations are subclasses of the factory that override the factory method.
+
+\problem{6.7}
+\begin{statement}Why is a \code{when} on a type code considered a code smell, and which patterns can remove it?\end{statement}
+\answerhead Every new type forces an edit of the \code{when}; Factory Method, Strategy, and
+State remove it.
+\explhead Editing the \code{when} for every new type violates the Open/Closed Principle, and the
+class depends on every concrete class, which violates the Dependency Inversion Principle. The
+lecture notes also call introspective checks such as \code{b is Book} inside a \code{when} a
+``symptom of smelly design.'' Factory Method removes the smell when the \code{when} chooses which
+object to create; Strategy or State removes it when the \code{when} chooses which behaviour to
+perform; and in simple cases, giving each class its own overridden method is enough.
 
 % ==================================================================
-\section{Mock Exam 2 (Harder Edge Cases) with Expanded Answers}\label{part:me2}
+\section{Mock Exam 2 (Harder Edge Cases)}\label{part:me2}
 % ==================================================================
 
 \subsection{Part I: Will this compile?}
-For each snippet, state whether it compiles. If it does not, explain the exact reason and
-the fix.
 
-\paragraph{I-1.}
+\begin{statement}
+For each snippet, state \textbf{Compiles} or \textbf{Compile Error} (and explain the exact fix
+if it errors).
+\end{statement}
+
+\problem{I-1}
+\begin{statement}
 \begin{kt}
 class Animal(val name: String) {
     fun speak() = "..."
@@ -1520,14 +1747,15 @@ class Cat(name: String) : Animal(name) {
     override fun speak() = "Meow"
 }
 \end{kt}
-\begin{answer}
-This does \textbf{not} compile, and it contains two separate errors. First, \code{Animal} is
-final by default, so \code{Cat} is not allowed to extend it; the fix is
-\code{open class Animal}. Second, \code{speak} is also final by default, so it cannot be
-overridden; the fix is \code{open fun speak()}. Both fixes are required.
-\end{answer}
+\end{statement}
+\answerhead \textbf{Compile Error} (two errors). Fix: \code{open class Animal} and
+\code{open fun speak()}.
+\explhead \code{Animal} is final by default, so \code{Cat} is not allowed to extend it. Even
+after \code{Animal} is made \code{open}, \code{speak} is also final by default, so it cannot be
+overridden. Both keywords are required.
 
-\paragraph{I-2.}
+\problem{I-2}
+\begin{statement}
 \begin{kt}
 interface Drawable {
     val color: String
@@ -1537,15 +1765,15 @@ class Circle(override val color: String) : Drawable() {
     override fun draw() = "Drawing $color circle"
 }
 \end{kt}
-\begin{answer}
-This does \textbf{not} compile. \code{Drawable} is an interface, and an interface has no
-constructor, so writing \code{Drawable()} with parentheses is an error. The fix is
-\code{class Circle(override val color: String) : Drawable}. Note that
-\code{override val color} in the constructor is correct, because it implements the abstract
-property declared in the interface.
-\end{answer}
+\end{statement}
+\answerhead \textbf{Compile Error}. Fix: remove the parentheses, writing
+\code{class Circle(override val color: String) : Drawable}.
+\explhead \code{Drawable} is an interface, and an interface has no constructor, so
+\code{Drawable()} cannot be called. Writing \code{override val color} in the constructor is
+correct, because it realizes the abstract property declared in the interface.
 
-\paragraph{I-3.}
+\problem{I-3}
+\begin{statement}
 \begin{kt}
 abstract class Worker {
     abstract fun work(): String
@@ -1556,27 +1784,27 @@ fun test() {
     println(w.clockIn())
 }
 \end{kt}
-\begin{answer}
-This does \textbf{not} compile, because an abstract class cannot be instantiated. Even
-though \code{clockIn} has a body, \code{work} does not, so a \code{Worker} object would be
-incomplete. The fix is to write a concrete subclass, for example
-\code{class Cook : Worker() { override fun work() = "Cooking" }}, and then create
+\end{statement}
+\answerhead \textbf{Compile Error}. Fix: create a concrete specialization, for example
+\code{class Cook : Worker() { override fun work() = "Cooking" }}, and write
 \code{val w = Cook()}.
-\end{answer}
+\explhead An abstract class cannot be instantiated. Even though \code{clockIn} has a body,
+\code{work} does not, so a plain \code{Worker} object would be incomplete.
 
-\paragraph{I-4.}
+\problem{I-4}
+\begin{statement}
 \begin{kt}
 class SecretBox(private val code: Int)
 fun peek(box: SecretBox) = println(box.code)
 \end{kt}
-\begin{answer}
-This does \textbf{not} compile. The property \code{code} is \code{private}, so it is visible
-only inside \code{SecretBox}, and the top-level function \code{peek} cannot read it. The fix
-is either to remove \code{private} or, better for encapsulation, to add a public method inside
-the class that exposes only what is needed.
-\end{answer}
+\end{statement}
+\answerhead \textbf{Compile Error}. Fix: remove \code{private}, or better, add a public method
+inside \code{SecretBox} that exposes only what is needed.
+\explhead A \code{private} property is visible only inside its own class, so the top-level
+function \code{peek} cannot read \code{box.code}.
 
-\paragraph{I-5.}
+\problem{I-5}
+\begin{statement}
 \begin{kt}
 open class Base {
     protected open fun helper() = 42
@@ -1585,16 +1813,17 @@ class Sub : Base() {
     fun reveal() = helper()
 }
 \end{kt}
-\begin{answer}
-This \textbf{compiles}. A \code{protected} member is accessible inside the class itself and
-inside its subclasses, and \code{reveal} is a method of the subclass \code{Sub}. Calling
-\code{Sub().reveal()} returns 42. However, calling \code{Sub().helper()} from outside the class
-hierarchy would not compile.
-\end{answer}
+\end{statement}
+\answerhead \textbf{Compiles}.
+\explhead A \code{protected} member is accessible inside its class and inside its subclasses,
+and \code{reveal} is a method of the subclass \code{Sub}. \code{Sub().reveal()} returns 42,
+but calling \code{Sub().helper()} from outside the class hierarchy would not compile.
 
 \subsection{Part II: Debug the broken design pattern}
 
-\paragraph{Bug 1: broken Decorator.}
+\problem{Bug 1 (Broken Decorator)}
+\begin{statement}
+What is the critical design bug in \code{BoldDecorator}, and what does it prevent you from doing?
 \begin{kt}
 interface Text { fun show(): String }
 class PlainText(private val s: String) : Text { override fun show() = s }
@@ -1603,17 +1832,19 @@ class BoldDecorator(private val inner: PlainText) : Text {
     override fun show() = "**${inner.show()}**"
 }
 \end{kt}
-\begin{answer}
-The decorator wraps the \emph{concrete} class \code{PlainText} instead of the interface
-\code{Text}. Because of this, a decorator cannot wrap another decorator: for example,
-\code{ItalicDecorator(BoldDecorator(PlainText("hi")))} does not compile, since a
-\code{BoldDecorator} is not a \code{PlainText}. Stacking decorators is the entire purpose of the
-pattern, so the design is broken. It also violates the Dependency Inversion Principle,
-because the decorator depends on a concrete class. The fix is to declare the field as
-\code{private val inner: Text}.
-\end{answer}
+\end{statement}
+\answerhead The wrapped object has the concrete type \code{PlainText} instead of the
+abstraction \code{Text}, so decorators cannot be stacked. Fix: \code{private val inner: Text}.
+\explhead Because \code{inner} must be a \code{PlainText}, a decorator cannot wrap another
+decorator: \code{ItalicDecorator(BoldDecorator(PlainText("hi")))} does not compile, since a
+\code{BoldDecorator} is not a \code{PlainText}. The lecture notes require combinations such as
+``bordered fancy'' sentences, so stacking is the whole point of the pattern. Depending on a
+concrete class also violates the Dependency Inversion Principle. (In the notes' version, the
+wrapped object is a \code{protected} attribute named \code{wrappedObject}.)
 
-\paragraph{Bug 2: broken Template Method.}
+\problem{Bug 2 (Broken Template Method)}
+\begin{statement}
+Why is marking \code{runTurn()} as \code{open} a subtle mistake in Template Method?
 \begin{kt}
 abstract class GameLoop {
     open fun runTurn() {
@@ -1626,16 +1857,17 @@ abstract class GameLoop {
     abstract fun updatePhysics()
 }
 \end{kt}
-\begin{answer}
-The method \code{runTurn} is the template method, which defines the fixed order of the steps.
-Marking it \code{open} allows a subclass to override it and skip, repeat, or reorder the
-steps, which defeats the purpose of the pattern: the base class is supposed to control the
-algorithm while subclasses supply only the individual steps. The fix is to remove
-\code{open}; because Kotlin methods are final by default, \code{runTurn} then cannot be
-overridden.
-\end{answer}
+\end{statement}
+\answerhead It lets a specialization override the template method and change, skip, or reorder
+the steps. Fix: remove \code{open}.
+\explhead \code{runTurn} is the template method, whose job is to fix the order of the steps.
+The base class is supposed to control the algorithm while specializations supply only the
+individual steps. Kotlin methods are final by default, so removing \code{open} prevents
+\code{runTurn} from being overridden.
 
-\paragraph{Bug 3: broken Observer.}
+\problem{Bug 3 (Broken Observer)}
+\begin{statement}
+List \textbf{two} ways this fails to implement the Observer pattern properly.
 \begin{kt}
 class NewsAgency {
     var subscriber: NewsChannel? = null
@@ -1644,90 +1876,109 @@ class NewsAgency {
     }
 }
 \end{kt}
-\begin{answer}
-There are two main problems. First, the agency can hold only \emph{one} subscriber, whereas
-Observer is a one-to-many relationship; it should keep a
-\code{MutableList<Observer>} together with \code{subscribe} and \code{unsubscribe} methods,
-and \code{publish} should loop over the whole list. Second, the agency depends on the concrete
-class \code{NewsChannel} instead of an \code{Observer} interface, so other kinds of subscribers
-cannot be added without changing \code{NewsAgency}, which violates both the Dependency Inversion
-Principle and the Open/Closed Principle. A third, smaller problem is that the subscriber is a
-public \code{var}, so any code can silently replace it.
-\end{answer}
+\end{statement}
+\answerhead (1) It holds only one subscriber instead of a list. (2) It depends on the concrete
+class \code{NewsChannel} instead of an \code{Observer} abstraction.
+\explhead In the lecture notes, a publisher keeps a \emph{list} of observers with
+\code{subscribe}, \code{unsubscribe}, and \code{notifyObservers}, and every observer realizes an
+\code{Observer} abstraction with an \code{update} method. This class can notify only one
+subscriber; it should keep a \code{mutableListOf<Observer>()} and loop over it. Because it uses
+\code{NewsChannel} directly, other kinds of subscribers (such as the notes' email subscriber or
+file logger) cannot be added without changing \code{NewsAgency}, which violates the Dependency
+Inversion and Open/Closed Principles. (The operator \code{?.} in the given code means ``call
+\code{receive} only if \code{subscriber} is not null.'')
 
-\paragraph{Bug 4: broken Command undo.}
+\problem{Bug 4 (Broken Command undo)}
+\begin{statement}
+Why is \code{undo()} broken here, and how do you fix it?
 \begin{kt}
 class SetVolumeCommand(private val speaker: Speaker, private val newLevel: Int) : Command {
     override fun execute() { speaker.volume = newLevel }
     override fun undo() { speaker.volume = 0 } // BUG!
 }
 \end{kt}
-\begin{answer}
-An undo operation must restore the state that existed \emph{before} \code{execute} ran. This
-version always sets the volume to 0, so if the volume was 70 and the command changed it to 90,
-undoing the command produces 0 instead of 70. The fix is to remember the previous level when
-the command executes.
+\end{statement}
+\answerhead It does not restore the volume that existed before \code{execute} ran. Fix: save a
+backup in \code{execute} and restore it in \code{undo}.
 \begin{kt}
 class SetVolumeCommand(private val speaker: Speaker, private val newLevel: Int) : Command {
-    private var previousLevel = 0
+    private var backup = 0
     override fun execute() {
-        previousLevel = speaker.volume   // remember the old state first
+        backup = speaker.volume   // save the receiver's old state first
         speaker.volume = newLevel
     }
-    override fun undo() { speaker.volume = previousLevel }
+    override fun undo() {
+        speaker.volume = backup   // restore the receiver to its backup
+    }
 }
 \end{kt}
-\end{answer}
+\explhead The lecture notes say each command stores a \emph{backup} of its receiver, and
+``undoing a command will be as simple as restoring the receiver to its backup.'' The original
+always sets the volume to 0, so if the volume was 70 and the command changed it to 90, undo
+produces 0 instead of 70. Here \code{speaker} is the receiver; an invoker would keep a command
+history and call \code{undo()} on the most recent command.
 
 \subsection{Part III: Subtle comparisons}
 
-\paragraph{III-1.} A \code{PayrollAccount} implements \code{Account.applyMonthlyChange()} with
-an empty body, because payroll accounts earn no interest. Does this violate ISP or OCP?
-\begin{answer}
-According to the CMSC~23 notes, it violates \textbf{neither}. The Interface Segregation
-Principle is violated when a class is forced to implement a method that makes no sense for it,
-typically one it can only fake or reject by throwing an exception. Here the method does make
-sense: a monthly change is applied, and for a payroll account that change happens to be zero.
-An empty body therefore describes the account's behaviour accurately. The Open/Closed
-Principle is also respected, because the \code{Bank} can call \code{applyMonthlyChange} on
-every account without checking the account type, and if payroll rules change later, only
-\code{PayrollAccount} needs to be edited.
-\end{answer}
+\problem{III-1}
+\begin{statement}
+A \code{PayrollAccount} implements \code{Account.applyMonthlyChange()} with an \textbf{empty
+body \{\}} because payroll accounts earn no interest. Does this violate \textbf{ISP} or
+\textbf{OCP}? Justify your answer (based on CMSC 23 lecture notes).
+\end{statement}
+\answerhead It violates \textbf{neither}.
+\explhead This is the lecture notes' own OCP example. \code{Bank} originally used an
+\code{if}-\code{else} on the account type; the fix gives the abstraction \code{Account} an
+abstract \code{applyMonthlyChange()}, which \code{CreditAccount} implements by applying interest,
+\code{DebitAccount} by applying interest and deactivating itself if under-balanced, and
+\code{PayrollAccount} by doing nothing. The empty body is accurate: nothing happens to a payroll
+account each month. It does not violate ISP (``a client shouldn't be forced to implement methods
+that it doesn't use''), because a payroll account does take part in the monthly update; its
+change is simply zero. It satisfies OCP, because \code{Bank} can call \code{applyMonthlyChange}
+on every account without checking the type, and new account types need no change to
+\code{Bank}.
 
-\paragraph{III-2.} A \code{FileManager} creates a \code{TempBuffer} as a local variable inside
-\code{save()} and discards it when the method ends. Is the UML relationship composition or weak
-dependency?
-\begin{answer}
-It is a \textbf{weak dependency}, drawn as \code{FileManager ..> TempBuffer}. Composition
-requires the part to be stored as a field of the whole, so that the whole owns it for the
-whole's lifetime. Here \code{TempBuffer} is never stored as a property; it exists only while
-\code{save} runs. Using a class only as a local variable, a parameter, or a return type is a
-dependency, not an association, aggregation, or composition.
-\end{answer}
+\problem{III-2}
+\begin{statement}
+You have a \code{FileManager} that creates a \code{TempBuffer} inside \code{save()} as a local
+variable and discards it when \code{save()} finishes. Is the UML arrow
+\code{FileManager *-- TempBuffer} (Composition) or \code{FileManager ..> TempBuffer} (Weak
+Dependency)? Why?
+\end{statement}
+\answerhead \textbf{Weak dependency} (\code{FileManager ..> TempBuffer}).
+\explhead The lecture notes say that in a weak dependency, the client merely \emph{uses}
+instances of the dependency as parameters, local variables, or return types. Composition is a
+\emph{structural} dependency in which the client \emph{owns} the instances: they are stored as
+attributes and cease to exist with the client. \code{TempBuffer} is never stored as an attribute;
+it exists only while \code{save} runs.
 
-\paragraph{III-3.} When would you choose Composite over Decorator?
-\begin{answer}
-Choose \textbf{Composite} when you are modelling a part--whole \emph{tree} in which a node can
-contain many children and clients must treat single items and groups in the same way, such as
-folders that contain files and other folders. Choose \textbf{Decorator} when you want to add
-responsibilities to \emph{one} object by wrapping it in layers, each of which holds exactly one
-inner object. Both patterns use an object that implements an interface and also contains
-objects of that interface, but Composite contains a list of them, while Decorator contains
-exactly one.
-\end{answer}
+\problem{III-3}
+\begin{statement}When would you choose \textbf{Composite} over \textbf{Decorator}?\end{statement}
+\answerhead Choose Composite for a tree in which an item can contain many children and single
+items and groups are treated the same way; choose Decorator to add behaviour to one object by
+wrapping it.
+\explhead In the notes' Composite (an optional topic), a \code{Component} abstraction is realized
+by a \code{Leaf} and a \code{Composite}, and the composite keeps its \code{children} with
+\code{addChild()} and \code{removeChild()}; folders containing files and folders are the classic
+example. A decorator, by contrast, wraps exactly one \code{wrappedObject}. Both contain objects
+of their own type, but a composite holds a list, while a decorator holds one.
 
-\paragraph{III-4.} When would you choose Abstract Factory over Factory Method?
-\begin{answer}
-Choose \textbf{Abstract Factory} when you must create a \emph{family} of several related
-products that must match each other, such as a dungeon enemy together with a dungeon weapon,
-or a dark-theme button together with a dark-theme text box. The factory object guarantees that
-all the products come from the same family. Choose \textbf{Factory Method} when a creator only
-needs to let its subclasses decide \emph{one} kind of product.
-\end{answer}
+\problem{III-4}
+\begin{statement}When would you choose \textbf{Abstract Factory} over \textbf{Factory Method}?\end{statement}
+\answerhead Choose Abstract Factory when you must create a family of several different products
+that must match; choose Factory Method when specializations decide only one kind of product.
+\explhead In the notes' dungeon example, a normal, blue, or silver dungeon must produce matching
+Bokoblins, Moblins, and Lizalfos. \code{AbstractFactory} declares one factory method per product
+(\code{newProductA()}, \code{newProductB()}), and each factory variant realizes all of them for
+one family, so new variants can be added ``without touching any existing code.'' Factory Method,
+as in the shipment example, varies only one product.
 
-\subsection{Part IV: Refactoring challenge (State pattern)}
-Refactor the following class so that adding a new \code{EmergencyState} requires no edits to
-\code{TrafficLight}.
+\subsection{Part IV: Refactoring challenge}
+
+\problem{IV}
+\begin{statement}
+Refactor this smelly code into the \textbf{State Pattern} so adding a new
+\code{EmergencyState} requires \textbf{zero edits} to \code{TrafficLight}:
 \begin{kt}
 class TrafficLight(var color: String = "RED") {
     fun next() {
@@ -1745,42 +1996,47 @@ class TrafficLight(var color: String = "RED") {
     }
 }
 \end{kt}
-\begin{answer}
-The original class stores the state as a string and repeats a \code{when} on that string in
-every method. With the State pattern, each state becomes its own class that knows its own
-behaviour and knows which state comes next. The \code{TrafficLight}, which is the Context,
-simply delegates to whatever state object it currently holds.
+\end{statement}
+\answerhead
 \begin{kt}
 interface LightState {
     fun action(): String
-    fun next(light: TrafficLight)
+    fun next()
 }
-class RedState : LightState {
-    override fun action() = "STOP"
-    override fun next(light: TrafficLight) { light.state = GreenState() }
+
+class RedState(val light: TrafficLight) : LightState {      // light = backreference
+    override fun action(): String = "STOP"
+    override fun next() { light.currentState = GreenState(light) }
 }
-class GreenState : LightState {
-    override fun action() = "GO"
-    override fun next(light: TrafficLight) { light.state = YellowState() }
+class GreenState(val light: TrafficLight) : LightState {
+    override fun action(): String = "GO"
+    override fun next() { light.currentState = YellowState(light) }
 }
-class YellowState : LightState {
-    override fun action() = "SLOW DOWN"
-    override fun next(light: TrafficLight) { light.state = RedState() }
+class YellowState(val light: TrafficLight) : LightState {
+    override fun action(): String = "SLOW DOWN"
+    override fun next() { light.currentState = RedState(light) }
 }
-class TrafficLight(var state: LightState = RedState()) {
-    fun next() = state.next(this)
-    fun action(): String = state.action()
+
+class TrafficLight {                                        // the context
+    var currentState: LightState = RedState(this)
+    fun next() { currentState.next() }
+    fun action(): String { return currentState.action() }
 }
 \end{kt}
-To add an emergency mode, you write \code{class EmergencyState : LightState} with its own
-\code{action} and \code{next}, and you switch to it with \code{light.state = EmergencyState()}.
-\code{TrafficLight} itself does not change.
-
-The Context is \code{TrafficLight}, the State interface is \code{LightState}, and the Concrete
-States are \code{RedState}, \code{GreenState}, and \code{YellowState}. The difference from
-Strategy is that in State, the state objects themselves trigger the change to the next state,
-whereas in Strategy, the client chooses and replaces the strategy from outside.
-\end{answer}
+\explhead The original stores the state as a string and repeats a \code{when} on it in every
+method. The lecture notes describe State as follows: a context owns a \code{currentState}; an
+abstraction \code{State} declares the state-dependent methods; there is one realization per
+state; and ``the state may be required to contain a backreference to the context object that
+owns it,'' so that a state can switch the context to the next state. (The notes' example is
+\code{Matter}, whose states react differently to \code{heat()} and \code{cool()}.) Here
+\code{TrafficLight} is the context, \code{LightState} is the state abstraction, and
+\code{RedState}, \code{GreenState}, and \code{YellowState} are its realizations.
+\code{TrafficLight} contains no \code{when}; it passes each call to its current state. To add an
+emergency mode, you write \code{class EmergencyState(val light: TrafficLight) : LightState}, and
+a state switches to it with \code{light.currentState = EmergencyState(light)}, without editing
+\code{TrafficLight}. Compared with Strategy, where a strategy is chosen from outside, in State
+the state objects themselves use the backreference to replace the context's
+\code{currentState}.
 
 % ==================================================================
 \section{Reference: Patterns, SOLID, UML, and the Exam-Day Checklist}\label{part:ref}
@@ -1788,97 +2044,132 @@ whereas in Strategy, the client chooses and replaces the strategy from outside.
 
 \subsection{Design patterns at a glance}
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+The role names below are the ones used in the lecture notes. The notes classify patterns as
+\emph{creational} (object creation mechanisms), \emph{structural} (assembling objects and
+classes into larger structures), and \emph{behavioral} (communication and the assignment of
+responsibilities between objects). Patterns marked ``optional'' are optional readings in the
+notes.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
 \toprule
-Pattern & Purpose & Roles & How to recognise it \\
+Pattern & Purpose & Parts (notes' terms) & How to recognise it \\
 \midrule
 \endhead
-Factory Method & Let subclasses decide which single product to create. &
-Product, Concrete Product, Creator, Concrete Creator. &
-An abstract \code{createX()} returning an interface, overridden in subclasses. \\
+Factory Method (creational) & Let factory specializations decide which product realization to
+create. & Product (abstraction), product realizations, factory, factory method
+\code{newProduct(): Product}, factory specializations. & A method that returns the product
+abstraction and is overridden in subclasses of the factory. \\
 \midrule
-Abstract Factory & Create families of related products that must match. &
-Abstract Factory, Concrete Factory, Abstract Products, Concrete Products, Client. &
-One factory interface with several \code{createA()}, \code{createB()} methods. \\
+Abstract Factory (creational) & Create matching families of products. &
+\code{AbstractFactory} with \code{newProductA()} and \code{newProductB()}; factory variants
+\code{FactoryVariant1}, \code{FactoryVariant2}; product abstractions \code{ProductA},
+\code{ProductB} and their variants. & One factory abstraction with several factory methods,
+one realization per family. \\
 \midrule
-Decorator & Add responsibilities to one object by wrapping it. &
-Component, Concrete Component, Decorator, Concrete Decorators. &
-A class that implements an interface and also holds one object of that interface. \\
+Singleton (creational, optional) & Guarantee exactly one instance. & A static attribute holds
+the instance, a builder creates it lazily, and the constructor is private. & The notes call
+singletons ``usually symptoms of bad design.'' \\
 \midrule
-Adapter & Make an incompatible class fit an expected interface. &
-Target, Adaptee, Adapter, Client. &
-A class implements the interface the client wants and translates calls to an old class. \\
+Decorator (structural) & Add extra behaviour to an object by wrapping it, in any combination. &
+Simple class, \code{BaseDecorator} (abstract, specializes the simple class, \code{protected}
+attribute \code{wrappedObject}), decorators. & An overriding method that calls
+\code{wrappedObject}'s version and then does something extra. \\
 \midrule
-Composite & Treat single items and groups uniformly in a tree. &
-Component, Leaf, Composite. &
-A class that implements an interface and holds a \emph{list} of that interface. \\
+Adapter (structural) & Make an incompatible class usable through the interface clients need. &
+\code{RequiredInterface}, \code{AbstractDependency} and \code{RealDependency}, \code{Adapter}
+(realizes \code{RequiredInterface} and holds a dependency). & \code{requiredMethod()} simply
+calls \code{dependencyMethod()}. \\
 \midrule
-Strategy & Swap one algorithm for another at run time. &
-Context, Strategy, Concrete Strategies. &
-The context holds a \code{var strategy} and delegates to it. \\
+Composite (structural, optional) & Treat single items and groups the same way in a tree. &
+\code{Component} (abstraction), \code{Leaf}, \code{Composite} (keeps \code{children}). &
+\code{addChild()}, \code{removeChild()}, and an operation that loops over the children. \\
 \midrule
-State & Change behaviour when internal state changes. &
-Context, State, Concrete States. &
-State objects replace themselves, for example \code{light.state = GreenState()}. \\
+Facade (structural, optional) & Give a simple interface to a complicated subsystem. &
+A facade class whose methods wrap the subsystem. & A few simple methods that call many
+subsystem objects. \\
 \midrule
-Command & Turn a request into an object that can be queued or undone. &
-Command, Concrete Command, Receiver, Invoker, Client. &
-Classes with \code{execute()} and \code{undo()} that hold a receiver. \\
+Strategy (behavioral) & Swap one algorithm for another at run time. & \code{Strategy}
+abstraction with \code{execute(...)}, one realization per strategy, a class that holds and uses
+a strategy. & A call such as \code{strategy.execute(x)} instead of a \code{when}. \\
 \midrule
-Observer & Notify many dependents when one object changes. &
-Subject, Observer, Concrete Observers. &
-A list of observers with \code{subscribe}, \code{unsubscribe}, and a notify loop. \\
+State (behavioral) & Change behaviour when the object's state changes. & Context with
+\code{currentState}, \code{State} abstraction, one realization per state, a backreference from
+the state to the context. & States assign the context's \code{currentState}. \\
 \midrule
-Template Method & Fix an algorithm's order and let subclasses fill in steps. &
-Abstract Class (template), Concrete Classes. &
-A final method that calls abstract and hook methods in a set order. \\
+Command (behavioral) & Turn a request into an object that can be stored and undone. &
+\code{Command} abstraction with \code{execute()} and \code{undo()}, command realizations,
+receiver, invoker, command history, backup. & Parameters stored as attributes; \code{undo()}
+restores the receiver from the backup. \\
 \midrule
-Iterator & Traverse a collection without exposing its internals. &
-Iterator, Concrete Iterator, Aggregate. &
-\code{hasNext()} and \code{next()}, or \code{operator fun iterator()}. \\
+Observer (behavioral) & Notify many observers when the subject changes. & Publisher (holds the
+subject and the observers), \code{Observer}/subscriber abstraction with \code{update(...)}. &
+\code{subscribe()}, \code{unsubscribe()}, \code{notifyObservers()} looping over a list. \\
 \midrule
-Singleton & Guarantee exactly one instance. &
-Singleton. &
-\code{object Name { ... }} in Kotlin. \\
+Template Method (behavioral) & Fix the order of an algorithm and let specializations fill in
+the steps. & Abstract class \code{Template} with \code{templateMethod()} and steps
+(\code{step1()}, \code{step2()}, ...), specializations. & A non-\code{open} method that calls
+the steps in a fixed order; steps without a default are abstract. \\
+\midrule
+Iterator (behavioral) & Traverse a collection without exposing how it is stored. &
+\code{Iterator} abstraction with \code{hasNext()} and \code{next()}; \code{Collection}
+abstraction with \code{newIterator()}. & A \code{while (i.hasNext())} loop calling
+\code{i.next()}. \\
 \bottomrule
 \end{longtable}
 
-\subsection{The SOLID principles}
+\subsection{The SOLID principles (as stated in the lecture notes)}
 \begin{description}[style=nextline]
-  \item[Single Responsibility Principle (SRP)] A class should have only one reason to change.
-        A ``God class'' that reads files, computes results, and prints reports violates it;
-        the fix is to split it into one class per responsibility.
-  \item[Open/Closed Principle (OCP)] Classes should be open for extension but closed for
-        modification. A \code{when} on a type code violates it, because adding a type means
-        editing the \code{when}; polymorphism and patterns such as Factory Method and
-        Strategy fix it.
-  \item[Liskov Substitution Principle (LSP)] An object of a subclass must be usable wherever
-        an object of the parent class is expected, without breaking correct behaviour. A
-        \code{Penguin} subclass of \code{Bird} that throws an exception from \code{fly()}
-        violates it.
-  \item[Interface Segregation Principle (ISP)] Clients should not be forced to depend on
-        methods they do not use. A large \code{Worker} interface with \code{eat()} forced onto a
-        \code{Robot} violates it; the fix is to split it into smaller role interfaces.
-  \item[Dependency Inversion Principle (DIP)] High-level code should depend on abstractions,
-        not on concrete classes. A \code{Notifier} that constructs \code{SMSNotification}
-        directly violates it; depending on the \code{Notification} interface fixes it.
+  \item[Single Responsibility Principle (SRP)] ``Objects should have cohesive and complete
+        responsibilities.'' The notes' example is a ``God class'' \code{LibraryCard} whose
+        \code{penalty} method uses a \code{when} with \code{b is Book}, \code{b is Periodical},
+        and \code{b is PC} to decide due dates. The fix assigns each responsibility to the class
+        that owns the data: date arithmetic belongs to \code{Date}, and each realization of
+        \code{BorrowableItem} computes its own penalty.
+  \item[Open/Closed Principle (OCP)] ``Classes should be open to extension and closed to
+        modification''; instead of changing a class, you should extend it. The notes' example is
+        \code{Bank}, which originally used an \code{if}-\code{else} on the account type and is
+        fixed by giving \code{Account} an abstract \code{applyMonthlyChange()} that each account
+        type overrides.
+  \item[Liskov Substitution Principle (LSP)] ``Substituting objects by their
+        subtypes/realizations should always work.'' Any code written for an abstraction must keep
+        working when it is given any realization of that abstraction, as \code{ff} keeps working
+        for every realization of \code{Foo}.
+  \item[Interface Segregation Principle (ISP)] ``A client shouldn't be forced to implement
+        methods that it doesn't use.'' The notes' fix is to split a large abstraction into small
+        \emph{role interfaces}, such as a \code{BreakableProp} instead of putting
+        \code{breakProp()} into every \code{Prop}, while warning against creating too many tiny
+        interfaces.
+  \item[Dependency Inversion Principle (DIP)] ``Object relationships should depend on
+        abstractions instead of implementations.'' The notes' example is a
+        \code{borrowerReport()} that should call \code{item.commonName()} on the
+        \code{BorrowableItem} abstraction instead of reading \code{item.title} from the concrete
+        class \code{Book}.
 \end{description}
 
-\subsection{UML relationships}
+\subsection{Class relationships and UML}
+The lecture notes divide relationships into \emph{type} relationships and \emph{dependency}
+relationships. Their class diagrams follow PlantUML, whose arrow notation is shown below.
 \begin{center}
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
 \toprule
-Relationship & Arrow & Kotlin evidence \\
+Relationship & PlantUML & Meaning in the notes, and Kotlin evidence \\
 \midrule
-Realisation & \code{..|>} & \code{class BarX : Foo} (implements an interface) \\
-Specialisation (inheritance) & \code{--|>} & \code{class IndentedLine : Line(words)} \\
-Weak dependency & \code{..>} & used only as a parameter, local variable, or return type \\
-Association & \code{-->} & stored as a field, and both objects live independently \\
-Aggregation & \code{o--} & stored as a field, the part is passed in from outside \\
-Composition & \code{*--} & stored as a field, the whole creates and owns the part \\
+Realization & \code{..|>} & A concrete class realizes an abstraction: \code{class BarX : Foo}. \\
+Specialization & \code{--|>} & One class extends another (also called extension or
+inheritance): \code{class IndentedLine : Line(words)}. \\
+Weak dependency & \code{..>} & The client merely \emph{uses} the dependency, as a parameter,
+local variable, or return type. \\
+Aggregation & \code{o--} & A structural dependency: the client \emph{has} the dependency as an
+attribute, and the dependency outlives the client (it is usually passed in from outside). \\
+Composition & \code{*--} & A structural dependency: the client \emph{owns} the dependency, which
+ceases to exist with the client (it is usually created inside the client). \\
 \bottomrule
 \end{tabular}
 \end{center}
+The notes' example is a \code{DragonPriest}: its mask and staff can be dropped and picked up by
+others, so they are \emph{aggregated}, while its character model exists only as long as the
+priest does, so it is \emph{composed}. In the notes' UML, abstract methods, abstractions, and
+abstract classes are written in italics, and types are written after a colon.
 
 \subsection{Exam-day checklist}
 \begin{enumerate}
@@ -1887,18 +2178,21 @@ Composition & \code{*--} & stored as a field, the whole creates and owns the par
   \item In \code{class B : A(12)}, the argument is fixed. A subclass without parentheses after
         its own name cannot accept arguments.
   \item The nearest override up the inheritance chain wins, and calls made \emph{inside} a
-        parent method are still dispatched to the run-time class.
+        parent method still run the version from the object's actual class.
   \item The declared type decides what compiles; the actual object decides what runs.
   \item In a subclass header, inherited fields are plain parameters, new attributes use
         \code{val}, the parent constructor is called after the colon, and overriding methods
         use \code{override} and usually \code{super}.
-  \item Classes and methods must be \code{open} to be extended or overridden. Interfaces are
-        implemented without parentheses.
-  \item In Factory Method, the creator is abstract, the factory method returns the product
-        interface, there is one concrete creator per product, and the type-code parameter
-        disappears.
+  \item Classes and methods must be \code{open} to be specialized or overridden. Interfaces are
+        realized without parentheses.
+  \item Build strings with \code{for} loops and \code{+}, as the exam's \code{Line} class does.
+  \item In Factory Method, add a factory method that returns the product abstraction, replace
+        the constructor calls with it, and create one factory specialization per extra product
+        realization. Name the parts with the notes' words: factory, factory method, factory
+        specialization, product, product realization.
   \item A complete OCP answer names the class that must be edited and the reason: ``adding a
-        new type requires modifying the \code{when} inside class X.''
+        new product realization requires modifying the \code{when} inside class X; with the
+        pattern, we extend the class instead.''
 \end{enumerate}
 
 \end{document}
