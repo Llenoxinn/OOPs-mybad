@@ -14,6 +14,7 @@ A structured, self-contained study repository featuring clear lecture notes, run
 
 - **Short on time or feeling overwhelmed?** Read **[`MASTER_REVIEWER.md`](MASTER_REVIEWER.md)** — the entire course (C/C++→Kotlin bridge, OOP, UML, SOLID, all 10 Core Design Patterns, code skeletons, and exam traps) compacted into **one single file**.
 - **Want to test yourself right away?** Open [`07-exam-reviewer/FLASHCARDS.md`](07-exam-reviewer/FLASHCARDS.md) and [`07-exam-reviewer/MOCK_EXAM.md`](07-exam-reviewer/MOCK_EXAM.md).
+- **Reviewing the 2nd Mock Exam (LE2)?** See [`07-exam-reviewer/LE2_MOCK_EXAM_SOLUTIONS.md`](07-exam-reviewer/LE2_MOCK_EXAM_SOLUTIONS.md) for worked answers, then drill with [`LE2_PRACTICE_DRILLS.md`](07-exam-reviewer/LE2_PRACTICE_DRILLS.md).
 - **Want deeper examples or runnable `.kt` files?** Browse any individual module below.
 
 ---
@@ -38,7 +39,7 @@ A structured, self-contained study repository featuring clear lecture notes, run
 ### Part III — Practice, Refactors & Exam Prep
 | # | Module | What's Included | Folder |
 | :-: | :--- | :--- | :--- |
-| **07** | **Exam Reviewer** | High-yield [Cheat Sheet](07-exam-reviewer/CHEAT_SHEET.md), 25 [Interactive Flashcards](07-exam-reviewer/FLASHCARDS.md), [Mock Exam 1](07-exam-reviewer/MOCK_EXAM.md) & [Mock Exam 2](07-exam-reviewer/MOCK_EXAM_2.md) with full answer keys | [`07-exam-reviewer/`](07-exam-reviewer/) |
+| **07** | **Exam Reviewer** | High-yield [Cheat Sheet](07-exam-reviewer/CHEAT_SHEET.md), 25 [Interactive Flashcards](07-exam-reviewer/FLASHCARDS.md), [Mock Exam 1](07-exam-reviewer/MOCK_EXAM.md) & [Mock Exam 2](07-exam-reviewer/MOCK_EXAM_2.md) with full answer keys, plus [LE2 Mock Exam Solutions](07-exam-reviewer/LE2_MOCK_EXAM_SOLUTIONS.md) and [LE2 Practice Drills](07-exam-reviewer/LE2_PRACTICE_DRILLS.md) | [`07-exam-reviewer/`](07-exam-reviewer/) |
 | **08** | **Before vs. After Refactors** | Code-smell-to-pattern table and 4 smelly-to-clean Kotlin refactoring labs | [`08-bad-vs-good-refactors/`](08-bad-vs-good-refactors/) |
 | **09** | **UML Practice Drills** | Step-by-step UML-to-Kotlin checklist, 5 PlantUML/Mermaid drills, and runnable Kotlin solutions | [`09-uml-practice/`](09-uml-practice/) |
 | **10** | **Multi-Pattern Capstones** | Two complete Kotlin mini-systems combining SOLID, custom exceptions, and multiple Design Patterns | [`10-lab-exercises-practice/`](10-lab-exercises-practice/) |
